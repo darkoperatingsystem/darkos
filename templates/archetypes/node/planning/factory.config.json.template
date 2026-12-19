@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "{{PROJECT_NAME}}",
+  "slug": "{{SLUG}}",
+  "version": "0.1.0",
+  "stratum_tier": {{STRATUM_TIER}},
+  "stratum_name": "{{STRATUM_NAME}}",
+  "isolation": {
+    "executor": "{{EXECUTOR}}",
+    "image": "{{IMAGE}}",
+    "memory_limit": "{{MEMORY_LIMIT}}",
+    "cpu_limit": "{{CPU_LIMIT}}",
+    "pids_limit": {{PIDS_LIMIT}},
+    "offline": {{OFFLINE_BOOL}},
+    "read_only_root": {{READ_ONLY_ROOT_BOOL}},
+    "upstream_protection": {{UPSTREAM_PROTECTION_BOOL}}
+  },
+  "system_harmony": {
+    "factory_instructions": "../factory_instructions",
+    "seed_brain": "../../meta/seed-brain-gh",
+    "feed_brain": "../../meta/feed-brain-gh",
+    "central_skills": "../central_skills"
+  },
+  "anchors": {
+    "harmony_block_id": "collective-harmony"
+  }
+}

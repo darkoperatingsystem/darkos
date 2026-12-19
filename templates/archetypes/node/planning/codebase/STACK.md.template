@@ -1,0 +1,7 @@
+# Technology Stack: {{PROJECT_NAME}}
+
+## Runtime & Tooling
+- **Language:** Python 3.10+
+- **Packaging & Toolchain:** Astral `uv` / `pyproject.toml`
+- **Test Engine:** `pytest` (`uv run pytest`)
+- **Sandbox:** {{EXECUTOR}} (OCI / Docker containerization)

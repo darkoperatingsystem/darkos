@@ -1,0 +1,33 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+
+<http://www.ontologyrepository.com/CommonCoreOntologies/GeospatialOntology> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ;
+    rdfs:label "Common Core Ontologies: Geospatial Ontology (GeoO)" ;
+    rdfs:comment "Normative CCO Module modeling spatial regions, sites, host topologies, and infrastructure locations." ;
+    owl:versionInfo "1.5" .
+
+cco:SpatialRegion a owl:Class ;
+    rdfs:subClassOf bfo:0000141 ;
+    rdfs:label "Spatial Region" ;
+    rdfs:comment "An immaterial entity that is a 0D, 1D, 2D, or 3D coordinate space." .
+
+cco:GeographicLocation a owl:Class ;
+    rdfs:subClassOf bfo:0000029 ;
+    rdfs:label "Geographic Location" ;
+    rdfs:comment "A site identifiable by geographic coordinates (e.g. cloud datacenter region)." .
+
+cco:ServerNodeSite a owl:Class ;
+    rdfs:subClassOf bfo:0000029 ;
+    rdfs:label "Server Node Site" ;
+    rdfs:comment "A physical or virtual host environment site hosting factory agents." .
+
+cco:located_in a owl:ObjectProperty ;
+    rdfs:label "located_in" ;
+    rdfs:domain bfo:0000004 ;
+    rdfs:range bfo:0000141 ;
+    rdfs:comment "Relates an independent continuant to the site or spatial region it occupies." .

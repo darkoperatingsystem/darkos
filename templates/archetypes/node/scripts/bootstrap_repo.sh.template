@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# bootstrap_repo.sh
+# Universal Dark Software Factory Operational Bootstrapper.
+# Compliant with Standard 26 (Operational Bootstrap) & Standard 42 (PTIA).
+# Agent-Agnostic, Cross-Platform (Linux, macOS Darwin, WSL), Replicator Trace Logged.
+# ==============================================================================
+set -euo pipefail
+
+TARGET_REPO="${1:-$(pwd)}"
+PROJECT_NAME="${2:-$(basename "${TARGET_REPO}")}"
+PROJECT_DESC="${3:-Autonomous Dark Software Factory Operational Node: {{PROJECT_NAME}}}"
+TIER="${4:-{{STRATUM_TIER}}}"
+EXECUTOR="${5:-{{EXECUTOR}}}"
+
+# OS / Subsystem Detection
+OS_TYPE="$(uname -s 2>/dev/null || echo "Unknown")"
+IS_WSL=false
+if [[ -f /proc/version ]] && grep -qi "microsoft" /proc/version; then
+  IS_WSL=true
+fi
+
+echo "🚀 [DarkOS] Bootstrapping Factory Node: ${PROJECT_NAME} (Standard 42 PTIA)"
+echo "  • Target Repository : ${TARGET_REPO}"
+echo "  • Poset Stratum     : Tier ${TIER}"
+echo "  • Sandbox Engine    : ${EXECUTOR}"
+echo "  • Host Platform     : ${OS_TYPE} (WSL: ${IS_WSL})"
+echo "  • Agent Agnosticism : AGY, Claude, Cursor, Pi, OpenCode, Codex"
+echo "------------------------------------------------------------------"
+
+# Scaffolding delegation
+if command -v darkos >/dev/null 2>&1; then
+  darkos init "${TARGET_REPO}" \
+    --name "${PROJECT_NAME}" \
+    --desc "${PROJECT_DESC}" \
+    --tier "${TIER}" \
+    --executor "${EXECUTOR}"
+else
+  PY_RUN="python3"
+  if command -v uv >/dev/null 2>&1; then
+    PY_RUN="uv run python3"
+  fi
+  $PY_RUN -m darkos.cli init "${TARGET_REPO}" \
+    --name "${PROJECT_NAME}" \
+    --desc "${PROJECT_DESC}" \
+    --tier "${TIER}" \
+    --executor "${EXECUTOR}" 2>/dev/null || $PY_RUN -c "
+import sys
+from pathlib import Path
+try:
+    from darkos.control.init import RepositoryScaffolder
+    res = RepositoryScaffolder.bootstrap_repository(
+        target_path='${TARGET_REPO}',
+        name='${PROJECT_NAME}',
+        desc='${PROJECT_DESC}',
+        stratum_tier=int('${TIER}'),
+        executor='${EXECUTOR}'
+    )
+    print(f'✅ Scaffolding complete: {len(res.files_created)} files created.')
+except Exception as e:
+    print(f'❌ Bootstrap failed: {e}', file=sys.stderr)
+    sys.exit(1)
+"
+fi

@@ -1,0 +1,3 @@
+# Default owner for everything. Review routing only; enforcement needs the
+# "Require review from Code Owners" rule (see docs/release/GITHUB-SETTINGS.md).
+*                @bsommers

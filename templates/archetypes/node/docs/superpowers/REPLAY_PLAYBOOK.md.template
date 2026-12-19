@@ -1,0 +1,38 @@
+# Master Replay Playbook: {{PROJECT_NAME}}
+
+This document provides the deterministic replicator execution runbook for {{PROJECT_NAME}} (Poset Tier {{STRATUM_TIER}}: {{STRATUM_NAME}}).
+It enables any AI agent (AGY, Claude, Cursor, Pi, OpenCode, Codex) or human engineer to replicate, verify, and extend this repository identically.
+
+---
+
+## 1. 🔄 Replicator & Bootstrap Trace
+- **Replay Trace Manifest:** [`planning/replays/bootstrap_trace.json`](../../planning/replays/bootstrap_trace.json)
+- **Replicator Command:**
+  ```bash
+  darkos init . --name "{{PROJECT_NAME}}" --tier {{STRATUM_TIER}} --executor {{EXECUTOR}}
+  ```
+- **Cross-Platform Compatibility:** Tested and supported across Linux, macOS (Darwin), and Windows Subsystem for Linux (WSL).
+
+---
+
+## 2. 🧪 Autonomous Replay Cycle
+To verify and replay the full node lifecycle from scratch:
+
+```bash
+# 1. Execute multi-tier test suite
+uv run pytest test/ -v
+
+# 2. Execute factory compliance check
+./scripts/verify_factory_compliance.sh .
+
+# 3. Test functional CLI entrypoint
+python3 -m {{SLUG}}.cli
+```
+
+---
+
+## 3. 🛡️ Verification Assertions
+- All tests pass with 0 warnings.
+- Compliance score is Grade A (Standard 40 & Standard 42 PTIA).
+- Agent agnosticism validated (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`).
+- Zero absolute hardcoded filesystem paths (Standard 22).

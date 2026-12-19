@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/bsommers/darkos/security/advisories/new
+    about: Report vulnerabilities privately. Do not open a public issue for a security problem. See SECURITY.md.
+  - name: Documentation and usage help
+    url: https://github.com/bsommers/darkos/blob/main/SUPPORT.md
+    about: Read the support guide and the documentation before filing a question.
+  - name: Contributing guide
+    url: https://github.com/bsommers/darkos/blob/main/CONTRIBUTING.md
+    about: Development loop, the local gate, and commit and pull request conventions.

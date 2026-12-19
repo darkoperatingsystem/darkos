@@ -1,0 +1,75 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: darkosworkspaces.darkos.io
+spec:
+  group: darkos.io
+  names:
+    kind: DarkOSWorkspace
+    listKind: DarkOSWorkspaceList
+    plural: darkosworkspaces
+    singular: darkosworkspace
+    shortNames:
+      - dws
+  scope: Namespaced
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required:
+                - domain
+                - repositoryUri
+              properties:
+                domain:
+                  type: string
+                  enum:
+                    - data-science
+                    - cybersecurity
+                    - autonomous-ai
+                    - software-engineering
+                    - infrastructure-devops
+                    - hardware-iot
+                    - ontologies-semantics
+                    - systems-programming
+                    - media-rendering
+                topologyTier:
+                  type: integer
+                  minimum: 10
+                  maximum: 70
+                  default: 30
+                repositoryUri:
+                  type: string
+                branch:
+                  type: string
+                  default: main
+                sandboxIsolation:
+                  type: string
+                  enum:
+                    - cvm
+                    - kvm
+                    - host
+                  default: cvm
+            status:
+              type: object
+              properties:
+                phase:
+                  type: string
+                  enum:
+                    - Pending
+                    - Provisioning
+                    - Ready
+                    - Failed
+                observedGeneration:
+                  type: integer
+                lastSyncTime:
+                  type: string
+                message:
+                  type: string
+      subresources:
+        status: {}

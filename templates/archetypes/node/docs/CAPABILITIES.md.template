@@ -1,0 +1,40 @@
+# Functional Capabilities: {{PROJECT_NAME}}
+
+This document details the functional capabilities of **{{PROJECT_NAME}}** in compliance with Standard 45 (*Continuous Capability Manifest & Machine-Processable Registry*).
+
+The authoritative machine-processable schema is maintained synchronously at [`docs/capabilities.json`](./capabilities.json).
+
+---
+
+## ⚡ Quick Answers to Common Inquiries
+
+| Capability Question | Supported? | Capability ID | Command / Entrypoint |
+|:--------------------|:----------:|:--------------|:---------------------|
+| CLI Execution | ✅ YES | `CAP-{{SLUG_UPPER}}-CLI` | `python3 -m {{SLUG}}.cli` |
+| Verification Test Suite | ✅ YES | `CAP-{{SLUG_UPPER}}-TEST` | `uv run pytest test/ -v` |
+| Factory Compliance Audit | ✅ YES | `CAP-{{SLUG_UPPER}}-COMPLIANCE` | `./scripts/verify_factory_compliance.sh .` |
+
+---
+
+## 📋 Granular Capabilities Index
+
+### 1. `CAP-{{SLUG_UPPER}}-CLI` — Primary Application CLI
+- **Category**: Command-Line Interface
+- **Status**: `OPERATIONAL`
+- **Description**: Modular CLI entrypoint executing sovereign domain actions.
+- **Entrypoints**:
+  - CLI: `python3 -m {{SLUG}}.cli`
+  - Python: `import {{SLUG}}.cli`
+- **Verification Command**: `uv run pytest test/ -v`
+
+### 2. `CAP-{{SLUG_UPPER}}-TEST` — Self-Contained Test Suite
+- **Category**: Quality Gates & Verification
+- **Status**: `OPERATIONAL`
+- **Description**: Unit and integration test suite guaranteeing $> 90\%$ test coverage.
+- **Verification Command**: `uv run pytest test/ -v`
+
+### 3. `CAP-{{SLUG_UPPER}}-COMPLIANCE` — Factory Compliance Verification
+- **Category**: Quality Gates & Verification
+- **Status**: `OPERATIONAL`
+- **Description**: POSIX compliance verification script validating 11 architectural gates.
+- **Verification Command**: `./scripts/verify_factory_compliance.sh .`

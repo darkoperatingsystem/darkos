@@ -1,0 +1,29 @@
+intent "enterprise_target" {
+    epoch: "2026-Q3"
+    horizon: meso
+    tier: 30
+    author: "Enterprise Swarm"
+
+    invariants {
+        assert "dsfo:CodeRepository" subclass_of "cco:Artifact"
+        assert "dsfo:SwarmWorker" subclass_of "bfo:Continuant"
+        assert max_retries <= 3
+        assert no_absolute_paths
+    }
+
+    target {
+        repository: "darkos://target/enterprise_target"
+        branch: "main"
+    }
+}
+
+workflow "enterprise_ci" {
+    gear: 2
+    timeout: 120
+
+    phase "build_and_verify" {
+        step "run_tests" {
+            exec "pytest tests/ -q"
+        }
+    }
+}

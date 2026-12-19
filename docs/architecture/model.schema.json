@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DarkOS architecture model",
+  "type": "object",
+  "required": ["name", "version", "elements", "relationships"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "name": {"type": "string"},
+    "version": {"type": "integer"},
+    "note": {"type": "string"},
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "level", "kind", "status", "description"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "name": {"type": "string"},
+          "level": {"enum": ["context", "container", "component"]},
+          "kind": {"enum": ["person", "software_system", "external_system", "container", "component"]},
+          "status": {"enum": ["running", "specified"]},
+          "description": {"type": "string"},
+          "path": {"type": "string"},
+          "parent": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "target", "description", "status"],
+        "properties": {
+          "source": {"type": "string"},
+          "target": {"type": "string"},
+          "description": {"type": "string"},
+          "status": {"enum": ["running", "specified"]}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

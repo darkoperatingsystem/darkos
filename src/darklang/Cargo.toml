@@ -1,0 +1,20 @@
+[package]
+name = "darklang-core"
+version = "2.0.0"
+edition = "2021"
+authors = ["Dark Software Factory Swarm"]
+license = "Apache-2.0"
+description = "High-performance compiler frontend, AST, and invariant solver for DarkLang (Standard 32)"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+
+[lib]
+name = "darklang_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "darklang"
+path = "src/main.rs"

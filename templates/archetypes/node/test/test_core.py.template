@@ -1,0 +1,23 @@
+"""Verification suite for {{PROJECT_NAME}} core functionality."""
+
+import pytest
+from {{SLUG}}.core import NodeEngine
+
+
+def test_node_health_check():
+    """Verify operational health check reports healthy state."""
+    engine = NodeEngine()
+    health = engine.health_check()
+    assert health["status"] == "healthy"
+    assert health["node"] == "{{PROJECT_NAME}}"
+    assert health["compliance"] == "Grade A"
+    assert health["version"] == "0.1.0"
+
+
+def test_node_execution_cycle():
+    """Verify execution cycle processes payloads correctly."""
+    engine = NodeEngine()
+    result = engine.execute_cycle({"task": "verify"})
+    assert result["status"] == "completed"
+    assert result["compliance_grade"] == "A"
+    assert result["input_received"] == {"task": "verify"}

@@ -1,0 +1,33 @@
+{
+  "ruff": {
+    "B007": 6,
+    "B010": 4,
+    "B018": 1,
+    "B023": 2,
+    "B904": 6,
+    "B905": 7,
+    "E401": 9,
+    "E701": 64,
+    "E702": 40,
+    "E731": 2,
+    "E741": 7,
+    "F401": 456,
+    "F541": 7,
+    "F841": 16
+  },
+  "mypy": {
+    "arg-type": 16,
+    "assignment": 21,
+    "attr-defined": 38,
+    "dict-item": 3,
+    "exit-return": 1,
+    "index": 1,
+    "misc": 1,
+    "operator": 1,
+    "override": 4,
+    "return": 1,
+    "return-value": 4,
+    "union-attr": 11,
+    "var-annotated": 9
+  }
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=DarkOS Autonomous Factory Birth & Workspace Scaffolder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/workspace
+ExecStart=/usr/local/bin/darkos birth --workspace /workspace --auto-update
+RemainAfterExit=yes
+StandardOutput=journal+console
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+apiVersion: darkos.io/v1alpha1
+kind: DarkOSWaveTask
+metadata:
+  name: sample-wavetask
+  namespace: darkos-system
+  labels:
+    darkos.io/wave: "1"
+spec:
+  taskName: unit-test-run
+  waveNumber: 1
+  command: pytest test/
+  timeoutSeconds: 300

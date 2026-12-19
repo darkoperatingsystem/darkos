@@ -1,0 +1,42 @@
+# DarkOS Autonomous Appliance Image (Standard 41)
+# Base: python:3.11-slim
+# Purpose: Pre-seeded, hermetic self-bootstrapping and self-updating appliance container
+
+FROM python:3.11-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    DARKOS_HOME=/opt/darkos
+
+# Install runtime dependencies and ISO creation tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    git \
+    coreutils \
+    ca-certificates \
+    curl \
+    build-essential \
+    xorriso \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install standard verification and testing suites
+RUN pip install --no-cache-dir \
+    "pytest>=8.0.0" \
+    "pytest-asyncio>=0.23.0" \
+    "flake8>=7.0.0" \
+    "mypy>=1.8.0" \
+    "black>=24.0.0"
+
+# Setup unprivileged darkos user
+RUN groupadd -g 1000 darkos && \
+    useradd -u 1000 -g darkos -m -s /bin/bash darkos
+
+# Embed DarkOS DNA and template vault
+WORKDIR /workspace
+COPY . /opt/darkos/
+RUN pip install --no-cache-dir -e /opt/darkos/ 2>/dev/null || true
+
+# Default birth entrypoint on container start
+ENTRYPOINT ["darkos", "birth"]
+CMD ["--workspace", "/workspace", "--auto-update"]

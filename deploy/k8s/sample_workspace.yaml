@@ -1,0 +1,13 @@
+apiVersion: darkos.io/v1alpha1
+kind: DarkOSWorkspace
+metadata:
+  name: sample-workspace
+  namespace: darkos-system
+  labels:
+    darkos.io/domain: autonomous-ai
+spec:
+  domain: autonomous-ai
+  repositoryUri: https://github.com/darkoperatingsystem/darkos.git
+  branch: main
+  topologyTier: 30
+  sandboxIsolation: cvm

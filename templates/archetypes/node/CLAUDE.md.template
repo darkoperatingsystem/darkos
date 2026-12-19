@@ -1,0 +1,21 @@
+# Claude Code Guidelines: {{PROJECT_NAME}}
+
+This repository uses universal agent instructions.
+Please refer directly to:
+- [`AGENTS.md`](./AGENTS.md) — Master universal agent directives
+- [`docs/CAPABILITIES.md`](./docs/CAPABILITIES.md) — Capabilities catalog
+- [`docs/capabilities.json`](./docs/capabilities.json) — Capabilities manifest
+- [`docs/CHANGELOG.md`](./docs/CHANGELOG.md) — Consolidated changelog
+- [`planning/INTENT.md`](./planning/INTENT.md) — Active user intent & scope
+- [`planning/STATE.md`](./planning/STATE.md) — Operational state & tasks
+- [`docs/superpowers/REPLAY_PLAYBOOK.md`](./docs/superpowers/REPLAY_PLAYBOOK.md) — Replay procedures
+
+### Quick Commands
+```bash
+darkos changelog verify
+darkos capabilities --verify
+uv run pytest test/ -v
+./scripts/verify_factory_compliance.sh .
+python3 -m {{SLUG}}.cli
+```
+

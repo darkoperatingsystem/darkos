@@ -1,0 +1,22 @@
+# {{PROJECT_NAME}}
+
+> {{PROJECT_DESC}}
+
+## 🚀 Quickstart
+
+```bash
+# Run test suite
+uv run pytest test/ -v
+
+# Check compliance
+./scripts/verify_factory_compliance.sh .
+
+# Execute CLI entry point
+python3 -m {{SLUG}}.cli --health
+```
+
+## 🏛️ Architecture & Standards
+- **Poset Stratum:** Tier {{STRATUM_TIER}} ({{STRATUM_NAME}})
+- **Sovereign Independence:** Standard 31 Compliant
+- **Operational Bootstrap:** Standard 26 Compliant
+- **Process Archaeology:** Standard 12 & Standard 13 Compliant

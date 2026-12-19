@@ -1,0 +1,15 @@
+# Cursor AI Rules: Factory Instructions
+# Compliant with Dark Software Factory Tenets & Standard 40 PTIA
+
+# 1. Directives & Context
+# Follow all guidelines in AGENTS.md and FACTORY_INSTRUCTIONS.md.
+# Assimilate repository context from planning/ directory before modifying code.
+
+# 2. Code Quality & Invariants
+# - Zero warnings, strict type hints, 100% passing tests.
+# - Spec-first, code-second: confirm intent in planning/INTENT.md before multi-file edits.
+# - Pre-commit changelog: update docs/CHANGELOG.md and living docs before committing (Standard 42).
+# - Continuous capability manifest: maintain docs/capabilities.json & docs/CAPABILITIES.md (Standard 43).
+# - Run `pytest test/ -v`, `darkos capabilities --verify`, and `./scripts/verify_factory_compliance.sh .` locally.
+# - Output pure, concise, production-ready code with zero conversational fluff.
+

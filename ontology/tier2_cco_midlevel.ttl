@@ -1,0 +1,148 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+
+<http://www.ontologyrepository.com/CommonCoreOntologies/> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ;
+    rdfs:label "Common Core Ontologies (CCO) - Mid-Level Suite" ;
+    rdfs:comment "Tier 2 Mid-Level Core Ontology Suite bridging BFO 2020 to Domain Concepts." .
+
+#################################################################
+#    Tier 2: Agent Ontology (AgO)
+#################################################################
+
+cco:Agent a owl:Class ;
+    rdfs:subClassOf bfo:MaterialEntity ;
+    rdfs:label "Agent" ;
+    rdfs:comment "A material entity that can act intentionally or carry out algorithmic instructions." .
+
+cco:Person a owl:Class ;
+    rdfs:subClassOf cco:Agent ;
+    rdfs:label "Person" ;
+    rdfs:comment "A human operator retaining ultimate constitutional primacy (Tenet 27)." .
+
+cco:AutonomousSoftwareAgent a owl:Class ;
+    rdfs:subClassOf cco:Agent ;
+    rdfs:label "Autonomous Software Agent" ;
+    rdfs:comment "An algorithmic agent running within an execution runtime (e.g. Line Lead, Safety Officer)." .
+
+cco:AgentSwarm a owl:Class ;
+    rdfs:subClassOf bfo:MaterialEntity ;
+    rdfs:label "Agent Swarm" ;
+    rdfs:comment "A collective aggregate of coordinated autonomous software agents." .
+
+#################################################################
+#    Tier 2: Artifact Ontology (AO)
+#################################################################
+
+cco:Artifact a owl:Class ;
+    rdfs:subClassOf bfo:MaterialEntity ;
+    rdfs:label "Artifact" ;
+    rdfs:comment "A material entity created, engineered, or modified by human or autonomous agents." .
+
+cco:EngineeredSystem a owl:Class ;
+    rdfs:subClassOf cco:Artifact ;
+    rdfs:label "Engineered System" ;
+    rdfs:comment "An aggregation of hardware, software, and configuration artifacts working as a cohesive unit." .
+
+cco:InformationBearingArtifact a owl:Class ;
+    rdfs:subClassOf cco:Artifact ;
+    rdfs:label "Information Bearing Artifact" ;
+    rdfs:comment "A physical or virtual storage substrate bearing information content entities (e.g. disk, SSD, RAM)." .
+
+cco:SoftwareArtifact a owl:Class ;
+    rdfs:subClassOf bfo:GenericallyDependentContinuant ;
+    rdfs:label "Software Artifact" ;
+    rdfs:comment "A program, script, or bytecode configuration generically dependent on storage media." .
+
+#################################################################
+#    Tier 2: Information Entity Ontology (IEO)
+#################################################################
+
+cco:DesignativeInformationContentEntity a owl:Class ;
+    rdfs:subClassOf bfo:InformationContentEntity ;
+    rdfs:label "Designative ICE" ;
+    rdfs:comment "An information content entity that denotes, names, or identifies an entity (e.g. URI, UUID, SHA)." .
+
+cco:DescriptiveInformationContentEntity a owl:Class ;
+    rdfs:subClassOf bfo:InformationContentEntity ;
+    rdfs:label "Descriptive ICE" ;
+    rdfs:comment "An information content entity that describes the state, properties, or telemetry of an entity." .
+
+cco:DirectiveInformationContentEntity a owl:Class ;
+    rdfs:subClassOf bfo:InformationContentEntity ;
+    rdfs:label "Directive ICE" ;
+    rdfs:comment "An information content entity that prescribes, commands, guides, or specifies actions." .
+
+cco:Algorithm a owl:Class ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity ;
+    rdfs:label "Algorithm" ;
+    rdfs:comment "A finite sequence of rigorous, unambiguous instructions to solve a class of problems." .
+
+cco:Plan a owl:Class ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity ;
+    rdfs:label "Plan" ;
+    rdfs:comment "A structured specification of intended future acts, tasks, and acceptance criteria." .
+
+#################################################################
+#    Tier 2: Event Ontology (EO)
+#################################################################
+
+cco:Act a owl:Class ;
+    rdfs:subClassOf bfo:Process ;
+    rdfs:label "Act" ;
+    rdfs:comment "A process carried out intentionally by one or more agents." .
+
+cco:PlannedProcess a owl:Class ;
+    rdfs:subClassOf cco:Act ;
+    rdfs:label "Planned Process" ;
+    rdfs:comment "An act that realizes an intentional plan." .
+
+cco:ActOfArtifactCreation a owl:Class ;
+    rdfs:subClassOf cco:PlannedProcess ;
+    rdfs:label "Act of Artifact Creation" ;
+    rdfs:comment "A planned process that produces or modifies an engineered artifact." .
+
+cco:ActOfVerification a owl:Class ;
+    rdfs:subClassOf cco:PlannedProcess ;
+    rdfs:label "Act of Verification" ;
+    rdfs:comment "A planned process that evaluates an artifact against formal requirements or invariants." .
+
+#################################################################
+#    Tier 2: Core Object Properties
+#################################################################
+
+cco:prescribes a owl:ObjectProperty ;
+    rdfs:domain cco:DirectiveInformationContentEntity ;
+    rdfs:range bfo:Entity ;
+    rdfs:label "prescribes" .
+
+cco:is_prescribed_by a owl:ObjectProperty ;
+    owl:inverseOf cco:prescribes ;
+    rdfs:domain bfo:Entity ;
+    rdfs:range cco:DirectiveInformationContentEntity ;
+    rdfs:label "is prescribed by" .
+
+cco:has_agent a owl:ObjectProperty ;
+    rdfs:domain cco:Act ;
+    rdfs:range cco:Agent ;
+    rdfs:label "has agent" .
+
+cco:is_agent_in a owl:ObjectProperty ;
+    owl:inverseOf cco:has_agent ;
+    rdfs:domain cco:Agent ;
+    rdfs:range cco:Act ;
+    rdfs:label "is agent in" .
+
+cco:is_input_of a owl:ObjectProperty ;
+    rdfs:domain bfo:Entity ;
+    rdfs:range cco:Act ;
+    rdfs:label "is input of" .
+
+cco:is_output_of a owl:ObjectProperty ;
+    rdfs:domain bfo:Entity ;
+    rdfs:range cco:Act ;
+    rdfs:label "is output of" .

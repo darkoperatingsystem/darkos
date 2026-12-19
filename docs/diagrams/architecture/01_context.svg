@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 590" width="1665" height="885">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 270 80 L 335 80 L 335 245 L 400 245" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 270 370 L 335 370 L 335 380 L 400 380" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 525 340 L 525 320 L 486.67 320 L 486.67 300" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 530 190 L 530 85 L 800 85" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 660 245 L 800 245" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 573.33 300 L 573.33 325 L 785 325 L 785 370 L 800 370" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 660 245 L 730 245 L 730 510 L 800 510" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 290 235 L 345 235 L 345 245 L 400 245" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="279.2" y="148" width="111.61" height="29" rx="9" fill="#FFFFFF" />
+  <text x="335" y="159.69" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="335" dy="0">darkos make, build,</tspan> <tspan x="335" dy="12.5">watch, steer, approve</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="297.82" y="360.5" width="74.37" height="29" rx="9" fill="#FFFFFF" />
+  <text x="335" y="372.19" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="335" dy="0">systemd or</tspan> <tspan x="335" dy="12.5">kubectl apply</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="462.54" y="305.5" width="86.59" height="29" rx="9" fill="#FFFFFF" />
+  <text x="505.83" y="317.19" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="505.83" dy="0">reconciled by</tspan> <tspan x="505.83" dy="12.5">darkos-operator</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="483.38" y="123" width="93.25" height="29" rx="9" fill="#FFFFFF" />
+  <text x="530" y="134.69" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="530" dy="0">prompts, replies</tspan> <tspan x="530" dy="12.5">(secrets stripped)</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="688.44" y="212" width="87.12" height="29" rx="9" fill="#FFFFFF" />
+  <text x="732" y="223.69" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="732" dy="0">worktrees,</tspan> <tspan x="732" dy="12.5">merge, commits</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="642.26" y="310.5" width="73.81" height="29" rx="9" fill="#FFFFFF" />
+  <text x="679.17" y="322.19" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="679.17" dy="0">run tests and</tspan> <tspan x="679.17" dy="12.5">tools offline</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="698.1" y="368.5" width="63.79" height="18" rx="9" fill="#FFFFFF" />
+  <text x="730" y="380.94" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">verify spec</text>
+</g>
+  <g class="badge">
+  <rect x="294.36" y="249" width="103.28" height="29" rx="9" fill="#FFFFFF" />
+  <text x="346" y="260.69" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="346" dy="0">signed receipt</tspan> <tspan x="346" dy="12.5">checked at approve</tspan></text>
+</g>
+  <g id="shape_1">
+    <rect x="40" y="40" width="230" height="80" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="155" y="68.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="155" dy="0">Developer</tspan> <tspan x="155" dy="15.6">writes INTENT.md, runs darkos,</tspan> <tspan x="155" dy="15.6">steers, approves the merge</tspan></text>
+  </g>
+  <g id="shape_2">
+    <rect x="40" y="330" width="230" height="80" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="155" y="358.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="155" dy="0">Operator</tspan> <tspan x="155" dy="15.6">runs darkosd and the</tspan> <tspan x="155" dy="15.6">Kubernetes operator</tspan></text>
+  </g>
+  <g id="shape_3">
+    <rect x="400" y="190" width="260" height="110" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="530" y="233.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="530" dy="0">DarkOS</tspan> <tspan x="530" dy="15.6">spec-to-ship factory</tspan> <tspan x="530" dy="15.6">CLI + library + daemon</tspan></text>
+  </g>
+  <g id="shape_4">
+    <rect x="800" y="40" width="270" height="90" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="935" y="73.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="935" dy="0">LLM provider or coding agent</tspan> <tspan x="935" dy="15.6">OpenAI/Anthropic wire format,</tspan> <tspan x="935" dy="15.6">agent CLI, agent in a container</tspan></text>
+  </g>
+  <g id="shape_5">
+    <rect x="800" y="205" width="250" height="80" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="925" y="233.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="925" dy="0">Target project</tspan> <tspan x="925" dy="15.6">git repository, worktrees,</tspan> <tspan x="925" dy="15.6">factory/* branches</tspan></text>
+  </g>
+  <g id="shape_6">
+    <rect x="800" y="330" width="250" height="80" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="925" y="358.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="925" dy="0">Container runtime</tspan> <tspan x="925" dy="15.6">docker or podman</tspan> <tspan x="925" dy="15.6">(sandbox for every command)</tspan></text>
+  </g>
+  <g id="shape_7">
+    <rect x="800" y="470" width="250" height="80" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="925" y="498.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="925" dy="0">DarkLang verifier (SMT)</tspan> <tspan x="925" dy="15.6">checks the spec&#x27;s formal</tspan> <tspan x="925" dy="15.6">assertions</tspan></text>
+  </g>
+  <g id="shape_8">
+    <rect x="40" y="195" width="250" height="80" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="165" y="223.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="165" dy="0">CI receipt signer</tspan> <tspan x="165" dy="15.6">dedicated OS user, ssh-keygen -Y,</tspan> <tspan x="165" dy="15.6">signs the tested tree</tspan></text>
+  </g>
+  <g id="shape_9">
+    <rect x="400" y="340" width="250" height="80" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="525" y="368.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="525" dy="0">Kubernetes cluster</tspan> <tspan x="525" dy="15.6">DarkOSWorkspace and</tspan> <tspan x="525" dy="15.6">DarkOSWaveTask CRDs</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+
+<http://www.ontologyrepository.com/CommonCoreOntologies/ExtendedRelationOntology> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ;
+    rdfs:label "Common Core Ontologies: Extended Relation Ontology (ERO)" ;
+    rdfs:comment "Normative CCO Module providing foundational object properties, inverse pairs, and causal relations." ;
+    owl:versionInfo "1.5" .
+
+cco:is_caused_by a owl:ObjectProperty ;
+    rdfs:label "is_caused_by" ;
+    rdfs:domain bfo:0000015 ;
+    rdfs:range bfo:0000015 ;
+    rdfs:comment "Causal relation between an effect process and its antecedent cause process." ;
+    owl:inverseOf cco:causes .
+
+cco:causes a owl:ObjectProperty ;
+    rdfs:label "causes" ;
+    rdfs:domain bfo:0000015 ;
+    rdfs:range bfo:0000015 ;
+    rdfs:comment "Causal relation between an antecedent process and its resultant effect process." ;
+    owl:inverseOf cco:is_caused_by .
+
+cco:is_part_of_process a owl:ObjectProperty ;
+    rdfs:label "is_part_of_process" ;
+    rdfs:domain bfo:0000015 ;
+    rdfs:range bfo:0000015 ;
+    rdfs:comment "Temporal parthood relation between a sub-process and a composite workflow." ;
+    owl:inverseOf cco:has_process_part .
+
+cco:has_process_part a owl:ObjectProperty ;
+    rdfs:label "has_process_part" ;
+    rdfs:domain bfo:0000015 ;
+    rdfs:range bfo:0000015 ;
+    rdfs:comment "Composite process relation containing sub-process steps." ;
+    owl:inverseOf cco:is_part_of_process .
+
+cco:affects a owl:ObjectProperty ;
+    rdfs:label "affects" ;
+    rdfs:domain bfo:0000015 ;
+    rdfs:range bfo:0000002 ;
+    rdfs:comment "Relates a process to a continuant entity modified by that process." ;
+    owl:inverseOf cco:is_affected_by .
+
+cco:is_affected_by a owl:ObjectProperty ;
+    rdfs:label "is_affected_by" ;
+    rdfs:domain bfo:0000002 ;
+    rdfs:range bfo:0000015 ;
+    rdfs:comment "Relates a continuant entity to the process that modifies it." ;
+    owl:inverseOf cco:affects .

@@ -1,0 +1,165 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+@prefix dsf: <http://bsommers.github.io/factory_instructions/domain#> .
+
+<http://bsommers.github.io/factory_instructions/domain#> a owl:Ontology ;
+    owl:imports <http://www.ontologyrepository.com/CommonCoreOntologies/> ;
+    rdfs:label "Dark Software Factory Domain Ontology (DSF)" ;
+    rdfs:comment "Tier 3 Domain Ontology formalizing DarkOS, swarms, tenets, standards, appliances, and verification." ;
+    owl:versionInfo "1.38.0" .
+
+#################################################################
+#    Tier 3: Factory Systems & Architecture
+#################################################################
+
+dsf:DarkSoftwareFactory a owl:Class ;
+    rdfs:subClassOf cco:EngineeredSystem ;
+    rdfs:label "Dark Software Factory" ;
+    rdfs:comment "An autonomous self-driving software engineering operating system and multi-agent collective." .
+
+dsf:AutonomousSwarm a owl:Class ;
+    rdfs:subClassOf cco:AgentSwarm ;
+    rdfs:label "Autonomous Agent Swarm" ;
+    rdfs:comment "A coordinated swarm of specialized agents (Factory Manager, Supervisor, Line Lead, Safety Officer)." .
+
+dsf:FactoryRole a owl:Class ;
+    rdfs:subClassOf bfo:Role ;
+    rdfs:label "Factory Role" ;
+    rdfs:comment "A specialized operational role executed by an agent in the factory." .
+
+dsf:FactoryManagerRole a owl:Class ;
+    rdfs:subClassOf dsf:FactoryRole ;
+    rdfs:label "Factory Manager Role" .
+
+dsf:SupervisorRole a owl:Class ;
+    rdfs:subClassOf dsf:FactoryRole ;
+    rdfs:label "Supervisor Role" .
+
+dsf:LineLeadRole a owl:Class ;
+    rdfs:subClassOf dsf:FactoryRole ;
+    rdfs:label "Line Lead Role" .
+
+dsf:SafetyOfficerRole a owl:Class ;
+    rdfs:subClassOf dsf:FactoryRole ;
+    rdfs:label "Safety Officer Role" .
+
+#################################################################
+#    Tier 3: Normative Directives & Directives ICE
+#################################################################
+
+dsf:FactoryInstruction a owl:Class ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity ;
+    rdfs:label "Factory Instruction" ;
+    rdfs:comment "A normative instruction governing factory operations and autonomous agent behaviors." .
+
+dsf:ConstitutionalTenet a owl:Class ;
+    rdfs:subClassOf dsf:FactoryInstruction ;
+    rdfs:label "Constitutional Tenet" ;
+    rdfs:comment "An immutable, foundational tenet (1 of 47) defining core operational invariants." .
+
+dsf:OperationalStandard a owl:Class ;
+    rdfs:subClassOf dsf:FactoryInstruction ;
+    rdfs:label "Operational Standard" ;
+    rdfs:comment "A standardized engineering practice specification (e.g. Standard 01 SDD, Standard 43 Capabilities)." .
+
+dsf:PosetStratum a owl:Class ;
+    rdfs:subClassOf cco:DescriptiveInformationContentEntity ;
+    rdfs:label "Poset Stratum" ;
+    rdfs:comment "A discrete stratum level (Tier 10 to Tier 70) within the bounded poset semi-lattice (L, <=)." .
+
+#################################################################
+#    Tier 3: Execution Runtimes & Appliances
+#################################################################
+
+dsf:ExecutionRuntime a owl:Class ;
+    rdfs:subClassOf cco:Artifact ;
+    rdfs:label "Execution Runtime" ;
+    rdfs:comment "A virtualization substrate or process execution environment for building and testing code." .
+
+dsf:CVMContainerSandbox a owl:Class ;
+    rdfs:subClassOf dsf:ExecutionRuntime ;
+    rdfs:label "CVM Container Sandbox" ;
+    rdfs:comment "An ephemeral, non-root Docker/OCI container sandbox enforcing network isolation and resource limits." .
+
+dsf:KVMVirtualAppliance a owl:Class ;
+    rdfs:subClassOf dsf:ExecutionRuntime ;
+    rdfs:label "KVM Virtual Machine Appliance" ;
+    rdfs:comment "A hardware-virtualized bootable QEMU/KVM virtual machine appliance with Cloud-Init provisioning." .
+
+dsf:LiveBootableISO a owl:Class ;
+    rdfs:subClassOf cco:InformationBearingArtifact ;
+    rdfs:label "Live Bootable ISO" ;
+    rdfs:comment "A hybrid live ISO image containing squashfs rootfs and automated DarkOS birth services." .
+
+#################################################################
+#    Tier 3: Verification, Toulmin Evidence & Safety
+#################################################################
+
+dsf:ToulminArgument a owl:Class ;
+    rdfs:subClassOf bfo:InformationContentEntity ;
+    rdfs:label "Toulmin Argument" ;
+    rdfs:comment "A structured dialectical argument grounding a claim in empirical grounds and warrants (Standard 39)." .
+
+dsf:ToulminClaim a owl:Class ;
+    rdfs:subClassOf cco:DescriptiveInformationContentEntity ;
+    rdfs:label "Toulmin Claim" .
+
+dsf:ToulminGrounds a owl:Class ;
+    rdfs:subClassOf cco:DescriptiveInformationContentEntity ;
+    rdfs:label "Toulmin Grounds" .
+
+dsf:ToulminWarrant a owl:Class ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity ;
+    rdfs:label "Toulmin Warrant" .
+
+dsf:ToulminBacking a owl:Class ;
+    rdfs:subClassOf cco:DescriptiveInformationContentEntity ;
+    rdfs:label "Toulmin Backing" .
+
+dsf:VerificationGate a owl:Class ;
+    rdfs:subClassOf cco:ActOfVerification ;
+    rdfs:label "Verification Gate" ;
+    rdfs:comment "A formal quality check (e.g. pytest suite, compliance scanner, safety gate)." .
+
+dsf:DualGateIntrospection a owl:Class ;
+    rdfs:subClassOf cco:ActOfVerification ;
+    rdfs:label "Dual-Gate Introspection" ;
+    rdfs:comment "Mandatory pre-planning and pre-action complexity budget and blast radius evaluation." .
+
+dsf:SafetyOfficerGate a owl:Class ;
+    rdfs:subClassOf cco:ActOfVerification ;
+    rdfs:label "Safety Officer Gate" ;
+    rdfs:comment "Pre-flight audit of proposed shell commands and AST diffs against host destruction." .
+
+#################################################################
+#    Tier 3: Domain Object Properties
+#################################################################
+
+dsf:enforcesStandard a owl:ObjectProperty ;
+    rdfs:domain dsf:DarkSoftwareFactory ;
+    rdfs:range dsf:OperationalStandard ;
+    rdfs:label "enforces standard" .
+
+dsf:governedByTenet a owl:ObjectProperty ;
+    rdfs:domain dsf:DarkSoftwareFactory ;
+    rdfs:range dsf:ConstitutionalTenet ;
+    rdfs:label "governed by tenet" .
+
+dsf:hasStratumTier a owl:ObjectProperty ;
+    rdfs:domain dsf:DarkSoftwareFactory ;
+    rdfs:range dsf:PosetStratum ;
+    rdfs:label "has stratum tier" .
+
+dsf:executesWithinRuntime a owl:ObjectProperty ;
+    rdfs:domain cco:PlannedProcess ;
+    rdfs:range dsf:ExecutionRuntime ;
+    rdfs:label "executes within runtime" .
+
+dsf:hasToulminEvidence a owl:ObjectProperty ;
+    rdfs:domain cco:DescriptiveInformationContentEntity ;
+    rdfs:range dsf:ToulminArgument ;
+    rdfs:label "has Toulmin evidence" .

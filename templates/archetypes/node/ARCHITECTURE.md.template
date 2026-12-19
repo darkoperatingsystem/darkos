@@ -1,0 +1,15 @@
+# Architectural Blueprint: {{PROJECT_NAME}}
+
+## 1. System Overview
+{{PROJECT_NAME}} is an autonomous operational node within the Dark Software Factory ecosystem operating at Poset Stratum Tier {{STRATUM_TIER}} ({{STRATUM_NAME}}).
+
+```mermaid
+flowchart TD
+    CLI["CLI Entry Point (src/{{SLUG}}/cli.py)"] --> Core["NodeEngine (src/{{SLUG}}/core.py)"]
+    Core --> Telemetry["Health & Execution Telemetry"]
+    Tests["Verification Suite (test/test_core.py)"] --> Core
+```
+
+## 2. Security & Boundaries
+- Strict non-root execution and ephemeral container sandbox ({{EXECUTOR}}).
+- Standard 31 sovereign boundary isolation (CRMA).

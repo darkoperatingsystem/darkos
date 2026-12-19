@@ -1,0 +1,2391 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "project_name": "Dark Software Factory OS (DarkOS)",
+  "repository": "darkoperatingsystem/darkos",
+  "last_updated": "2026-11-19T02:35:50Z",
+  "summary": {
+    "total_capabilities": 70,
+    "operational": 6,
+    "mechanism_verified": 59,
+    "beta": 0,
+    "planned": 0,
+    "categories": [
+      "Appliances & Virtualization",
+      "Autonomous Swarms & Execution",
+      "Fleet Orchestration & Seeding",
+      "Quality Gates & Verification",
+      "Introspection & Metrics",
+      "Domain Languages & Compilers",
+      "Documentation & Reporting",
+      "Knowledge & Semantic Ontologies"
+    ],
+    "simulation": 2,
+    "prototype": 2,
+    "withdrawn": 1
+  },
+  "quick_answers": {
+    "can_create_working_docker_image": {
+      "supported": true,
+      "capability_id": "CAP-IMAGE-DOCKER",
+      "command": "darkos image build --tag darkos/cvm:latest",
+      "script": "scripts/build_cvm_image.sh",
+      "dockerfiles": [
+        "docker/Dockerfile.cvm",
+        "docker/Dockerfile.appliance"
+      ],
+      "details": "Builds hermetic, reproducible Docker/OCI images pre-seeded with DarkOS runtime, CLI, testing tools, and archetype templates."
+    },
+    "can_create_working_iso": {
+      "supported": true,
+      "capability_id": "CAP-IMAGE-ISO",
+      "command": "darkos iso build --output dist/darkos-cvm.iso",
+      "script": "scripts/build_cvm_iso.sh",
+      "details": "Generates bootable hybrid live ISO appliances equipped with GRUB bootloader, Linux kernel, squashfs rootfs, and autonomous darkos-birth.service."
+    },
+    "can_execute_kvm_cvm_sandbox": {
+      "supported": true,
+      "capability_id": "CAP-EXEC-CVM",
+      "command": "darkos boot --executor cvm --memory 2g --cpus 2.0 --offline",
+      "details": "Executes builds and test suites inside isolated, non-root, network-isolated container/CVM sandboxes with memory caps, CPU limits, read-only root, and dual-tier timeout killing."
+    },
+    "can_create_working_kvm_image": {
+      "supported": true,
+      "capability_id": "CAP-IMAGE-KVM",
+      "roadmap_milestone": "Milestone 35",
+      "command": "darkos kvm build --format qcow2 --size 2048",
+      "script": "scripts/build_kvm_image.sh",
+      "details": "Builds bootable qcow2/raw KVM virtual machine disk images utilizing CVM rootfs projection, user-space ext4 formatting (mke2fs -d), qemu-img convert, and Cloud-Init NoCloud automated provisioning."
+    }
+  },
+  "capabilities": [
+    {
+      "id": "CAP-IMAGE-KVM",
+      "name": "KVM Virtual Machine Disk Appliance Builder",
+      "category": "Appliances & Virtualization",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Generates bootable qcow2 and raw virtual disk images for QEMU/KVM hypervisors utilizing CVM rootfs projection, user-space ext4 population, and Cloud-Init NoCloud automated provisioning.",
+      "entrypoints": {
+        "cli": "darkos kvm build [--format qcow2|raw] [--size SIZE] [--output PATH] [--cloud-init]",
+        "api": "darkos.control.kvm.CVMDiskImageBuilder.build_disk_image",
+        "script": "scripts/build_kvm_image.sh"
+      },
+      "inputs": [
+        "CVM Rootfs / Docker Appliance",
+        "Cloud-Init user-data/meta-data"
+      ],
+      "outputs": [
+        "KVM Disk Image (e.g. dist/darkos-cvm.qcow2, dist/darkos-cvm.raw)"
+      ],
+      "verification_command": "pytest test/test_kvm_image_builder.py",
+      "tags": [
+        "kvm",
+        "qcow2",
+        "raw",
+        "virtual-machine",
+        "hypervisor",
+        "qemu",
+        "cloud-init",
+        "appliance"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_kvm_image_builder.py"
+    },
+    {
+      "id": "CAP-EXEC-KVM",
+      "name": "KVM Hardware Virtual Machine Execution Engine",
+      "category": "Appliances & Virtualization",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Executes build, test, and workload commands inside isolated KVM hardware virtual machines with QEMU virtualization, kernel isolation, and automatic TCG emulation fallback.",
+      "entrypoints": {
+        "cli": "darkos boot --executor kvm [--image PATH] [--memory MEM] [--cpus CPUS]",
+        "api": "darkos.control.kvm.KVMExecutor.run_command"
+      },
+      "inputs": [
+        "KVM disk image / kernel",
+        "Workload commands"
+      ],
+      "outputs": [
+        "Execution result dictionary (exit_code, stdout, stderr, duration_ms, executor: kvm)"
+      ],
+      "verification_command": "pytest test/test_kvm_image_builder.py -k test_kvm_executor",
+      "tags": [
+        "kvm",
+        "qemu",
+        "hardware-virtualization",
+        "isolation",
+        "sandbox",
+        "hypervisor"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_kvm_image_builder.py -k test_kvm_executor"
+    },
+    {
+      "id": "CAP-IMAGE-DOCKER",
+      "name": "Hermetic CVM Docker Container Image Builder",
+      "category": "Appliances & Virtualization",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Builds reproducible, hermetic Docker/OCI container appliances pre-seeded with DarkOS runtime, CLI, and PTIA templates.",
+      "entrypoints": {
+        "cli": "darkos image build [--tag TAG] [--dockerfile PATH] [--context DIR] [--push]",
+        "api": "darkos.control.image.CVMImageBuilder.build_image",
+        "script": "scripts/build_cvm_image.sh"
+      },
+      "inputs": [
+        "docker/Dockerfile.cvm",
+        "docker/Dockerfile.appliance"
+      ],
+      "outputs": [
+        "Docker Image (e.g. darkos/cvm:latest, darkos/appliance:latest)"
+      ],
+      "verification_command": "pytest test/test_image_iso_builder.py -k test_cvm_image_builder",
+      "tags": [
+        "docker",
+        "container",
+        "cvm",
+        "sandbox",
+        "oci",
+        "appliance"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_image_iso_builder.py -k test_cvm_image_builder"
+    },
+    {
+      "id": "CAP-IMAGE-ISO",
+      "name": "Bootable Live ISO Appliance Builder",
+      "category": "Appliances & Virtualization",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Generates bootable hybrid live ISO appliances equipped with GRUB bootloader, Linux kernel, and systemd darkos-birth.service daemon.",
+      "entrypoints": {
+        "cli": "darkos iso build [--output PATH] [--label LABEL] [--kernel PATH] [--strict] [--allow-stub]",
+        "api": "darkos.control.image.CVMISOBuilder.build_iso",
+        "script": "scripts/build_cvm_iso.sh"
+      },
+      "inputs": [
+        "kernel",
+        "initrd",
+        "rootfs",
+        "docker/systemd/darkos-birth.service"
+      ],
+      "outputs": [
+        "Bootable ISO file (e.g. dist/darkos-cvm.iso)"
+      ],
+      "verification_command": "pytest test/test_image_iso_builder.py -k test_cvm_iso_builder",
+      "tags": [
+        "iso",
+        "bootable",
+        "grub",
+        "bare-metal",
+        "appliance",
+        "live-cd",
+        "xorriso"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_image_iso_builder.py -k test_cvm_iso_builder"
+    },
+    {
+      "id": "CAP-EXEC-CVM",
+      "name": "Isolated CVM / Container Virtualization Sandbox",
+      "category": "Appliances & Virtualization",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Executes arbitrary build, test, and verification commands inside isolated ephemeral Docker/OCI container sandboxes with memory caps, CPU limits, read-only root, network isolation, and dual-tier timeout process killing.",
+      "entrypoints": {
+        "cli": "darkos boot --executor [auto|docker|cvm|subprocess] [--image IMG] [--memory MEM] [--cpus CPUS] [--offline]",
+        "api": "darkos.isolation.cvm.CVMExecutor.run_command",
+        "factory": "darkos.isolation.executor.ExecutorFactory.get_executor"
+      },
+      "inputs": [
+        "Host repository path",
+        "Command argv",
+        "Resource limits"
+      ],
+      "outputs": [
+        "Execution returncode",
+        "stdout string",
+        "stderr string",
+        "execution telemetry"
+      ],
+      "verification_command": "pytest test/test_cvm_executor.py -v",
+      "tags": [
+        "cvm",
+        "kvm",
+        "sandbox",
+        "security",
+        "isolation",
+        "hermetic"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_cvm_executor.py -v"
+    },
+    {
+      "id": "CAP-BOOT-REPAIR-LOOP",
+      "name": "Test-Driven Repair Loop MVP (darkos boot)",
+      "category": "Autonomous Swarms & Execution",
+      "status": "OPERATIONAL",
+      "description": "Given a git repository with a failing test command, asks an LLM (Anthropic or OpenAI-compatible, or --mock) for whole-file patches, gates them through an AST/secret scanner, verifies with the unmodified tests inside an offline-by-default container (pytest pass counts checked; zero collected tests is not a pass), honours budgets and a cross-process sentinel kill switch, and commits only on green, to a factory/<milestone>-<phase> branch (never the current branch). Not a spec-to-ship factory: no spec->plan decomposition, planner node, or real-LLM worker swarm.",
+      "entrypoints": {
+        "cli": "darkos boot [PATH] [--instruction TEXT] [--executor EXECUTOR] [--llm-cli claude|agy] [--test-cmd CMD] [--test-timeout S] [--max-iterations N] [--mock] [--allow-network] [--max-tokens N] [--max-seconds S] [--max-llm-calls N] [--push]",
+        "api": "darkos.isolation.runtime.FactoryRuntime.execute"
+      },
+      "inputs": [
+        "Git repository with a failing test command",
+        "Task instruction",
+        "LLM provider credentials (or --mock)"
+      ],
+      "outputs": [
+        "Verified whole-file patches",
+        "Journal entry",
+        "Git commit on green"
+      ],
+      "verification_command": "pytest test/test_e2e_unattended.py test/test_loop_security_gate.py -q",
+      "tags": [
+        "repair-loop",
+        "tdd",
+        "boot",
+        "kill-switch",
+        "mvp"
+      ],
+      "evidence_grade": "E2",
+      "evidence_ref": "journal/2026-11-20-second-real-self-build-experiment.md"
+    },
+    {
+      "id": "CAP-AUTO-BOOT",
+      "name": "Factory Boot Machinery (LangGraph state machine)",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "description": "LangGraph state-machine machinery behind darkos boot (role nodes LineLead, SafetyOfficer, FloorLead). Mechanism verified under mock/deterministic tests; the roles are graph nodes, not a swarm of independent real-LLM workers. See CAP-BOOT-REPAIR-LOOP for the verified end-to-end repair loop.",
+      "entrypoints": {
+        "cli": "darkos boot [--instruction TEXT] [--executor EXECUTOR] [--max-iterations N] [--offline]",
+        "api": "darkos.isolation.runtime.FactoryRuntime.execute",
+        "machinery": "darkos.control.machinery.build_factory_machinery"
+      },
+      "inputs": [
+        "planning/INTENT.md",
+        "planning/STATE.md",
+        "Task instruction"
+      ],
+      "outputs": [
+        "Synthesized code diffs",
+        "Passing test logs",
+        "Atomic git commit"
+      ],
+      "verification_command": "pytest test/test_factory_boot.py test/test_autonomous_lifecycle.py -v",
+      "tags": [
+        "langgraph",
+        "autonomous",
+        "ignition",
+        "runtime",
+        "llm"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_factory_boot.py test/test_autonomous_lifecycle.py -v"
+    },
+    {
+      "id": "CAP-SPEC-TO-SHIP-FACTORY",
+      "name": "Spec-to-Plan-to-Ship Autonomous Factory",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "roadmap_milestone": "Milestone 67",
+      "description": "5-phase Spec-to-Plan-to-Ship autonomous pipeline: SpecGate (ambiguity scoring + IntentTranspiler DarkIR/SMT invariant verification), PlannerNode/TaskDAG (file-disjoint topological wave planning), SpecTestSynthesizer (SHA-256 TestLockManifest), WorktreeSwarmRunner + WorktreeMerger (concurrent isolated git worktree workers with deterministic --no-ff wave merging), and ReleasePackager + ShipPipeline (post-build ontology hook, compliance gate, CycloneDX 1.5 SBOM, Ed25519/SHA-256 signing, and atomic factory/<milestone>-<phase> commit) via darkos boot --spec-to-ship.",
+      "entrypoints": {
+        "cli": "darkos boot [PATH] --spec-to-ship [--ambiguity-threshold FLOAT] [--instruction TEXT] [--executor EXECUTOR] [--llm-cli claude|agy] [--test-cmd CMD] [--test-timeout S] [--mock] [--push]",
+        "api": "darkos.control.ship_pipeline.ShipPipeline.run"
+      },
+      "inputs": [
+        "planning/INTENT.md or --instruction specification",
+        "Target git repository",
+        "Executor and budget configuration"
+      ],
+      "outputs": [
+        "Verified TaskDAG and SHA-256 TestLockManifest",
+        "Merged factory/<milestone>-<phase> branch",
+        "CycloneDX 1.5 SBOM and optional Ed25519/SHA-256 release signature"
+      ],
+      "verification_command": "pytest test/test_spec_gate.py test/test_planner_dag.py test/test_test_synth.py test/test_worktree_swarm.py test/test_release_packager.py test/test_ship_pipeline.py -q",
+      "tags": [
+        "spec-to-ship",
+        "spec-gate",
+        "planner-dag",
+        "test-synth",
+        "worktree-swarm",
+        "release-packager",
+        "autonomous",
+        "milestone-67"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_spec_gate.py test/test_planner_dag.py test/test_test_synth.py test/test_worktree_swarm.py test/test_release_packager.py test/test_ship_pipeline.py -q"
+    },
+    {
+      "id": "CAP-INIT-SCAFFOLD",
+      "name": "Python-Native Repository Scaffolder & Bootstrapper",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "description": "100% Python-native scaffolding engine creating full standard directory topologies, factory.config.json manifests, git pre-commit hooks, and passing test baselines.",
+      "entrypoints": {
+        "cli": "darkos init <target_path> [--name NAME] [--tier TIER] [--domain DOMAIN] [--force]",
+        "api": "darkos.control.init.RepositoryScaffolder.bootstrap_repository",
+        "script": "scripts/bootstrap_repo.sh"
+      },
+      "inputs": [
+        "Target directory",
+        "Poset stratum tier",
+        "Project metadata"
+      ],
+      "outputs": [
+        "Bootstrapped repository node adhering to DarkOS standards"
+      ],
+      "verification_command": "pytest test/test_autonomous_lifecycle.py -k test_scaffolder",
+      "tags": [
+        "init",
+        "scaffold",
+        "bootstrap",
+        "genesis",
+        "ptia"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_autonomous_lifecycle.py -k test_scaffolder"
+    },
+    {
+      "id": "CAP-PTIA-TEMPLATES",
+      "name": "Prototypical Template Isolation Vault (PTIA)",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Vault of 30 canonical standalone archetype templates for multi-agent drivers (AGY, Claude Code, Cursor), Python configurations, git hooks, and replays, isolating code from shell scripts.",
+      "entrypoints": {
+        "vault_path": "templates/archetypes/node/",
+        "api": "darkos.control.init.RepositoryScaffolder.render_template"
+      },
+      "inputs": [
+        "Template macro variables ({{PROJECT_NAME}}, {{SLUG}}, etc.)"
+      ],
+      "outputs": [
+        "Instantiated standalone files in bootstrapped repositories"
+      ],
+      "verification_command": "./scripts/verify_factory_compliance.sh .",
+      "tags": [
+        "ptia",
+        "templates",
+        "archetypes",
+        "macro-substitution"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "./scripts/verify_factory_compliance.sh ."
+    },
+    {
+      "id": "CAP-FLEET-SYNC",
+      "name": "Multi-Repository Fleet Scanner & Poset DAG Synchronizer",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Discovers all ecosystem nodes across 9 semantic domains, classifies Poset lattice ranks (Tiers 10-70), enforces pre-sync git cleanliness gates and per-node file locks, and synchronizes central skills, compliance scripts, and standards with automatic transactional rollback.",
+      "entrypoints": {
+        "cli": "darkos fleet [status|sync|inject|verify] [--skip-dirty] [--force-dirty] [--require-clean] [--no-locks] [--dry-run] [--strict] [--json]",
+        "api": "darkos.control.fleet.FleetSynchronizer.sync_fleet"
+      },
+      "inputs": [
+        "Ecosystem workspace roots",
+        "Central skills vault"
+      ],
+      "outputs": [
+        "Synchronized fleet members",
+        "Fleet topology telemetry",
+        "Lock telemetry"
+      ],
+      "verification_command": "pytest test/test_fleet_sync.py test/test_resilience_wave4.py -v",
+      "tags": [
+        "fleet",
+        "multi-repo",
+        "poset",
+        "lattice",
+        "crma",
+        "synchronization",
+        "file-lock",
+        "cleanliness-gate"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_fleet_sync.py test/test_resilience_wave4.py -v"
+    },
+    {
+      "id": "CAP-ANCHOR-INJECT",
+      "name": "Non-Destructive HTML Comment Block Anchor Injector",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Injects or updates anchored content bounded by immutable HTML markers (<!-- SEED_BRAIN_GH_START: id --> ... <!-- SEED_BRAIN_GH_END: id -->) with strict idempotency and zero corruption of user code.",
+      "entrypoints": {
+        "cli": "darkos fleet inject <path> --block-id <id> --content <text>",
+        "api": "darkos.control.fleet.FleetSynchronizer.inject_anchor"
+      },
+      "inputs": [
+        "Target markdown file",
+        "Block ID",
+        "Content string"
+      ],
+      "outputs": [
+        "Safely updated file with surrounding user text preserved"
+      ],
+      "verification_command": "pytest test/test_fleet_sync.py -k test_inject_anchor",
+      "tags": [
+        "anchor",
+        "injection",
+        "idempotent",
+        "non-destructive",
+        "markdown"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_fleet_sync.py -k test_inject_anchor"
+    },
+    {
+      "id": "CAP-ANCHOR-VERIFY",
+      "name": "Anchor Block Integrity & Balance Linter",
+      "category": "Quality Gates & Verification",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Scans all markdown documents across a repository to detect unclosed, mismatched, nested, or orphaned anchor blocks, reporting line numbers and file paths.",
+      "entrypoints": {
+        "cli": "darkos fleet verify [<path>] [--strict] [--json]",
+        "api": "darkos.control.fleet.FleetSynchronizer.verify_anchors"
+      },
+      "inputs": [
+        "Repository path or markdown file"
+      ],
+      "outputs": [
+        "AnchorVerificationResult (valid boolean, error list, block list)"
+      ],
+      "verification_command": "pytest test/test_fleet_sync.py -k test_verify",
+      "tags": [
+        "linter",
+        "anchor",
+        "verification",
+        "integrity"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_fleet_sync.py -k test_verify"
+    },
+    {
+      "id": "CAP-BIRTH-LIFECYCLE",
+      "name": "Zero-Touch Appliance First-Boot Birth Lifecycle",
+      "category": "Appliances & Virtualization",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Systemd service daemon executing upon initial boot of container/ISO appliances to inspect /workspace, scaffold project DNA if uninitialized, verify compliance, and signal ready state.",
+      "entrypoints": {
+        "cli": "darkos birth [--workspace PATH] [--tier TIER] [--strict]",
+        "api": "darkos.control.image.BirthLifecycle.execute_birth",
+        "service": "docker/systemd/darkos-birth.service",
+        "script": "docker/darkos-birth.sh"
+      },
+      "inputs": [
+        "/workspace mount point"
+      ],
+      "outputs": [
+        "Scaffolded workspace",
+        "Birth log in /var/log/darkos-birth.log"
+      ],
+      "verification_command": "pytest test/test_image_iso_builder.py -k test_birth",
+      "tags": [
+        "birth",
+        "lifecycle",
+        "systemd",
+        "appliance",
+        "first-boot"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_image_iso_builder.py -k test_birth"
+    },
+    {
+      "id": "CAP-UPDATE-CLIENT",
+      "name": "Continuous Upstream Update Client",
+      "category": "Appliances & Virtualization",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Queries upstream git origins from deployed CVM/ISO appliances to synchronize standards, templates, and principles non-destructively.",
+      "entrypoints": {
+        "cli": "darkos update [--dry-run] [--remote URL] [--branch BRANCH]",
+        "api": "darkos.control.image.UpdateClient.sync_updates"
+      },
+      "inputs": [
+        "Upstream repository URL",
+        "Local repository path"
+      ],
+      "outputs": [
+        "Updated standards and templates without clobbering sovereign state"
+      ],
+      "verification_command": "pytest test/test_image_iso_builder.py -k test_update",
+      "tags": [
+        "update",
+        "sync",
+        "upstream",
+        "maintenance"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_image_iso_builder.py -k test_update"
+    },
+    {
+      "id": "CAP-CHANGELOG-GATE",
+      "name": "Pre-Commit Documentation Drift & Changelog Gate",
+      "category": "Quality Gates & Verification",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Pre-commit verification engine that inspects staged git deltas, detects documentation drift when substantive source code is modified, and validates docs/CHANGELOG.md freshness.",
+      "entrypoints": {
+        "cli": "darkos changelog [status|verify|generate|append] [--strict] [--json]",
+        "api": "darkos.control.changelog.ChangelogManager.verify_pre_commit",
+        "hook": ".git/hooks/pre-commit",
+        "script": "scripts/hookback.sh --pre-commit"
+      },
+      "inputs": [
+        "Git index (staged files)"
+      ],
+      "outputs": [
+        "Pass/fail gate exit code",
+        "Telemetry status of changelog"
+      ],
+      "verification_command": "pytest test/test_changelog_sync.py -v",
+      "tags": [
+        "changelog",
+        "pre-commit",
+        "quality-gate",
+        "documentation-sync"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_changelog_sync.py -v"
+    },
+    {
+      "id": "CAP-DOCS-TRUTH-GATE",
+      "name": "Generated Documentation Facts & Docs Truth Gate",
+      "category": "Quality Gates & Verification",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Derives documented counts (version, tenets, standards, capabilities) from their source artefacts, writes them into a generated README facts block, and fails when the block is stale, a live doc states a wrong count, or a relative Markdown link is broken.",
+      "entrypoints": {
+        "cli": "darkos docs [facts|generate|verify] [--root PATH] [--json]",
+        "api": "darkos.control.doc_verify.verify_docs",
+        "script": "scripts/local_ci.sh"
+      },
+      "inputs": [
+        "src/darkos/__init__.py",
+        "docs/TENETS.md",
+        "standards/NN_*.md",
+        "docs/capabilities.json",
+        "Live Markdown docs"
+      ],
+      "outputs": [
+        "README.md generated facts block",
+        "Pass/fail gate exit code with file:line problems"
+      ],
+      "verification_command": "pytest test/test_docs_verify.py -v",
+      "tags": [
+        "documentation",
+        "truth",
+        "quality-gate",
+        "documentation-sync"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_docs_verify.py -v"
+    },
+    {
+      "id": "CAP-INTROSPECT-AST",
+      "name": "Dual-Gate AST Complexity & Behemoth Introspection",
+      "category": "Introspection & Metrics",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Performs static AST code inspection measuring lines of code (LOC <= 250), branching depth (<= 4), and class density, forecasting monoliths before commit.",
+      "entrypoints": {
+        "cli": "darkos introspect [<path>] [--strict] [--json] [--draft-adr]",
+        "api": "darkos.introspect.analyzer.ComplexityAnalyzer.analyze_directory"
+      },
+      "inputs": [
+        "Target source directory"
+      ],
+      "outputs": [
+        "Complexity scorecard",
+        "Violations table",
+        "Draft ADRs"
+      ],
+      "verification_command": "pytest test/test_introspect.py -v",
+      "tags": [
+        "ast",
+        "complexity",
+        "introspection",
+        "anti-entropy",
+        "metrics"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_introspect.py -v"
+    },
+    {
+      "id": "CAP-WORKSPACE-ROUTING",
+      "name": "9-Domain Workspace Taxonomy Routing & Drift Reconciliation",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Manages canonical 9-domain semantic taxonomy (data-science, cybersecurity, autonomous-ai, systems-programming, etc.), auditing workspace layout and reconciling path drift.",
+      "entrypoints": {
+        "cli": "darkos workspace [status|scaffold|drift|clone] [--json]",
+        "api": "darkos.workspace.WorkspaceManager"
+      },
+      "inputs": [
+        "Local workspace roots"
+      ],
+      "outputs": [
+        "Domain routing tables",
+        "Drift audit reports"
+      ],
+      "verification_command": "pytest test/test_workspace.py -v",
+      "tags": [
+        "workspace",
+        "taxonomy",
+        "domains",
+        "routing",
+        "drift"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_workspace.py -v"
+    },
+    {
+      "id": "CAP-SYSTEM-DISCOVER",
+      "name": "Universal Workstation & System Discovery Scanner",
+      "category": "Introspection & Metrics",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Zero-dependency sensory discovery engine scanning Linux, macOS, and container environments to catalog software projects, git status, and tech stacks.",
+      "entrypoints": {
+        "cli": "darkos discover [<root>] [--json] [--report FILE]",
+        "api": "darkos.discover.scanner.SystemScanner.scan"
+      },
+      "inputs": [
+        "Host filesystem root paths"
+      ],
+      "outputs": [
+        "Inventory catalog JSON",
+        "Markdown discovery report"
+      ],
+      "verification_command": "pytest test/test_discover.py -v",
+      "tags": [
+        "discovery",
+        "sensory",
+        "inventory",
+        "catalog",
+        "scanner"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_discover.py -v"
+    },
+    {
+      "id": "CAP-DARKLANG-DSL",
+      "name": "DarkLang DSL & Multi-Scale Temporal DarkIR Compiler",
+      "category": "Domain Languages & Compilers",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Strongly-typed declarative/imperative DSL compiler generating DarkIR execution models across 4 temporal horizons (Nano, Micro, Meso, Macro) with bash code generation.",
+      "entrypoints": {
+        "cli": "darkos lang [validate|compile|inspect|status] <file> [--horizon H] [--json]",
+        "api": "darkos.lang.parser.DarkLangParser.parse_file",
+        "ir": "darkos.lang.ir.DarkIRManifest"
+      },
+      "inputs": [
+        ".dark manifest files"
+      ],
+      "outputs": [
+        "DarkIR model JSON",
+        "Executable shell scripts"
+      ],
+      "verification_command": "pytest test/test_darklang.py -v",
+      "tags": [
+        "dsl",
+        "darklang",
+        "darkir",
+        "compiler",
+        "horizons"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_darklang.py -v",
+      "requires": [
+        "native"
+      ]
+    },
+    {
+      "id": "CAP-REPORT-LATEX",
+      "name": "Publication-Grade Technical Report & PDF Compiler",
+      "category": "Documentation & Reporting",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Introspects factory state, synthesizes exhaustive technical reports in Markdown and LaTeX, and compiles publication-quality PDF documents using pdflatex.",
+      "entrypoints": {
+        "skill": "skills/factory-report/SKILL.md",
+        "output_dir": "docs/report/",
+        "latex_compiler": "pdflatex -interaction=nonstopmode dark_software_factory_technical_report.tex"
+      },
+      "inputs": [
+        "Constitutional tenets",
+        "Standards",
+        "Architecture blueprints"
+      ],
+      "outputs": [
+        "Markdown report",
+        "LaTeX source",
+        "Compiled PDF treatise"
+      ],
+      "verification_command": "pdfinfo docs/report/dark_software_factory_technical_report.pdf",
+      "tags": [
+        "latex",
+        "pdf",
+        "report",
+        "documentation",
+        "pdflatex"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pdfinfo docs/report/dark_software_factory_technical_report.pdf",
+      "requires": [
+        "native"
+      ]
+    },
+    {
+      "id": "CAP-COCKPIT-STATUS",
+      "name": "Multi-Plane Operational Terminal Cockpit",
+      "category": "Autonomous Swarms & Execution",
+      "status": "OPERATIONAL",
+      "description": "Multi-plane terminal status cockpit visualizing triadic node connectivity, target repository intent/state, and verification/compliance health in real-time.",
+      "entrypoints": {
+        "cli": "darkos status [--target DIR] [--json]",
+        "api": "darkos.cockpit.CockpitRenderer.render"
+      },
+      "inputs": [
+        "factory.config.json",
+        "Git state",
+        "INTENT.md",
+        "STATE.md"
+      ],
+      "outputs": [
+        "Visual ASCII cockpit dashboard",
+        "JSON telemetry"
+      ],
+      "verification_command": "pytest test/test_darkos.py -k test_cli_status",
+      "tags": [
+        "cockpit",
+        "telemetry",
+        "status",
+        "dashboard",
+        "plane-renderer"
+      ],
+      "evidence_grade": "E2",
+      "evidence_ref": "docs/EXTERNAL_REPO_VALIDATION_REPORT.md"
+    },
+    {
+      "id": "CAP-ONTOLOGY-4TIER",
+      "name": "4-Tier Realist Ontological Framework & Semantic Subsumption",
+      "category": "Knowledge & Semantic Ontologies",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Formal 4-tier ontological foundation grounded in BFO 2020 (ISO/IEC 21838-2), Common Core Ontologies (CCO), and Dark Software Factory Domain (DSF) semantics in RDF/Turtle, OntoLogic DSL, and OpenCypher.",
+      "entrypoints": {
+        "cli": "darkos ontology [status|verify|lint]",
+        "api": "darkos.ontology.ontology.OntologySpider"
+      },
+      "inputs": [
+        "bfo_2020.logic",
+        "cco_core.logic",
+        "factory_domain.logic",
+        "tier1_bfo_2020.ttl"
+      ],
+      "outputs": [
+        "Validated RDF/Turtle schemas",
+        "OntoLogic AST models",
+        "OpenCypher graph statements"
+      ],
+      "verification_command": "darkos ontology verify",
+      "tags": [
+        "ontology",
+        "bfo",
+        "bfo-2020",
+        "cco",
+        "ontologic",
+        "semantic-web",
+        "owl",
+        "rdf",
+        "opencypher"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "darkos ontology verify",
+      "requires": [
+        "native"
+      ]
+    },
+    {
+      "id": "CAP-ONTOLOGY-SPIDER",
+      "name": "Component Fleet Ontology Spidering & Seeding Engine",
+      "category": "Knowledge & Semantic Ontologies",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Autonomous crawler discovering sovereign component repositories across the fleet hierarchy, extracting AST and capability metadata, and non-destructively seeding Tier 4 component ontology bindings.",
+      "entrypoints": {
+        "cli": "darkos ontology spider [--root DIR] [--dry-run]",
+        "api": "darkos.ontology.ontology.OntologySpider.spider_fleet"
+      },
+      "inputs": [
+        "Component repositories",
+        "capabilities.json",
+        "factory.config.json"
+      ],
+      "outputs": [
+        "component_schema.ttl",
+        "component.logic",
+        "bfo_binding.cql"
+      ],
+      "verification_command": "pytest test/test_ontology.py -k test_spider_fleet_dry_run",
+      "tags": [
+        "spider",
+        "crawler",
+        "ontology-seeding",
+        "fleet-orchestration",
+        "bfo-binding"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_ontology.py -k test_spider_fleet_dry_run"
+    },
+    {
+      "id": "CAP-SAFETY-ENGINE",
+      "name": "Safety Officer & Security Policy Engine",
+      "category": "Quality Gates & Verification",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Audits shell commands, process pipelines, and code diffs before host or container execution, preventing physical device destruction, fork bombs, privilege escalation, and remote code execution while safely permitting virtual disk image formatting and null stream redirections.",
+      "entrypoints": {
+        "api": "darkos.control.safety.SafetyOfficer.audit"
+      },
+      "inputs": [
+        "Shell command string",
+        "Code diff string"
+      ],
+      "outputs": [
+        "Approval verdict (bool)",
+        "Security score (int 0-100)",
+        "Violations list"
+      ],
+      "verification_command": "pytest test/test_resilience_wave1.py",
+      "tags": [
+        "safety",
+        "security",
+        "ast-audit",
+        "command-filter",
+        "sandbox-gate",
+        "resilience"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_resilience_wave1.py"
+    },
+    {
+      "id": "CAP-COGNITIVE-CASCADE",
+      "name": "Multi-Tier Cognitive Substrate & Circuit Breaker Cascade",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Provides multi-tier LLM inference cascade (Cloud API -> Local Ollama/vLLM/llama.cpp server probe -> Deterministic offline heuristic) protected by a 3-state circuit breaker (CLOSED/OPEN/HALF_OPEN), exponential jitter backoff, balanced bracket JSON parsing, and token window budgeting.",
+      "entrypoints": {
+        "api": "darkos.control.llm.GenericLLMClient.complete",
+        "circuit_breaker": "darkos.control.llm.CircuitBreaker",
+        "json_parser": "darkos.control.llm.extract_balanced_json"
+      },
+      "inputs": [
+        "System prompt",
+        "User prompt",
+        "Test failure output"
+      ],
+      "outputs": [
+        "Structured JSON response",
+        "Text response",
+        "Deterministic fallback payload"
+      ],
+      "verification_command": "pytest test/test_resilience_wave2.py",
+      "tags": [
+        "llm",
+        "circuit-breaker",
+        "cognitive-substrate",
+        "balanced-json",
+        "token-budget",
+        "resilience",
+        "ollama",
+        "vllm"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_resilience_wave2.py"
+    },
+    {
+      "id": "CAP-TRANSACTIONAL-SYNTHESIS",
+      "name": "Transactional Code Synthesizer & Workspace Rollback Buffer",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Provides transactional in-memory snapshot buffering and atomic rollback for autonomous code synthesis. Automatically restores repository files to pre-hypothesis baseline if verification fails to converge or triggers anti-spinning bounds. (Mechanism verified: snapshotting, rollback, and anti-spinning bounds verified deterministically; LLM hypothesis generation simulated).",
+      "entrypoints": {
+        "api": "darkos.control.synthesizer.CodeSynthesizer.synthesize_and_apply",
+        "transaction": "darkos.control.synthesizer.SynthesisTransaction",
+        "rollback": "darkos.control.synthesizer.CodeSynthesizer.rollback_active"
+      },
+      "inputs": [
+        "Target repository directory",
+        "Task instruction",
+        "Failing test diagnostics"
+      ],
+      "outputs": [
+        "SynthesisResult with applied patches and transaction handle",
+        "Rollback restoration telemetry"
+      ],
+      "verification_command": "pytest test/test_resilience_wave3.py",
+      "tags": [
+        "synthesis",
+        "transaction",
+        "snapshot",
+        "rollback",
+        "anti-spinning",
+        "resilience",
+        "code-repair"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_resilience_wave3.py"
+    },
+    {
+      "id": "CAP-COW-SANDBOX",
+      "name": "Ephemeral Copy-on-Write (COW) Container Workspace Sandboxing",
+      "category": "Appliances & Virtualization",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Executes builds and test suites inside isolated ephemeral copy-on-write staging workspaces with cross-platform user identity mapping, completely shielding host files from destructive guest commands (e.g. rm -rf) and optionally synchronizing approved changes.",
+      "entrypoints": {
+        "cli": "darkos boot --cow --cow-sync --user-mapping [auto|none|keep-id]",
+        "api": "darkos.isolation.cvm.CVMExecutor.run_command"
+      },
+      "inputs": [
+        "Host workspace path",
+        "Verification command",
+        "User mapping mode"
+      ],
+      "outputs": [
+        "Execution telemetry dict with cow_workspace and cow_synced status badges"
+      ],
+      "verification_command": "pytest test/test_resilience_wave3.py",
+      "tags": [
+        "cvm",
+        "cow",
+        "copy-on-write",
+        "sandbox",
+        "container",
+        "isolation",
+        "user-mapping",
+        "podman",
+        "docker"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_resilience_wave3.py"
+    },
+    {
+      "id": "CAP-DOS-LOGO",
+      "name": "Retro 1990s MS-DOS 80x25 ANSI.SYS Splash & Visual Showcase",
+      "category": "Documentation & Tooling",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Authentic 1990s MS-DOS 80x25 CP437 box-drawing and EGA/VGA 16-color ANSI splash screen renderer and asset showcase with plain text ASCII fallback and automated incidental generator tooling.",
+      "entrypoints": {
+        "cli": "darkos logo [--plain]",
+        "api": "darkos.commands.logo.LogoCommand.execute",
+        "script": "scripts/generate_dos_logo.py"
+      },
+      "inputs": [
+        "assets/logo.ascii",
+        "assets/logo_dos.txt",
+        "assets/logo_dos.ans"
+      ],
+      "outputs": [
+        "Rendered 16-color ANSI splash screen",
+        "Plain text ASCII terminal block"
+      ],
+      "verification_command": "pytest test/test_darkos.py -k test_cli_logo",
+      "tags": [
+        "dos",
+        "ansi",
+        "ascii",
+        "cp437",
+        "logo",
+        "splash",
+        "ega",
+        "vga",
+        "retro"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_darkos.py -k test_cli_logo"
+    },
+    {
+      "id": "CAP-EVENT-FABRIC",
+      "name": "Tier 0 Embedded Event Bus & Speculative Swarm Messaging Fabric",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Tier 0 embedded in-memory (AsyncIO) and persistent ACID (SQLite WAL) messaging transport engine providing decoupled task execution, out-of-band preemption, and speculative multi-model synthesis swarms with first-past-the-post racing.",
+      "entrypoints": {
+        "api": "darkos.control.events.AsyncIOEventBus",
+        "benchmark": "darkos.control.benchmark.MessageBrokerBenchmarkHarness",
+        "swarm": "darkos.control.swarm.SpeculativeSwarmCoordinator",
+        "runtime": "darkos.control.decoupled.DecoupledFactoryRuntime"
+      },
+      "inputs": [
+        "EventEnvelope payloads",
+        "Topic patterns",
+        "Swarm worker tasks"
+      ],
+      "outputs": [
+        "Durable event records in SQLite WAL",
+        "Latency distribution benchmarks",
+        "Accepted candidate code patches"
+      ],
+      "verification_command": "pytest test/test_event_broker_research.py",
+      "tags": [
+        "event-bus",
+        "events",
+        "sqlite-wal",
+        "asyncio",
+        "swarms",
+        "speculative-racing",
+        "preemption",
+        "decoupled"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_event_broker_research.py"
+    },
+    {
+      "id": "CAP-DARKAGENT-MESH",
+      "name": "DarkAgent Wire Mesh & Inter-Agent Communication Protocol",
+      "category": "Autonomous Swarms & Execution",
+      "status": "PROTOTYPE",
+      "description": "Standard 47 topology-adaptive communication DSL and binary wire protocol (DAWP-1) supporting zero-copy shared memory, UDS, and distributed NATS event broker routing across agent processes.",
+      "entrypoints": {
+        "cli": "darkos mesh status [--json] | darkos mesh ping <target>",
+        "api": "darkos.control.mesh.DarkMeshRouter.route_message"
+      },
+      "inputs": [
+        "DarkAgent Message Envelopes",
+        "Agent Endpoints"
+      ],
+      "outputs": [
+        "DAWP-1 Binary Wire Frames",
+        "Message Delivery Receipts"
+      ],
+      "verification_command": "pytest test/test_darkagent_mesh.py",
+      "tags": [
+        "mesh",
+        "comms",
+        "dsl",
+        "dawp-1",
+        "wire-protocol",
+        "swarms",
+        "nats",
+        "shm"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_darkagent_mesh.py",
+      "status_note": "Wire mesh routing is unit-tested; `mesh listen` has no exercised multi-node deployment (A+ review P1, D5)."
+    },
+    {
+      "id": "CAP-RECURSIVE-RECON",
+      "name": "Recursive Capability Reconciliation Engine",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Standard 48 / Standard 46 recursive capability manifest reconciliation engine that discovers, inspects, updates, and writes canonical capability manifests across fleet hierarchies with SHA-256 anti-loop fixed-point termination.",
+      "entrypoints": {
+        "cli": "darkos capabilities --sync-subordinates [--recursive] [--dry-run] [--strict]",
+        "api": "darkos.control.reconcile.RecursiveCapabilityReconciler.reconcile_hierarchy"
+      },
+      "inputs": [
+        "Fleet hierarchy AST",
+        "Repository manifests"
+      ],
+      "outputs": [
+        "Reconciled docs/capabilities.json",
+        "docs/CAPABILITIES.md"
+      ],
+      "verification_command": "pytest test/test_recursive_capabilities.py",
+      "tags": [
+        "capabilities",
+        "reconciliation",
+        "fleet",
+        "anti-loop",
+        "sha256",
+        "manifests"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_recursive_capabilities.py"
+    },
+    {
+      "id": "CAP-FAST-TOOLCHAIN",
+      "name": "Universal Fast Python Toolchain & uv Primacy Engine",
+      "category": "Quality Gates & Verification",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Standard 49 / Tenet 48 universal Python toolchain manager prioritizing Astral uv for virtual environment provisioning, package installation, and test execution with seamless virtualenv/venv fallback.",
+      "entrypoints": {
+        "api": "darkos.control.toolchain.PythonToolchain.get_venv_command"
+      },
+      "inputs": [
+        "Environment Path",
+        "Package Specifiers"
+      ],
+      "outputs": [
+        "Configured Virtual Environments",
+        "Resolved Toolchain Commands"
+      ],
+      "verification_command": "pytest test/test_toolchain.py",
+      "tags": [
+        "uv",
+        "toolchain",
+        "python",
+        "virtualenv",
+        "hermeticity",
+        "standard-49"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_toolchain.py"
+    },
+    {
+      "id": "CAP-ONTOLOGY-REALIST",
+      "name": "4-Tier Realist Ontological Framework & Component Fleet Spidering",
+      "category": "Knowledge & Semantic Ontologies",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 38 4-tier realist ontological architecture grounded in BFO 2020 / CCO with OntoLogic DSL compilation, SMT satisfiability checking, and autonomous component fleet spidering.",
+      "entrypoints": {
+        "cli": "darkos ontology spider [--root ROOT] [--dry-run]",
+        "api": "darkos.ontology.ontology.OntologySpider.spider_fleet"
+      },
+      "inputs": [
+        "BFO/CCO Domain Models",
+        "Component Repositories"
+      ],
+      "outputs": [
+        "ontology/component_schema.ttl",
+        "ontology/component.logic",
+        "ontology/bfo_binding.cql"
+      ],
+      "verification_command": "pytest test/test_ontology.py",
+      "tags": [
+        "bfo",
+        "cco",
+        "realist",
+        "ontology",
+        "spider",
+        "ontologic",
+        "smt"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_ontology.py"
+    },
+    {
+      "id": "CAP-TOOLCHAIN-RETROFIT",
+      "name": "Universal Fast Python Toolchain Infrastructure Retrofit & Tooling Modernization",
+      "category": "Quality Gates & Verification",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 39 universal fast Python toolchain retrofit modernizing shell scripts, archetype bootstrap templates, and runtime loops to leverage Astral uv with seamless virtualenv fallback.",
+      "entrypoints": {
+        "cli": "darkos | scripts/darkos | scripts/bootstrap_repo.sh",
+        "api": "darkos.control.toolchain.PythonToolchain.get_runner_command"
+      },
+      "inputs": [
+        "Workspace Scripts",
+        "Archetype Templates",
+        "Toolchain Resolution"
+      ],
+      "outputs": [
+        "Modernized uv Scripts",
+        "Hermetic Environment Bootstrappers"
+      ],
+      "verification_command": "pytest test/test_uv_retrofit.py",
+      "tags": [
+        "uv",
+        "toolchain",
+        "retrofit",
+        "virtualenv",
+        "modernization",
+        "standard-49"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_uv_retrofit.py"
+    },
+    {
+      "id": "CAP-UNIFIED-INVENTORY",
+      "name": "Unified Multi-Plane Ecosystem Inventory & Version Check",
+      "category": "Introspection & Metrics",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 40 decoupled read-only ecosystem inventory and version check auditing fleet topology, capabilities AST, agent skills, closed-loop hookback, and 4-tier ontologies with zero writes.",
+      "entrypoints": {
+        "cli": "darkos inventory | darkos scan [--plane PLANE] [--strict] [--json]",
+        "api": "darkos.control.inventory.InventoryScanner.scan"
+      },
+      "inputs": [
+        "Ecosystem Roots",
+        "Operational Plane Filters"
+      ],
+      "outputs": [
+        "InventoryReport",
+        "Tabular Dashboard",
+        "JSON Telemetry"
+      ],
+      "verification_command": "pytest test/test_inventory_refresh.py",
+      "tags": [
+        "inventory",
+        "scan",
+        "check-only",
+        "read-only",
+        "drift",
+        "audit",
+        "milestone-40"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_inventory_refresh.py"
+    },
+    {
+      "id": "CAP-UNIFIED-REFRESH",
+      "name": "Transactional Multi-Plane Ecosystem Refresh & Synchronization",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 40 two-phase transactional ecosystem refresh executing preflight dry-run validation, node file locks, and synchronized propagation across fleet, capabilities, skills, and hooks.",
+      "entrypoints": {
+        "cli": "darkos refresh | darkos sync-all [--dry-run] [--skip-dirty] [--plane PLANE]",
+        "api": "darkos.control.refresh.EcosystemRefresher.refresh"
+      },
+      "inputs": [
+        "Preflight Telemetry",
+        "Target Nodes",
+        "Refresh Scope"
+      ],
+      "outputs": [
+        "RefreshReport",
+        "Synchronized Standards",
+        "Reconciled Manifests"
+      ],
+      "verification_command": "pytest test/test_inventory_refresh.py",
+      "tags": [
+        "refresh",
+        "sync",
+        "transactional",
+        "preflight",
+        "locking",
+        "milestone-40"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_inventory_refresh.py"
+    },
+    {
+      "id": "CAP-SWARM-SPECULATIVE",
+      "name": "Autonomous Speculative Multi-Agent Swarm Mesh",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 41 speculative swarm coordinator deploying parallel heterogeneous workers across in-process, host subprocess, and container CVM sandboxes with first-past-the-post verification, broadcast preemption, and optional --with-ontology post-build ontology synchronization hook. (Mechanism verified: coordinator scheduling, worker race, preemption protocol, and IPC verified deterministically; end-to-end multi-agent code generation verified under simulation/mock).",
+      "entrypoints": {
+        "cli": "darkos swarm run --task PROMPT [--workers N] [--timeout S] [--with-ontology] [--json]",
+        "api": "darkos.control.swarm.SpeculativeSwarmCoordinator.race_synthesis"
+      },
+      "inputs": [
+        "Task Prompt",
+        "Causality Token",
+        "Worker Specifications"
+      ],
+      "outputs": [
+        "SwarmResult",
+        "CandidatePatch",
+        "Telemetry"
+      ],
+      "verification_command": "pytest test/test_speculative_swarm.py",
+      "tags": [
+        "swarm",
+        "speculative",
+        "first-past-the-post",
+        "concurrency",
+        "preemption",
+        "milestone-41"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_speculative_swarm.py"
+    },
+    {
+      "id": "CAP-FLEET-REPLICATOR",
+      "name": "Fleet Self-Replication & Autonomous Bootstrap Engine",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 42 fleet self-replication orchestrator generating hermetic repository clones, bootstrapping Poset dependencies, and verifying cross-repo synchronization.",
+      "entrypoints": {
+        "cli": "darkos fleet replicate <target_path> [--source <path>] [--archetype <name>] [--name <name>] [--tier <int>] [--force] [--dry-run] [--json]",
+        "api": "darkos.control.replicator.FleetReplicator.replicate"
+      },
+      "inputs": [
+        "Source Repo Topology",
+        "Target Destination",
+        "Poset Stratum"
+      ],
+      "outputs": [
+        "Bootstrapped Fleet Node",
+        "Replication Telemetry"
+      ],
+      "verification_command": "pytest test/test_fleet_replicator.py",
+      "tags": [
+        "fleet",
+        "replicator",
+        "bootstrap",
+        "cloning",
+        "milestone-42"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_fleet_replicator.py"
+    },
+    {
+      "id": "CAP-FLEET-RECONCILER",
+      "name": "Fleet Topology Reconciliation & Anchor Hardening Engine",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 43 fleet topology reconciler providing code-fence aware anchor verification, repository boundary containment, and cross-repo anchor sanitization.",
+      "entrypoints": {
+        "cli": "darkos scan --plane fleet",
+        "api": "darkos.control.fleet.FleetSynchronizer.verify_file_anchors"
+      },
+      "inputs": [
+        "Multi-Repo Workspace Roots",
+        "Markdown Documents"
+      ],
+      "outputs": [
+        "Reconciled Fleet Topology",
+        "Balanced Anchor Manifest"
+      ],
+      "verification_command": "pytest test/test_fleet_sync.py",
+      "tags": [
+        "fleet",
+        "topology",
+        "anchors",
+        "reconciliation",
+        "milestone-43"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_fleet_sync.py"
+    },
+    {
+      "id": "CAP-WORKSPACE-RESTRUCTURING",
+      "name": "Stratified Multi-Workspace Restructuring & Sovereign Boundary Relocation Engine",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 44 automated workspace migration, pristine cloning, and drift reconciliation engine mapping repositories into 9 canonical semantic domains with zero-downtime pristine cloning.",
+      "entrypoints": {
+        "cli": "darkos workspace drift --source-root ~/src --target-root ~/ecosystem",
+        "api": "darkos.control.drift.WorkspaceDriftDetector.detect_drift"
+      },
+      "inputs": [
+        "Source Workspace Root",
+        "Target Ecosystem Root"
+      ],
+      "outputs": [
+        "Drift Audit Telemetry",
+        "Pristine Workspace Topology"
+      ],
+      "verification_command": "pytest test/test_workspace_drift.py test/test_workspace_provisioner.py test/test_workspace_mapper.py",
+      "tags": [
+        "workspace",
+        "migration",
+        "topology",
+        "drift",
+        "milestone-44"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_workspace_drift.py test/test_workspace_provisioner.py test/test_workspace_mapper.py"
+    },
+    {
+      "id": "CAP-POSET-WAVE-DISPATCHER",
+      "name": "Dynamic Poset Semi-Lattice Task Dispatcher & Topological Wave Engine",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 45 topological wave scheduler and multi-repo task dispatcher executing speculative swarms, builds, and test audits across the 9-domain Poset semi-lattice in parallel dependency-ordered waves.",
+      "entrypoints": {
+        "cli": "darkos dispatch plan | darkos dispatch run <task_name> (alias: darkos wave ...)",
+        "api": "darkos.control.dispatcher.WaveTaskExecutor.dispatch_wave_task"
+      },
+      "inputs": [
+        "Task Definition",
+        "Poset Semi-Lattice Topology",
+        "Domain Filter"
+      ],
+      "outputs": [
+        "Wave Execution Telemetry",
+        "Multi-Node Task Reports"
+      ],
+      "verification_command": "pytest test/test_poset_scheduler.py test/test_wave_dispatcher.py test/test_dispatch_cli.py",
+      "tags": [
+        "poset",
+        "wave",
+        "dispatcher",
+        "scheduler",
+        "swarms",
+        "milestone-45"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_poset_scheduler.py test/test_wave_dispatcher.py test/test_dispatch_cli.py"
+    },
+    {
+      "id": "CAP-DARKLANG-RUST-COMPILER",
+      "name": "High-Performance Rust DarkLang Compiler & Static Invariant Solver",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 46 bare-metal, high-performance compiler frontend, 8-strata algebraic DarkIR AST, static invariant solver, and intermediate representation engine written in Rust with sub-millisecond CLI execution (< 2ms) and Python control bridge.",
+      "entrypoints": {
+        "cli": "darklang check <file> [--json] | darklang inspect <file> | darkos lang check <file>",
+        "api": "darkos.lang.bridge.RustDarkLangBridge.check"
+      },
+      "inputs": [
+        "DarkLang Manifest (.dark)",
+        "Invariants Specification",
+        "Workflow Topology"
+      ],
+      "outputs": [
+        "DarkIRModule AST",
+        "SolverReport",
+        "Machine-Readable JSON"
+      ],
+      "verification_command": "cargo test --manifest-path src/darklang/Cargo.toml && pytest test/test_darklang_rust_bridge.py",
+      "tags": [
+        "darklang",
+        "compiler",
+        "rust",
+        "darkir",
+        "invariant-solver",
+        "ast",
+        "milestone-46"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "cargo test --manifest-path src/darklang/Cargo.toml && pytest test/test_darklang_rust_bridge.py",
+      "requires": [
+        "native"
+      ]
+    },
+    {
+      "id": "CAP-DARKLANG-V3",
+      "name": "DarkLang v3 Multi-Target Poset Wave Dispatcher & Swarm Topology Compiler",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 47 five-dimensional DarkLang language expansion connecting the native Rust DarkLang compiler directly to the Poset wave task execution pipeline. Features multi-repository target coordinate resolution, speculative swarm synthesis with preemption policies, virtualization sandboxing contracts (KVM/CVM/Container), first-order SMT invariant predicates, and declarative Poset wave dispatch.",
+      "entrypoints": {
+        "cli": "darkos dispatch manifest <file.dark> [--dry-run] [--fail-fast] [--json] | darkos dispatch run --lang <file.dark>",
+        "api": "darkos.control.dispatcher.WaveTaskExecutor.dispatch_darklang_manifest",
+        "compiler": "darklang check <file.dark> --json | darklang inspect <file.dark> --json"
+      },
+      "inputs": [
+        "DarkLang v3 Manifest (.dark)",
+        "Poset Semi-Lattice Topology",
+        "Wave Task Definitions"
+      ],
+      "outputs": [
+        "WaveExecutionReport",
+        "Structured Execution Telemetry",
+        "SMT Invariant Verification Proofs"
+      ],
+      "verification_command": "cargo test --manifest-path src/darklang/Cargo.toml && pytest test/test_dispatch_darklang.py test/test_darklang_rust_bridge.py",
+      "tags": [
+        "darklang",
+        "v3",
+        "poset",
+        "wave-dispatcher",
+        "swarms",
+        "smt-solver",
+        "sandboxing",
+        "milestone-47"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "cargo test --manifest-path src/darklang/Cargo.toml && pytest test/test_dispatch_darklang.py test/test_darklang_rust_bridge.py",
+      "requires": [
+        "native"
+      ]
+    },
+    {
+      "id": "CAP-ONTOLOGICAL-FIREWALL",
+      "name": "Ontological Semantic Firewall & Realist Boundary Verification",
+      "category": "Knowledge & Semantic Ontologies",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Milestone 48 four-tier realist ontological firewall validating intent declarations, DarkLang AST invariants, and Poset task topologies against formal BFO 2020 (ISO/IEC 21838-2), CCO, and DSF SHACL shapes with sub-millisecond Rust verification and automated RFC 6902 repairs.",
+      "entrypoints": {
+        "cli": "darkos ontology firewall <target> [--shape <shape>] [--repair] [--in-place] [--json]",
+        "api": "darkos.ontology.ontology.OntoFireBridge",
+        "compiler": "darklang check <file.dark> (evaluates conforms_to and shape invariants)",
+        "engine": "ontofire check <target> [-s shapes] [-f json]"
+      },
+      "inputs": [
+        "JSON / YAML Payloads",
+        "W3C RDF/Turtle (.ttl)",
+        "DarkLang AST Manifests"
+      ],
+      "outputs": [
+        "Toulmin Verification Diagnostics",
+        "RFC 6902 JSON Patch Repairs",
+        "Conforming RDF Graph"
+      ],
+      "verification_command": "cargo test --manifest-path src/darklang/Cargo.toml && pytest test/test_ontological_firewall_bridge.py",
+      "tags": [
+        "ontological-firewall",
+        "bfo-2020",
+        "cco",
+        "dsf",
+        "shacl",
+        "rfc-6902",
+        "darklang",
+        "milestone-48"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "cargo test --manifest-path src/darklang/Cargo.toml && pytest test/test_ontological_firewall_bridge.py",
+      "requires": [
+        "native"
+      ]
+    },
+    {
+      "id": "CAP-CRYPTO-MESH",
+      "name": "Zero-Trust Inter-Component Mutual Authentication & AEAD Envelope Encryption",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "roadmap_milestone": "Milestone 49",
+      "description": "Establishes a sovereign zero-trust cryptographic mesh across swarms and sidecars with Ed25519 component identities, X25519 key exchange, ChaCha20-Poly1305 AEAD payload envelope encryption, and anti-replay guarantees.",
+      "entrypoints": {
+        "cli": "darkos crypto [init|id|verify|token]",
+        "api": "darkos.crypto.ComponentPKIEngine, darkos.crypto.DAWP2Frame, darkos.crypto.MutualAuthHandshake, darkos.control.mesh.DarkMeshRouter",
+        "wire": "DAWP-2 binary wire packet format"
+      },
+      "inputs": [
+        "Component Identity Documents (CID)",
+        "Ed25519/X25519 Keypairs",
+        "DAWP-2 Wire Envelopes"
+      ],
+      "outputs": [
+        "ChaCha20-Poly1305 AEAD Ciphertext",
+        "Mutually Authenticated Sessions",
+        "Anti-Replay Audit Logs"
+      ],
+      "verification_command": "pytest test/test_mesh_crypto.py -q",
+      "tags": [
+        "zero-trust",
+        "encryption",
+        "authentication",
+        "ed25519",
+        "x25519",
+        "aead",
+        "chacha20-poly1305",
+        "dawp-2",
+        "milestone-49"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_mesh_crypto.py -q"
+    },
+    {
+      "id": "CAP-OCI-REGISTRY",
+      "name": "Production OCI Registry, Artifact Pinning & SBOM Provenance",
+      "category": "Appliances & Virtualization",
+      "status": "MECHANISM_VERIFIED",
+      "roadmap_milestone": "Milestone 50",
+      "description": "Stands up an immutable OCI-compliant local and remote artifact registry, automated cryptographic artifact signing (Cosign/Notary v2), SLSA Level 3 build provenance attestation, and automated SPDX/CycloneDX SBOM generation across all built container and KVM images.",
+      "entrypoints": {
+        "cli": "darkos registry [push|pull|serve|inspect], darkos sign, darkos verify-image, darkos sbom, darkos provenance",
+        "api": "darkos.control.registry_client.RegistryClient, darkos.supplychain.signing_engine.ArtifactSigningEngine, darkos.supplychain.sbom_generators.CycloneDXGenerator, darkos.supplychain.provenance_builder.ProvenanceBuilder",
+        "script": "scripts/verify_factory_compliance.sh ."
+      },
+      "inputs": [
+        "CVM / Appliance Container Images",
+        "KVM Disk Images",
+        "Build Provenance Metadata"
+      ],
+      "outputs": [
+        "Signed OCI Image Artifacts",
+        "SPDX / CycloneDX SBOM Documents",
+        "SLSA Level 3 Attestations"
+      ],
+      "verification_command": "pytest test/test_oci_registry.py -q",
+      "tags": [
+        "oci",
+        "registry",
+        "sbom",
+        "provenance",
+        "slsa-3",
+        "cosign",
+        "signing",
+        "milestone-50"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_oci_registry.py -q"
+    },
+    {
+      "id": "CAP-RAFT-CONSENSUS",
+      "name": "Distributed Poset Raft Consensus & Multi-Node State Synchronization",
+      "category": "Autonomous Swarms & Execution",
+      "status": "SIMULATION",
+      "roadmap_milestone": "Milestone 51",
+      "description": "Embedded zero-dependency Raft consensus state machine replicating Poset semi-lattice state, wave task execution barriers, distributed lease locks, dynamic single-server membership changes, and auto-healing gossip health monitoring across distributed factory nodes with strict linearizability guarantees.",
+      "entrypoints": {
+        "cli": "darkos raft [status|log|cluster]",
+        "api": "darkos.consensus.raft_engine.RaftEngine",
+        "script": "uv run python -m pytest test/test_raft_core.py test/test_raft_poset.py test/test_raft_cluster.py"
+      },
+      "inputs": [
+        "Poset Semi-Lattice State",
+        "Wave Dispatch Commands",
+        "Cluster Membership Updates"
+      ],
+      "outputs": [
+        "Replicated State Machine Logs",
+        "Distributed Wave Barriers",
+        "Linearizable State Snapshots"
+      ],
+      "verification_command": "pytest test/test_raft_core.py test/test_raft_poset.py test/test_raft_cluster.py -q",
+      "tags": [
+        "raft",
+        "consensus",
+        "poset",
+        "distributed",
+        "linearizability",
+        "milestone-51"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_raft_core.py test/test_raft_poset.py test/test_raft_cluster.py -q",
+      "status_note": "Raft engine runs in-process only; no network transport (A+ review P1). Withdrawn as a distributed-consensus claim (D5)."
+    },
+    {
+      "id": "CAP-OTEL-TRACING",
+      "name": "Enterprise Telemetry, OpenTelemetry Tracing & Cockpit Prometheus Exporter",
+      "category": "Observability & Diagnostics",
+      "status": "MECHANISM_VERIFIED",
+      "roadmap_milestone": "Milestone 52",
+      "description": "Unified factory execution telemetry under W3C OpenTelemetry. Distributed trace propagation across swarm workers, native Prometheus /metrics exporter on DarkOS cockpit server, and structured OTLP log streaming.",
+      "entrypoints": {
+        "cli": "darkos telemetry [trace|metrics|export]",
+        "api": "darkos.telemetry.otel_tracer.SpanTracer",
+        "script": "uv run python -m pytest test/test_otel_core.py test/test_otel_metrics.py test/test_otel_export.py"
+      },
+      "inputs": [
+        "Distributed Swarm Traces",
+        "Node Metrics",
+        "Structured Logs"
+      ],
+      "outputs": [
+        "W3C Trace Envelopes",
+        "Prometheus /metrics Endpoint",
+        "OTLP Telemetry Bundles"
+      ],
+      "verification_command": "pytest test/test_otel_core.py test/test_otel_metrics.py test/test_otel_export.py -q",
+      "tags": [
+        "opentelemetry",
+        "tracing",
+        "prometheus",
+        "metrics",
+        "cockpit",
+        "milestone-52"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_otel_core.py test/test_otel_metrics.py test/test_otel_export.py -q"
+    },
+    {
+      "id": "CAP-PRODUCTION-DAEMON",
+      "name": "Production Daemon Architecture (darkosd) & Container/K8s Integration",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "roadmap_milestone": "Milestone 53",
+      "description": "Transform darkos from an ephemeral CLI into a resilient system daemon (darkosd) managed by systemd, communicating via Unix Domain Sockets, with optional Kubernetes Custom Resource Definition (darkos-operator) for cloud-native deployments.",
+      "entrypoints": {
+        "cli": "darkosd [start|stop|status]",
+        "api": "darkos.daemon.server.DarkOSDaemon",
+        "script": "uv run python -m pytest test/test_daemon_core.py test/test_daemon_ipc.py test/test_daemon_k8s.py"
+      },
+      "inputs": [
+        "UDS IPC Frames",
+        "Systemd Signals",
+        "Kubernetes CRD Events"
+      ],
+      "outputs": [
+        "Long-Running Control Plane",
+        "Unix Socket API",
+        "Cluster Deployment Manifests"
+      ],
+      "verification_command": "pytest test/test_daemon_core.py test/test_daemon_ipc.py test/test_daemon_k8s.py -q",
+      "tags": [
+        "daemon",
+        "systemd",
+        "uds",
+        "kubernetes",
+        "cloud-native",
+        "milestone-53"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_daemon_core.py test/test_daemon_ipc.py test/test_daemon_k8s.py -q"
+    },
+    {
+      "id": "CAP-REALIST-ONTOLOGY-ELEVATION",
+      "name": "Realist Ontology Elevation: ISO/IEC 21838-2 BFO 2020 & 11-Module CCO Subsumption Core",
+      "category": "Knowledge & Semantic Ontologies",
+      "status": "MECHANISM_VERIFIED",
+      "roadmap_milestone": "Milestone 54",
+      "description": "Transition DarkOS's ontology engine from architectural prototype to production-grade semantic substrate: authoritative BFO 2020 OWL, 11 CCO modules, in-process Description Logic reasoner with SMT co-solver, typed in-memory RDF triplestore, and AST-to-RDF lifting.",
+      "entrypoints": {
+        "cli": "darkos ontology [corpus|reasoner|query|serialize|lift|align]",
+        "api": "darkos.ontology.ontology_graph.TypedRDFGraph"
+      },
+      "inputs": [
+        "BFO 2020 (ISO/IEC 21838-2)",
+        "11 CCO Modules",
+        "Python Source AST",
+        "SARIF JSON",
+        "SPDX/CycloneDX SBOM"
+      ],
+      "outputs": [
+        "Typed In-Memory RDF Triples",
+        "SMT Subsumption Invariant Proofs",
+        "SPARQL 1.1 Query Results",
+        "DSF-O Lifter Triples"
+      ],
+      "verification_command": "pytest test/test_ontology_corpus.py test/test_ontology_reasoner.py test/test_dsf_ontology.py test/test_ontology_graph.py test/test_ontology_lifting.py -q",
+      "tags": [
+        "bfo-2020",
+        "cco",
+        "ontology",
+        "realist",
+        "description-logic",
+        "smt",
+        "sparql",
+        "rdf",
+        "ast-lifting",
+        "milestone-54"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_ontology_corpus.py test/test_ontology_reasoner.py test/test_dsf_ontology.py test/test_ontology_graph.py test/test_ontology_lifting.py -q"
+    },
+    {
+      "id": "CAP-ENTERPRISE-GA",
+      "name": "DarkOS v2.0.0 Enterprise Lights-Out Software Factory General Availability",
+      "category": "Autonomous Swarms & Execution",
+      "status": "WITHDRAWN",
+      "roadmap_milestone": "Milestone 55",
+      "description": "Complete end-to-end integration and enterprise qualification of all factory subsystems, establishing the v2.0.0 General Availability release with formal security audits, third-party repo validation, and 100% lights-out autonomous operations.",
+      "entrypoints": {
+        "cli": "darkos security audit [--output PATH] [--json] [--strict]",
+        "api": "darkos.control.external_lifecycle.ExternalLifecycleRunner",
+        "script": "scripts/verify_factory_compliance.sh"
+      },
+      "inputs": [
+        "External Repository Sources",
+        "DarkLang Manifests",
+        "OWASP Top 10 Penetration Probes"
+      ],
+      "outputs": [
+        "Golden Master v2.0.0 Release",
+        "Independent Security Audit Report",
+        "Validated External Execution"
+      ],
+      "verification_command": "pytest test/test_external_repo_lifecycle.py test/test_enterprise_security_audit.py -q",
+      "tags": [
+        "enterprise",
+        "general-availability",
+        "golden-master",
+        "ga",
+        "owasp-top-10",
+        "security-audit",
+        "milestone-55"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_external_repo_lifecycle.py test/test_enterprise_security_audit.py -q",
+      "status_note": "v2.0.0 GA claim withdrawn (D5): docs/PRODUCTION_READINESS_PLAN.md has 0 of 28 readiness items verified. Component tests remain (external lifecycle, security audit)."
+    },
+    {
+      "id": "CAP-FLEET-CONVERGENCE",
+      "name": "Autonomous Fleet-Wide Convergence & Live Operator Deployment",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "PROTOTYPE",
+      "roadmap_milestone": "Milestone 56",
+      "description": "Drives ecosystem-wide autonomous convergence across all sovereign repositories through Poset-ordered drift reconciliation waves, fleet-wide multi-tier test and capability attestation, and live cloud-native deployment of the long-running daemon and Kubernetes operator.",
+      "entrypoints": {
+        "cli": "darkos dispatch drift-plan | darkos dispatch drift-reconcile | darkos fleet verify-all | darkos daemon validate",
+        "api": "darkos.control.drift_waves.FleetDriftReconciler",
+        "script": "scripts/darkos fleet verify-all"
+      },
+      "inputs": [
+        "Ecosystem Repositories",
+        "Taxonomy Domains",
+        "Component Identity Documents",
+        "CRD Definitions"
+      ],
+      "outputs": [
+        "Drift Wave Schedule",
+        "Fleet Verification Report",
+        "Bilateral Attestation Tokens",
+        "Cluster Operator Validation"
+      ],
+      "verification_command": "pytest test/test_fleet_drift_waves.py test/test_fleet_verification.py test/test_cluster_operator_validation.py -q",
+      "tags": [
+        "fleet",
+        "drift",
+        "convergence",
+        "poset-waves",
+        "verification",
+        "attestation",
+        "k8s-operator",
+        "daemon",
+        "milestone-56"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_fleet_drift_waves.py test/test_fleet_verification.py test/test_cluster_operator_validation.py -q",
+      "status_note": "Fleet attestation is a self-handshake, not a remote attestation (A+ review P1, D5)."
+    },
+    {
+      "id": "CAP-AUTONOMOUS-COGNITIVE-ENGINE",
+      "name": "Autonomous Cognitive Agent Engine, Intent Transpiler & In-Cluster Operator",
+      "category": "Autonomous Swarms & Execution",
+      "status": "SIMULATION",
+      "roadmap_milestone": "Milestone 57",
+      "description": "Headless cognitive agent reasoning core, natural language intent transpiler bridging human software engineering requirements with formal 8-strata DarkIR AST execution, and standalone out-of-process in-cluster Kubernetes operator loop (darkos-operator) reconciling DarkOSWorkspace and DarkOSWaveTask CRDs.",
+      "entrypoints": {
+        "cli": "darkos intent compile \"<requirement>\" | darkos intent check <manifest> | darkos operator run | darkos-operator",
+        "api": "darkos.control.intent_compiler.IntentTranspiler | darkos.daemon.k8s_operator_daemon.DarkOSOperatorDaemon",
+        "script": "uv run pytest test/test_cognitive_agent_engine.py test/test_intent_compiler.py test/test_k8s_cluster_deployment.py -q"
+      },
+      "inputs": [
+        "Natural Language Prompts",
+        "Persistent Planning Context",
+        "Ollama/vLLM Local Models",
+        "Kubernetes CRD Resources"
+      ],
+      "outputs": [
+        "Verified DarkIR Manifests",
+        "Ephemeral COW Sandboxes",
+        "Autonomous TDD Patches",
+        "Reconciled Cluster Resources"
+      ],
+      "verification_command": "pytest test/test_cognitive_agent_engine.py test/test_intent_compiler.py test/test_k8s_cluster_deployment.py -q",
+      "tags": [
+        "cognitive",
+        "agent-engine",
+        "intent-transpiler",
+        "darkir",
+        "local-llm",
+        "tdd-loop",
+        "cow-sandbox",
+        "k8s-operator",
+        "darkos-operator",
+        "crds",
+        "milestone-57"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_cognitive_agent_engine.py test/test_intent_compiler.py test/test_k8s_cluster_deployment.py -q",
+      "status_note": "Swarm workers sleep instead of doing work (A+ review P1); intent transpiler and operator parts are E1 only (D5)."
+    },
+    {
+      "id": "CAP-CORE-PLATFORM-HYBRID",
+      "name": "Unified In-Process Core Platform Engines (darkos.feed, darkos.seed & darkos.skills)",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "roadmap_milestone": "Milestone 58",
+      "description": "In-process unification of sensory graph parsing (darkos.feed), motor block anchor injection (darkos.seed), and canonical skill catalog/harvester (darkos.skills), eliminating multi-process subprocess overhead while strictly enforcing CRMA boundary isolation and backward-compatibility shims.",
+      "entrypoints": {
+        "cli": "darkos feed [path] | darkos seed [path] | darkos skill list | darkos skill validate <path> | darkos harvest",
+        "api": "darkos.feed.SensoryGraphEngine | darkos.seed.AnchorInjector | darkos.seed.CollectiveSyncEngine | darkos.skills.SkillCatalog | darkos.skills.SkillHarvester",
+        "script": "uv run pytest test/test_platform_hybrid_e2e.py test/test_feed_engine_native.py test/test_seed_engine_native.py test/test_skills_catalog_native.py -q"
+      },
+      "inputs": [
+        "Repository AST Trees",
+        "Markdown Anchors",
+        "Ecosystem Graph SQLite Database",
+        "Agent Skill Markdown Files"
+      ],
+      "outputs": [
+        "Ecosystem Knowledge Graphs",
+        "Non-Destructive Injected Anchors",
+        "Repository Dossiers",
+        "Harmonized Skill Catalogs"
+      ],
+      "verification_command": "pytest test/test_platform_hybrid_e2e.py test/test_feed_engine_native.py test/test_seed_engine_native.py test/test_skills_catalog_native.py -q",
+      "tags": [
+        "feed",
+        "seed",
+        "skills",
+        "in-process",
+        "anchors",
+        "ast-parser",
+        "dossier",
+        "fence-immunity",
+        "catalog",
+        "harvester",
+        "pep562-shims",
+        "milestone-58"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_platform_hybrid_e2e.py test/test_feed_engine_native.py test/test_seed_engine_native.py test/test_skills_catalog_native.py -q"
+    },
+    {
+      "id": "CAP-QUARANTINE-SCORING-GATE",
+      "name": "Quarantined Ingestion, 6-Pillar Quality Scoring & Admission Gating",
+      "category": "Quality Gates & Verification",
+      "status": "OPERATIONAL",
+      "roadmap_milestone": "Milestone 59",
+      "description": "Isolated, read-only quarantine staging workspace, 6-pillar multi-dimensional quality scoring engine (100-point scale), admission threshold gates (Grade A/B admitted; Grade C remediated; Grade D/F rejected), automated 9-domain taxonomy categorization, selective skill harvesting, and end-to-end fleet qualification sweeps.",
+      "entrypoints": {
+        "cli": "darkos ingest crawl <user> | darkos ingest score <path> | darkos ingest admit | darkos ingest sweep <target>",
+        "api": "darkos.ingest.quarantine.QuarantineWorkspace | darkos.ingest.scorer.QualityScorer | darkos.ingest.admitter.AdmissionGate | darkos.ingest.pipeline.FleetPipeline",
+        "script": "uv run darkos ingest sweep <account> --dry-run --report docs/reports/FLEET_INGESTION_REPORT.md"
+      },
+      "inputs": [
+        "External Repositories",
+        "GitHub Account/Org Sweeps",
+        "AST Trees",
+        "Build Manifests",
+        "Security Patterns"
+      ],
+      "outputs": [
+        "Quarantined Staging Workspaces",
+        "100-Point Scorecards",
+        "Admission Verifications",
+        "Taxonomy Domain Mappings",
+        "Fleet Qualification Dossiers"
+      ],
+      "verification_command": "pytest test/test_quarantine_staging.py test/test_quality_scoring.py test/test_admission_gating.py test/test_e2e_ingestion_pipeline.py -q",
+      "tags": [
+        "quarantine",
+        "scoring",
+        "quality-gate",
+        "admission",
+        "taxonomy",
+        "bsommers",
+        "ingestion",
+        "fleet-sweep",
+        "dossier",
+        "milestone-59"
+      ],
+      "evidence_grade": "E2",
+      "evidence_ref": "docs/reports/FLEET_INGESTION_REPORT_REDACTED.md"
+    },
+    {
+      "id": "CAP-AUTONOMOUS-REMEDIATION-ENGINE",
+      "name": "Autonomous Quarantine Remediation Engine",
+      "category": "Quality Gates & Verification",
+      "status": "OPERATIONAL",
+      "roadmap_milestone": "Milestone 60",
+      "description": "Closed-loop autonomous remediation engine that systematically diagnoses 6-pillar score deficits, synthesizes packaging manifests, generates AST-driven pytest suites, and expands documentation to elevate quarantined Grade C codebases to Grade B/A admission.",
+      "entrypoints": {
+        "cli": "darkos remediate plan <target> | darkos remediate scaffold <target> | darkos remediate testgen <target> | darkos remediate run <target> | darkos remediate sweep --target-root <dir>",
+        "api": "darkos.remediate.planner.RemediationPlanner | darkos.remediate.scaffolder.RemediationScaffolder | darkos.remediate.testgen.RemediationTestGen | darkos.remediate.runner.RemediationRunner",
+        "script": "uv run darkos remediate sweep --target-root ~/.cache/darkos/quarantine/bsommers --report docs/reports/REMEDIATION_REPORT.md"
+      },
+      "inputs": [
+        "Quarantined Grade C Repositories",
+        "QualityScorecards",
+        "AST Symbol Trees",
+        "Pillar Deficit Profiles"
+      ],
+      "outputs": [
+        "Deterministic Remediation Plans",
+        "Synthesized pyproject.toml",
+        "Generated pytest Suites",
+        "Elevated Scorecards",
+        "Remediation Dossiers"
+      ],
+      "verification_command": "pytest test/test_remediation_planner.py test/test_remediation_scaffolder.py test/test_remediation_testgen.py test/test_e2e_remediation_pipeline.py -q",
+      "tags": [
+        "remediation",
+        "quarantine",
+        "packaging-synthesis",
+        "testgen",
+        "ast",
+        "grade-c",
+        "closed-loop",
+        "milestone-60"
+      ],
+      "evidence_grade": "E2",
+      "evidence_ref": "docs/reports/REMEDIATION_REPORT.md"
+    },
+    {
+      "id": "CAP-FLEET-INGESTION-HOOKBACK",
+      "name": "Admitted Fleet Ingestion & Knowledge Graph Hookback",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "OPERATIONAL",
+      "roadmap_milestone": "Milestone 61",
+      "description": "Production-grade fleet ingestion pipeline wiring admitted quarantined repositories into darkos.feed sensory knowledge graph (SQLite) and darkos.skills canonical vault, with 9-domain taxonomy staging, symbol indexing, deduplication, and end-to-end convergence dossier generation.",
+      "entrypoints": {
+        "cli": "darkos ingest export | darkos feed ingest-fleet | darkos skills harvest-fleet | darkos fleet converge",
+        "api": "darkos.ingest.exporter.AdmissionExporter | darkos.feed.bulk_ingester.BulkSensoryIngester | darkos.skills.fleet_harvester.FleetSkillHarvester | darkos.fleet.converge.FleetConvergenceRunner",
+        "script": "uv run darkos fleet converge --source ~/.cache/darkos/quarantine/bsommers --admitted-dir ~/.cache/darkos/quarantine/admitted --manifest ~/.cache/darkos/quarantine/admitted/admitted_fleet.json --db ~/.cache/darkos/feed/sensory_graph.db --vault-dir ../central_skills/skills --report docs/reports/FLEET_CONVERGENCE_REPORT.md"
+      },
+      "inputs": [
+        "Quarantined Staging Workspaces",
+        "Admitted Fleet Manifests",
+        "AST Symbol Trees",
+        "Canonical Skill Catalogs"
+      ],
+      "outputs": [
+        "9-Domain Staged Admitted Trees",
+        "Sensory Graph SQLite Database",
+        "Harmonized Skills Vault",
+        "Fleet Convergence Dossier"
+      ],
+      "verification_command": "pytest test/test_admission_exporter.py test/test_bulk_sensory_ingester.py test/test_fleet_skill_harvester.py test/test_e2e_fleet_convergence.py -q",
+      "tags": [
+        "fleet",
+        "ingestion",
+        "sensory-graph",
+        "knowledge-graph",
+        "skills-vault",
+        "hookback",
+        "convergence",
+        "deduplication",
+        "milestone-61"
+      ],
+      "evidence_grade": "E2",
+      "evidence_ref": "docs/reports/FLEET_CONVERGENCE_REPORT.md"
+    },
+    {
+      "id": "CAP-QUARANTINE-LIFECYCLE",
+      "name": "Quarantine Cache Lifecycle, Disk Quotas & Retention Engine",
+      "category": "Quality Gates & Verification",
+      "status": "OPERATIONAL",
+      "roadmap_milestone": "Milestone 62",
+      "description": "Production retention engine providing real-time storage metrics, disk quota enforcement, candidate eviction (Grade D/F, TTL, orphans, scratch), cold archive compression (.tar.gz with SHA-256 verification), traversal-safe restoration, and unified maintenance orchestration.",
+      "entrypoints": {
+        "cli": "darkos quarantine quota | darkos quarantine prune | darkos quarantine archive | darkos quarantine unpack | darkos quarantine clean",
+        "api": "darkos.quarantine.tracker.QuarantineStorageTracker | darkos.quarantine.pruner.QuarantinePruner | darkos.quarantine.archiver.QuarantineArchiver | darkos.quarantine.manager.QuarantineLifecycleManager",
+        "script": "uv run darkos quarantine clean --evict-grades D,F --scratch --archive-admitted --apply"
+      },
+      "inputs": [
+        "Quarantine Staging Cache",
+        "Retention Policies (JSON)",
+        "Storage Quota Budgets",
+        "Cold Archive Tarballs"
+      ],
+      "outputs": [
+        "Storage Quota Reports",
+        "Prune Summaries",
+        "Verified Cold Archives",
+        "Restored Workspaces",
+        "Lifecycle Maintenance Reports"
+      ],
+      "verification_command": "pytest test/test_quarantine_quota.py test/test_quarantine_pruner.py test/test_quarantine_archiver.py test/test_e2e_quarantine_lifecycle.py -q",
+      "tags": [
+        "quarantine",
+        "lifecycle",
+        "quotas",
+        "pruning",
+        "eviction",
+        "cold-archive",
+        "compression",
+        "tar-slip-protection",
+        "milestone-62"
+      ],
+      "evidence_grade": "E2",
+      "evidence_ref": "docs/reports/QUARANTINE_LIFECYCLE_REPORT.md"
+    },
+    {
+      "id": "CAP-COGNITIVE-REPAIR",
+      "name": "Cognitive Code Repair & Generative Refactoring Bridge",
+      "category": "Quality Gates & Verification",
+      "status": "MECHANISM_VERIFIED",
+      "roadmap_milestone": "Milestone 63",
+      "description": "Autonomous cognitive code repair subsystem diagnosing AST deficits and syntax errors, synthesizing context-bounded prompt payloads, driving iterative COW-sandboxed LLM repair loops (Ollama / Mock cascade), executing 4-tier adversarial verification gates, and orchestrating fleet-wide sweeps across quarantined Grade D/F repositories.",
+      "entrypoints": {
+        "cli": "darkos repair plan <target> | darkos repair run <target> | darkos repair verify <target> | darkos repair sweep [target_root]",
+        "api": "darkos.repair.diagnostics.ASTDeficitDiagnoser | darkos.repair.engine.CognitiveRepairEngine | darkos.repair.verifier.RepairVerifier | darkos.repair.pipeline.FleetRepairPipeline",
+        "script": "uv run darkos repair sweep ~/.cache/darkos/quarantine/raw_crawls --apply --report docs/reports/COGNITIVE_REPAIR_REPORT.md"
+      },
+      "inputs": [
+        "Quarantined Grade D/F Repositories",
+        "AST Compilation Errors",
+        "Missing Type Annotations",
+        "Insecure Patterns"
+      ],
+      "outputs": [
+        "AST Deficit Plans",
+        "COW-Sandboxed Repaired Codebases",
+        "Adversarial Gate Reports",
+        "Fleet Sweep Summaries"
+      ],
+      "verification_command": "pytest test/test_repair_diagnostics.py test/test_repair_engine.py test/test_repair_verifier.py test/test_e2e_cognitive_repair.py -q",
+      "tags": [
+        "cognitive-repair",
+        "quarantine",
+        "llm-refactoring",
+        "ast",
+        "sandboxing",
+        "cow",
+        "adversarial-verification",
+        "sweep",
+        "milestone-63"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_repair_diagnostics.py test/test_repair_engine.py test/test_repair_verifier.py test/test_e2e_cognitive_repair.py -q"
+    },
+    {
+      "id": "CAP-FLOWSCOPE-REMEDIATION",
+      "name": "Flowscope SAST Audit & Precision Taint Remediation",
+      "category": "Quality Gates & Verification",
+      "status": "MECHANISM_VERIFIED",
+      "roadmap_milestone": "Milestone 64",
+      "description": "Interprocedural SAST taint remediation and security verification subsystem providing SSRF origin and redirect validation for OCI registry clients (CWE-918), path traversal containment and directory permission enforcement for cockpit and daemon servers (CWE-022, CWE-434), reflected output sanitization with OCI repository regex validation (CWE-079), and verified local sink annotations.",
+      "entrypoints": {
+        "cli": "darkos registry pull <image> | darkos cockpit | darkos daemon start",
+        "api": "darkos.control.registry_client.RegistryClient | darkos.cockpit.CockpitRenderer | darkos.daemon.server.DarkOSDaemon | darkos.control.registry_server.EmbeddedRegistryServer",
+        "script": "flowscope scan src/"
+      },
+      "inputs": [
+        "Source ASTs",
+        "Flowscope Taint Traces",
+        "OCI Registry Endpoints",
+        "File Descriptors"
+      ],
+      "outputs": [
+        "Sanitized Registry Requests",
+        "Contained File Paths",
+        "Strict Response Headers",
+        "Zero-Finding SAST Reports"
+      ],
+      "verification_command": "pytest test/test_registry_client_security.py test/test_cockpit_security.py test/test_daemon_security.py test/test_architecture_fitness.py -q",
+      "tags": [
+        "flowscope",
+        "sast",
+        "taint-analysis",
+        "ssrf",
+        "path-traversal",
+        "xss",
+        "security-hardening",
+        "milestone-64"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_registry_client_security.py test/test_cockpit_security.py test/test_daemon_security.py test/test_architecture_fitness.py -q"
+    },
+    {
+      "id": "CAP-ECOSYSTEM-SUBSTRATES",
+      "name": "Ecosystem Substrate Integration (mad, PostOffice/mgtls, bil/clif2OntoLogic, reading-list)",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "roadmap_milestone": "Milestone 65",
+      "description": "Unified operational bridge integrating the sovereign ecosystem substrates codified in Standards 10, 21, and 47: Poset stratum classification across all 34 ecosystem repositories, mad multi-agent intelligent routing (Claude Code <-> agy with rate-limit handoffs and reading-list/feed-brain-gh OKF context slices), Tier 20 Bounded Invariant Logic (bil/bilz) and CLIF-to-OntoLogic translation, and Tier 4 PostOffice distributed mesh transport (MQTT 5/6, AMQP, Kafka) secured by mgtls fail-closed X.509 mutual TLS. Bridges surface explicit mode ('stub' | 'live') alongside image, KVM, and K8s clients.",
+      "entrypoints": {
+        "cli": "darkos route [status|plan|context] | darkos ontology bil [status|check|translate] | darkos mesh status",
+        "api": "darkos.control.mad_router.MadRouterBridge | darkos.control.bil_bridge.BilLogicBridge | darkos.mesh.mesh_postoffice.PostOfficeTransport | darkos.mesh.mesh_postoffice.MgTLSConfig",
+        "script": "uv run darkos fleet status -r ~/ecosystem"
+      },
+      "inputs": [
+        "Task Routing Queries",
+        "OKF Markdown Knowledge Graphs",
+        "Bounded Invariant Logic (.bil) & Common Logic (.clif) Specs",
+        "DAWP-1/DAWP-2 Wire Frames & X.509 PEM Certificates"
+      ],
+      "outputs": [
+        "Deterministic Multi-Agent Route Decisions",
+        "OKF Semantic Context Slices",
+        "Translated OntoLogic (.logic) Modules",
+        "mTLS-Authenticated PostOffice Mesh Envelopes"
+      ],
+      "verification_command": "pytest test/test_ecosystem_substrates_stratum.py test/test_mad_router_bridge.py test/test_bil_logic_bridge.py test/test_mesh_postoffice_mtls.py -q",
+      "tags": [
+        "mad",
+        "reading-list",
+        "bil",
+        "bilz",
+        "clif2ontologic",
+        "postoffice",
+        "mgtls",
+        "mtls",
+        "poset",
+        "milestone-65"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_ecosystem_substrates_stratum.py test/test_mad_router_bridge.py test/test_bil_logic_bridge.py test/test_mesh_postoffice_mtls.py -q"
+    },
+    {
+      "id": "CAP-SUBSTRATE-LIVE-WIRE",
+      "name": "Ontological Role Indirection & Live-Wire Substrate Qualification",
+      "category": "Knowledge & Semantic Ontologies",
+      "status": "MECHANISM_VERIFIED",
+      "roadmap_milestone": "Milestone 66",
+      "description": "Binds DarkOS control-plane capabilities to Tier 3 DSF-O ontological roles (dsfo:SubstrateRole subclasses under BFO bfo:0000023) via SubstrateRegistry (Inv-Onto-Bind-01), enabling pluggable, removable, and extensible providers across cognitive routing, semantic context chunking, bounded invariant logic, Common Logic translation, X.509 mTLS PKI provisioning, and distributed mesh event signing.",
+      "entrypoints": {
+        "cli": "darkos route [status|plan|context] | darkos ontology bil [status|check|translate] | darkos mesh status | darkos substrate [build|status] <role>",
+        "api": "darkos.control.substrate_registry.SubstrateRegistry | darkos.control.substrate_registry.SubstrateRole | darkos.mesh.mgtls_pki.provision_mgtls_certificates | darkos.substrates.invokers.ChildPythonInvoker | darkos.substrates.invokers.ProcessInvoker",
+        "script": "uv run pytest test/test_substrate_live_wire.py -q"
+      },
+      "inputs": [
+        "DSF-O SubstrateRole IRIs",
+        "Pluggable SubstrateProvider Registrations",
+        "Live Sibling Executables & Corpus Modules"
+      ],
+      "outputs": [
+        "Dynamic Role-Bound Provider Dispatch",
+        "Live Out-of-Tree bil & mgtls Artifacts",
+        "Signed PostOffice Envelopes",
+        "Inv-Onto-Bind-01 Compliance Proofs"
+      ],
+      "verification_command": "pytest test/test_substrate_live_wire.py test/test_substrates_invokers.py test/test_dsf_ontology.py -q",
+      "tags": [
+        "ontology",
+        "dsfo",
+        "substrate-role",
+        "pluggable",
+        "live-wire",
+        "inv-onto-bind-01",
+        "milestone-66"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_substrate_live_wire.py test/test_substrates_invokers.py test/test_dsf_ontology.py -q"
+    },
+    {
+      "id": "CAP-BRANCH-REVIEW-GATE",
+      "name": "Factory Branch Shipping & Approval Gate",
+      "category": "Autonomous Swarms & Execution",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Passing boot runs ship to a factory/<milestone>-<phase> branch; the original branch is untouched. boot --push pushes only that branch. darkos approve lists/inspects factory branches and merges only with --yes or an interactive confirmation (refuses non-tty without --yes, aborts conflicting merges). Boot never merges.",
+      "entrypoints": {
+        "cli": "darkos approve [BRANCH|--latest|--list] [--target main] [--yes]",
+        "api": "darkos.commands.approve.ApproveCommand"
+      },
+      "inputs": [
+        "factory/* branch"
+      ],
+      "outputs": [
+        "Merge into target branch (explicit approval only)"
+      ],
+      "verification_command": "pytest test/test_g8_branch_gate.py -q",
+      "tags": [
+        "g8",
+        "approval",
+        "branch"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_g8_branch_gate.py -q"
+    },
+    {
+      "id": "CAP-DOCTOR",
+      "name": "Environment Doctor",
+      "category": "Introspection & Metrics",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Checks Python/uv, cargo/rustc, the darklang binary, pyoxigraph, xorriso/qemu-img and DARKOS_TRUSTED_SUBSTRATE_ROOTS and reports a READY/NOT READY verdict.",
+      "entrypoints": {
+        "cli": "darkos doctor",
+        "api": "darkos.commands.doctor"
+      },
+      "inputs": [],
+      "outputs": [
+        "Per-check PASS/WARN/FAIL report"
+      ],
+      "verification_command": "pytest test/test_doctor.py -q",
+      "tags": [
+        "doctor",
+        "dx"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_doctor.py -q"
+    },
+    {
+      "id": "CAP-PRODUCT-ONTOLOGY",
+      "name": "Product Domain Ontology Proposal & Post-Build Hook",
+      "category": "Knowledge & Semantic Ontologies",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Extracts product identity, planning docs, pyproject.toml metadata, and Python AST domain classes/functions to synthesize BFO 2020, CCO, and DSF-O anchored ontology/product_domain.ttl and ontology/product_domain.logic validated by OntologyReasoner and optional OntoLogic lint, and wires a post-build ontology synchronization hook into darkos swarm run --with-ontology.",
+      "entrypoints": {
+        "cli": "darkos ontology propose [--target-dir DIR] [--dry-run] [--json] | darkos swarm run --task PROMPT --with-ontology",
+        "api": "darkos.ontology.product_ontology.propose_product_ontology"
+      },
+      "inputs": [
+        "planning/INTENT.md",
+        "planning/PROJECT.md",
+        "pyproject.toml",
+        "src/**/*.py AST"
+      ],
+      "outputs": [
+        "ontology/product_domain.ttl",
+        "ontology/product_domain.logic",
+        "Post-build spider, AST-lifted RDF graph, and consistency telemetry"
+      ],
+      "verification_command": "pytest test/test_product_ontology.py -q",
+      "tags": [
+        "ontology",
+        "bfo",
+        "cco",
+        "dsfo",
+        "product-ontology",
+        "swarm-hook"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_product_ontology.py -q"
+    },
+    {
+      "id": "CAP-BORG-ASSIMILATION",
+      "name": "Borg Repository Scanner & Assimilation Engine",
+      "category": "Fleet Orchestration & Seeding",
+      "status": "MECHANISM_VERIFIED",
+      "description": "5-stage autonomous repository discovery, distinctiveness triage, quarantine/transpilation, isolated branch integration, and ledger/RDF provenance tracking (darkos assimilate / darkos borg) per Phase 68.2 (BORG_ASSIMILATION_PLAN.md).",
+      "entrypoints": {
+        "cli": "darkos assimilate {scan|triage|run|ledger} (alias: darkos borg)",
+        "api": "darkos.assimilate.CollectiveIntegrator"
+      },
+      "inputs": [
+        "GitHub owner/org repositories (default: bsommers)",
+        "Local git roots",
+        "dsfo:SubstrateRole contracts"
+      ],
+      "outputs": [
+        "planning/assimilation_ledger.json",
+        "ontology/assimilated.ttl",
+        "factory/assimilate-<slug> branch"
+      ],
+      "verification_command": "pytest test/test_assimilate_sensors.py test/test_assimilate_triage.py test/test_assimilate_quarantine.py test/test_assimilate_integrator.py test/test_assimilate_ledger.py test/test_assimilate_cli.py -q",
+      "tags": [
+        "borg",
+        "assimilate",
+        "discovery",
+        "triage",
+        "quarantine",
+        "ledger",
+        "rdf",
+        "phase-68-2"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_assimilate_sensors.py test/test_assimilate_triage.py test/test_assimilate_quarantine.py test/test_assimilate_integrator.py test/test_assimilate_ledger.py test/test_assimilate_cli.py -q"
+    },
+    {
+      "id": "CAP-META-META-EVOLUTION",
+      "name": "Meta-Meta Factory Self-Evolution & Immutable Gate Lock",
+      "category": "Quality Gates & Verification",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Closed-loop factory self-evolution across telemetry-driven policy adaptation (TelemetryMiner, PolicyAdapter -> planning/adaptive_policy.json), monotonic DSF-O ontology and standards/skill evolution (OntologyEvolver, StandardsEvolver, ontology/tier3_dsf_o.ttl, ontology/shapes/gate_lock.shacl.ttl), and HMAC-SHA256 ImmutableGateLock / SelfModificationGuard enforcement across ShipPipeline, WorktreeSwarmRunner, WorktreeMerger, and ApproveCommand (darkos evolve / meta / selfmod).",
+      "entrypoints": {
+        "cli": "darkos evolve {telemetry|adapt|ontology|standards|lock|audit-selfmod} (aliases: darkos meta, darkos selfmod)",
+        "api": "darkos.evolve.ImmutableGateLock"
+      },
+      "inputs": [
+        "journal/*.md",
+        "planning/telemetry_runs.jsonl",
+        "ontology/product_domain.ttl",
+        "standards/",
+        "Target repository files & git diffs"
+      ],
+      "outputs": [
+        "planning/adaptive_policy.json",
+        "planning/evolution_proposals/",
+        "HMAC-sealed GateLockManifest",
+        "SelfModAuditResult"
+      ],
+      "verification_command": "pytest test/test_evolve_telemetry_policy.py test/test_evolve_ontology.py test/test_evolve_standards.py test/test_evolve_gate_lock.py test/test_evolve_self_mod_pipeline.py test/test_evolve_cli.py -q",
+      "tags": [
+        "meta-meta",
+        "telemetry",
+        "policy-adaptation",
+        "ontology-evolution",
+        "standards-evolution",
+        "gate-lock",
+        "self-modification",
+        "milestone-68"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_evolve_telemetry_policy.py test/test_evolve_ontology.py test/test_evolve_standards.py test/test_evolve_gate_lock.py test/test_evolve_self_mod_pipeline.py test/test_evolve_cli.py -q"
+    },
+    {
+      "id": "CAP-RED-THREAD-ALIGNMENT",
+      "name": "Red-Thread Intent Alignment (Anchor, Ledger, Sentinel, Reconciler)",
+      "category": "Quality Gates & Verification",
+      "status": "MECHANISM_VERIFIED",
+      "description": "Sealed IntentAnchor, bounded interactive/headless IntentRefiner, hash-chained RedThreadLedger with DarkOS-Ledger-Tip commit/journal trailers, 6-signal TrajectorySentinel, bounded downward-only BoundedPosetReconciler with integer Lyapunov decrease, off_course halt gate in the LangGraph machinery and ShipPipeline, and the darkos align CLI.",
+      "entrypoints": {
+        "cli": "darkos intent refine; darkos align {status|trace|reconcile}",
+        "api": "darkos.control.trajectory.TrajectorySentinel"
+      },
+      "inputs": [
+        "planning/INTENT.md",
+        "planning/intent_anchor.json",
+        "planning/red_thread.jsonl"
+      ],
+      "outputs": [
+        "planning/intent_anchor.json",
+        "planning/red_thread.jsonl",
+        "DarkOS-* git trailers"
+      ],
+      "verification_command": "pytest test/test_intent_anchor.py test/test_intent_refiner.py test/test_red_thread.py test/test_trajectory_sentinel.py test/test_poset_reconciler.py test/test_machinery_alignment_gate.py test/test_align_cli.py test/test_red_thread_pipeline_integration.py -q",
+      "tags": [
+        "alignment",
+        "red-thread",
+        "intent-anchor",
+        "drift",
+        "milestone-69"
+      ],
+      "evidence_grade": "E1",
+      "evidence_ref": "pytest test/test_intent_anchor.py test/test_intent_refiner.py test/test_red_thread.py test/test_trajectory_sentinel.py test/test_poset_reconciler.py test/test_machinery_alignment_gate.py test/test_align_cli.py test/test_red_thread_pipeline_integration.py -q"
+    }
+  ],
+  "capability_schema_version": 3
+}

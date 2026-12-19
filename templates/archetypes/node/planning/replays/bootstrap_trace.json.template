@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "replay_version": "1.0.0",
+  "project_name": "{{PROJECT_NAME}}",
+  "slug": "{{SLUG}}",
+  "stratum_tier": {{STRATUM_TIER}},
+  "stratum_name": "{{STRATUM_NAME}}",
+  "created_date": "{{TODAY}}",
+  "executor": "{{EXECUTOR}}",
+  "host_platform": "{{PLATFORM}}",
+  "is_wsl": {{IS_WSL_BOOL}},
+  "agent_ecosystems_supported": [
+    "antigravity",
+    "claude",
+    "cursor",
+    "pi",
+    "opencode",
+    "codex"
+  ],
+  "replay_command": "darkos init . --name '{{PROJECT_NAME}}' --tier {{STRATUM_TIER}} --executor {{EXECUTOR}}",
+  "verification_command": "uv run pytest test/ -v && ./scripts/verify_factory_compliance.sh ."
+}

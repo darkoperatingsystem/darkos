@@ -1,0 +1,131 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+@prefix dsf: <http://bsommers.github.io/factory_instructions/domain#> .
+@prefix : <http://bsommers.github.io/factory_instructions/> .
+
+<http://bsommers.github.io/factory_instructions/> a owl:Ontology ;
+    owl:imports <http://bsommers.github.io/factory_instructions/domain#> ;
+    rdfs:label "Tier 4 Component Ontology: factory_instructions" ;
+    rdfs:comment "Component-level semantic model grounded in BFO 2020 and DSF Domain Ontology." ;
+    owl:versionInfo "1.0.0" .
+
+:factory_instructionsNode a dsf:DarkSoftwareFactory ;
+    rdfs:label "factory_instructions Component Node" ;
+    dsf:hasStratumTier :INFRASTRUCTUREStratum ;
+    cco:has_agent :factory_instructionsAgent .
+
+:INFRASTRUCTUREStratum a dsf:PosetStratum ;
+    rdfs:label "Tier 10: Infrastructure & Utility" ;
+    dsf:poset_tier_level 10 .
+
+:factory_instructionsAgent a cco:AutonomousSoftwareAgent ;
+    rdfs:label "factory_instructions Autonomous Agent" .
+
+:CAP_IMAGE_KVM a dsf:CapabilityRecord ;
+    rdfs:label "KVM Virtual Machine Disk Appliance Builder" ;
+    dsf:capability_id "CAP-IMAGE-KVM" ;
+    dsf:verification_command "pytest test/test_kvm_image_builder.py" .
+
+:CAP_IMAGE_DOCKER a dsf:CapabilityRecord ;
+    rdfs:label "Hermetic CVM Docker Container Image Builder" ;
+    dsf:capability_id "CAP-IMAGE-DOCKER" ;
+    dsf:verification_command "pytest test/test_image_iso_builder.py -k test_cvm_image_builder" .
+
+:CAP_IMAGE_ISO a dsf:CapabilityRecord ;
+    rdfs:label "Bootable Live ISO Appliance Builder" ;
+    dsf:capability_id "CAP-IMAGE-ISO" ;
+    dsf:verification_command "pytest test/test_image_iso_builder.py -k test_cvm_iso_builder" .
+
+:CAP_EXEC_CVM a dsf:CapabilityRecord ;
+    rdfs:label "Isolated CVM / Container Virtualization Sandbox" ;
+    dsf:capability_id "CAP-EXEC-CVM" ;
+    dsf:verification_command "pytest test/test_cvm_executor.py -v" .
+
+:CAP_AUTO_BOOT a dsf:CapabilityRecord ;
+    rdfs:label "Autonomous Factory Boot & Ignition Runtime" ;
+    dsf:capability_id "CAP-AUTO-BOOT" ;
+    dsf:verification_command "pytest test/test_factory_boot.py test/test_autonomous_lifecycle.py -v" .
+
+:CAP_INIT_SCAFFOLD a dsf:CapabilityRecord ;
+    rdfs:label "Python-Native Repository Scaffolder & Bootstrapper" ;
+    dsf:capability_id "CAP-INIT-SCAFFOLD" ;
+    dsf:verification_command "pytest test/test_autonomous_lifecycle.py -k test_scaffolder" .
+
+:CAP_PTIA_TEMPLATES a dsf:CapabilityRecord ;
+    rdfs:label "Prototypical Template Isolation Vault (PTIA)" ;
+    dsf:capability_id "CAP-PTIA-TEMPLATES" ;
+    dsf:verification_command "./scripts/verify_factory_compliance.sh ." .
+
+:CAP_FLEET_SYNC a dsf:CapabilityRecord ;
+    rdfs:label "Multi-Repository Fleet Scanner & Poset DAG Synchronizer" ;
+    dsf:capability_id "CAP-FLEET-SYNC" ;
+    dsf:verification_command "pytest test/test_fleet_sync.py -v" .
+
+:CAP_ANCHOR_INJECT a dsf:CapabilityRecord ;
+    rdfs:label "Non-Destructive HTML Comment Block Anchor Injector" ;
+    dsf:capability_id "CAP-ANCHOR-INJECT" ;
+    dsf:verification_command "pytest test/test_fleet_sync.py -k test_inject_anchor" .
+
+:CAP_ANCHOR_VERIFY a dsf:CapabilityRecord ;
+    rdfs:label "Anchor Block Integrity & Balance Linter" ;
+    dsf:capability_id "CAP-ANCHOR-VERIFY" ;
+    dsf:verification_command "pytest test/test_fleet_sync.py -k test_verify" .
+
+:CAP_BIRTH_LIFECYCLE a dsf:CapabilityRecord ;
+    rdfs:label "Zero-Touch Appliance First-Boot Birth Lifecycle" ;
+    dsf:capability_id "CAP-BIRTH-LIFECYCLE" ;
+    dsf:verification_command "pytest test/test_image_iso_builder.py -k test_birth" .
+
+:CAP_UPDATE_CLIENT a dsf:CapabilityRecord ;
+    rdfs:label "Continuous Upstream Update Client" ;
+    dsf:capability_id "CAP-UPDATE-CLIENT" ;
+    dsf:verification_command "pytest test/test_image_iso_builder.py -k test_update" .
+
+:CAP_CHANGELOG_GATE a dsf:CapabilityRecord ;
+    rdfs:label "Pre-Commit Documentation Drift & Changelog Gate" ;
+    dsf:capability_id "CAP-CHANGELOG-GATE" ;
+    dsf:verification_command "pytest test/test_changelog_sync.py -v" .
+
+:CAP_INTROSPECT_AST a dsf:CapabilityRecord ;
+    rdfs:label "Dual-Gate AST Complexity & Behemoth Introspection" ;
+    dsf:capability_id "CAP-INTROSPECT-AST" ;
+    dsf:verification_command "pytest test/test_introspect.py -v" .
+
+:CAP_WORKSPACE_ROUTING a dsf:CapabilityRecord ;
+    rdfs:label "9-Domain Workspace Taxonomy Routing & Drift Reconciliation" ;
+    dsf:capability_id "CAP-WORKSPACE-ROUTING" ;
+    dsf:verification_command "pytest test/test_workspace.py -v" .
+
+:CAP_SYSTEM_DISCOVER a dsf:CapabilityRecord ;
+    rdfs:label "Universal Workstation & System Discovery Scanner" ;
+    dsf:capability_id "CAP-SYSTEM-DISCOVER" ;
+    dsf:verification_command "pytest test/test_discover.py -v" .
+
+:CAP_DARKLANG_DSL a dsf:CapabilityRecord ;
+    rdfs:label "DarkLang DSL & Multi-Scale Temporal DarkIR Compiler" ;
+    dsf:capability_id "CAP-DARKLANG-DSL" ;
+    dsf:verification_command "pytest test/test_darklang.py -v" .
+
+:CAP_REPORT_LATEX a dsf:CapabilityRecord ;
+    rdfs:label "Publication-Grade Technical Report & PDF Compiler" ;
+    dsf:capability_id "CAP-REPORT-LATEX" ;
+    dsf:verification_command "pdfinfo docs/report/dark_software_factory_technical_report.pdf" .
+
+:CAP_COCKPIT_STATUS a dsf:CapabilityRecord ;
+    rdfs:label "Multi-Plane Operational Terminal Cockpit" ;
+    dsf:capability_id "CAP-COCKPIT-STATUS" ;
+    dsf:verification_command "pytest test/test_darkos.py -k test_cli_status" .
+
+:CAP_ONTOLOGY_4TIER a dsf:CapabilityRecord ;
+    rdfs:label "4-Tier Realist Ontological Framework & Semantic Subsumption" ;
+    dsf:capability_id "CAP-ONTOLOGY-4TIER" ;
+    dsf:verification_command "darkos ontology verify" .
+
+:CAP_ONTOLOGY_SPIDER a dsf:CapabilityRecord ;
+    rdfs:label "Component Fleet Ontology Spidering & Seeding Engine" ;
+    dsf:capability_id "CAP-ONTOLOGY-SPIDER" ;
+    dsf:verification_command "pytest test/test_ontology.py -k test_spider_fleet_dry_run" .

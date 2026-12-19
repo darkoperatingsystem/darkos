@@ -1,0 +1,38 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+
+<http://www.ontologyrepository.com/CommonCoreOntologies/UnitsOfMeasureOntology> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ;
+    rdfs:label "Common Core Ontologies: Units of Measure Ontology (UOMO)" ;
+    rdfs:comment "Normative CCO Module modeling standard measurement units, bytes, time intervals, and computing quotas." ;
+    owl:versionInfo "1.5" .
+
+cco:MeasurementUnit a owl:Class ;
+    rdfs:subClassOf bfo:0000031 ;
+    rdfs:label "Measurement Unit" ;
+    rdfs:comment "A generically dependent continuant adopted by convention to quantify physical or digital metrics." .
+
+cco:ByteUnit a owl:Class ;
+    rdfs:subClassOf cco:MeasurementUnit ;
+    rdfs:label "Byte Unit" ;
+    rdfs:comment "A unit of digital information capacity consisting of eight bits." .
+
+cco:MillisecondUnit a owl:Class ;
+    rdfs:subClassOf cco:MeasurementUnit ;
+    rdfs:label "Millisecond Unit" ;
+    rdfs:comment "A unit of time duration equal to one thousandth of a second." .
+
+cco:LinesOfCodeUnit a owl:Class ;
+    rdfs:subClassOf cco:MeasurementUnit ;
+    rdfs:label "Lines of Code Unit" ;
+    rdfs:comment "A metric quantifying source file size and complexity budget consumption." .
+
+cco:has_measurement_unit a owl:ObjectProperty ;
+    rdfs:label "has_measurement_unit" ;
+    rdfs:domain cco:Quality ;
+    rdfs:range cco:MeasurementUnit ;
+    rdfs:comment "Relates a quantified quality to its canonical measurement unit." .

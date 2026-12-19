@@ -1,0 +1,14 @@
+<h1>The flow</h1>
+<div class="flow">
+<div class="card"><h3>make</h3><p>Project dir, <code>git init -b main</code>, prose saved to <code>planning/PROMPT.md</code>. The LLM drafts <code>INTENT.md</code>; the real spec gate validates it with up to 2 repair rounds. Never builds from a failing draft.</p></div>
+<div class="card"><h3>review</h3><p>Ambiguity score, requirements, assumptions, non-goals, file layout, task count, budget, agent and sandbox. Confirm with <code>--yes</code> or y/N. Non-interactive without <code>--yes</code> exits 2.</p></div>
+<div class="card"><h3>build</h3><p>Seal the anchor, preflight (git, agent, container runtime, budget), then spec gate, planner, test synthesis with a locked manifest, worktree swarm and merge. One console line per event.</p></div>
+<div class="card"><h3>ship</h3><p>Report with status, phase, errors with next steps, branch and commit, token and time use. <code>darkos approve</code> merges <code>factory/*</code> branches.</p></div>
+</div>
+<h2>Exit and failure behaviour</h2>
+<ul>
+<li>Budget exceeded: exit code 3 and a partial <code>REPORT.md</code> with status <code>budget_exceeded</code>.</li>
+<li>A run with no limits at all is refused unless <code>--yes-unbounded</code>.</li>
+<li>Unknown <code>--lang</code> exits 2 and lists known profiles.</li>
+</ul>
+<p>Source of truth: <a href="{{make}}">darkos make and darkos build</a>. Diagrams: <a href="gallery.html">gallery</a>.</p>

@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "darkos"
+dynamic = ["version"]
+description = "Dark Software Factory Operating System (DarkOS) Unified Orchestrator"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Dark Software Factory Swarm" }
+]
+dependencies = [
+    "cryptography>=42.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.15",
+    "mypy>=2.4.1",
+    "pytest>=8.0.0",
+    "pytest-cov>=7.1.0",
+    "pytest-timeout>=2.4.0",
+    "ruff>=0.17.5",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+]
+fast = [
+    "pyoxigraph>=0.3.0",
+]
+ontology = [
+    "pyoxigraph>=0.4.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff",
+]
+security = [
+    "bandit",
+    "pip-audit",
+]
+
+
+
+[tool.setuptools.dynamic]
+version = {attr = "darkos.__version__"}
+
+[project.scripts]
+darkos = "darkos.cli:main"
+dark-os = "darkos.cli:main"
+darkos-operator = "darkos.daemon.k8s_operator_daemon:main"
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = ["src"]
+norecursedirs = ["fixtures", "test/fixtures"]
+markers = ["live: needs sibling ecosystem checkouts; run with -m live"]
+addopts = "-m 'not live'"
+timeout = 600
+
+[tool.coverage.run]
+source = ["darkos"]
+
+[tool.coverage.report]
+# Ratchet: measured 86.8% on 2026-12-02 (M74). Raise as coverage improves; target 90.
+fail_under = 86
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["src/darklang", "test/fixtures", "fixtures"]
+
+[tool.ruff.lint]
+# Core correctness rules. Existing violations are held by scripts/ci_ratchet.py,
+# which fails if any per-rule count rises (baseline: ci/ratchet-baseline.json).
+select = ["E4", "E7", "E9", "F", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# pytest fixtures imported into test modules are reported as redefinitions.
+"test/**" = ["F811"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+show_error_codes = true
+

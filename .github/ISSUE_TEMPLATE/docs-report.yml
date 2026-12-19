@@ -1,0 +1,43 @@
+name: Documentation problem
+description: Something in the docs is wrong, missing, unclear, or out of date.
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the documentation accurate. Docs are checked against the code, so a
+        report that names the command, flag, or file that is wrong is the fastest to fix.
+  - type: input
+    id: location
+    attributes:
+      label: Where is the problem?
+      description: The page, section, or file path, for example docs/HOW_TO_USE.md section 8.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Wrong (does not match the code or behavior)
+        - Missing (a command, flag, or concept is not documented)
+        - Unclear (hard to follow)
+        - Broken link or broken example
+        - Out of date (refers to an older release)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong, and what should it say?
+      description: Quote the current text if you can. Include the command output that shows the correct behavior.
+    validations:
+      required: true
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you file
+      options:
+        - label: I searched [existing issues](https://github.com/bsommers/darkos/issues) and found no duplicate.
+          required: true

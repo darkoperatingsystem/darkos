@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: darkos-operator
+  namespace: darkos-system
+  labels:
+    app.kubernetes.io/name: darkos-operator
+    app.kubernetes.io/component: operator
+    control-plane: darkos-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: darkos-operator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: darkos-operator
+        control-plane: darkos-operator
+    spec:
+      serviceAccountName: darkos-operator
+      terminationGracePeriodSeconds: 10
+      containers:
+        - name: darkos-operator
+          image: ghcr.io/darkoperatingsystem/darkos-operator:latest
+          imagePullPolicy: IfNotPresent
+          command:
+            - darkos-operator
+          # Wave-task command execution is OFF by default (tasks finish FAILED with exitCode 126).
+          # To opt in, append: - --enable-exec   and one "- --allow-program" / "- <name>" pair per program.
+          args:
+            - --health-port
+            - "8080"
+          ports:
+            - name: health
+              containerPort: 8080
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+            requests:
+              cpu: 100m
+              memory: 128Mi

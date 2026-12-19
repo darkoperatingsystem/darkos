@@ -1,0 +1,51 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+
+<http://www.ontologyrepository.com/CommonCoreOntologies/AgentOntology> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ;
+    rdfs:label "Common Core Ontologies: Agent Ontology (AgO)" ;
+    rdfs:comment "Normative CCO Module modeling agents, persons, software systems, swarms, and organizational roles." ;
+    owl:versionInfo "1.5" .
+
+cco:Agent a owl:Class ;
+    rdfs:subClassOf bfo:0000040 ;
+    rdfs:label "Agent" ;
+    rdfs:comment "A Material Entity capable of performing intentional acts or automated instructions." .
+
+cco:Person a owl:Class ;
+    rdfs:subClassOf cco:Agent ;
+    rdfs:label "Person" ;
+    rdfs:comment "A human agent possessing constitutional authority and ultimate veto power." .
+
+cco:AutonomousSoftwareAgent a owl:Class ;
+    rdfs:subClassOf cco:Agent ;
+    rdfs:label "Autonomous Software Agent" ;
+    rdfs:comment "An computational agent operating autonomously within an execution runtime (e.g. DarkOS worker, Line Lead)." .
+
+cco:AgentSwarm a owl:Class ;
+    rdfs:subClassOf bfo:0000040 ;
+    rdfs:label "Agent Swarm" ;
+    rdfs:comment "An aggregate of cooperating autonomous software agents executing distributed tasks." .
+
+cco:AgentRole a owl:Class ;
+    rdfs:subClassOf bfo:0000023 ;
+    rdfs:label "Agent Role" ;
+    rdfs:comment "A role inhering in an agent that determines its operational permissions and responsibilities." .
+
+cco:has_agent a owl:ObjectProperty ;
+    rdfs:label "has_agent" ;
+    rdfs:domain bfo:0000015 ;
+    rdfs:range cco:Agent ;
+    rdfs:comment "Relates a process or action to the agent executing it." ;
+    owl:inverseOf cco:agent_in .
+
+cco:agent_in a owl:ObjectProperty ;
+    rdfs:label "agent_in" ;
+    rdfs:domain cco:Agent ;
+    rdfs:range bfo:0000015 ;
+    rdfs:comment "Relates an agent to the process or action it participates in." ;
+    owl:inverseOf cco:has_agent .

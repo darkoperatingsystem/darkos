@@ -1,0 +1,554 @@
+\documentclass[11pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,calc,fit}
+
+% Color definitions
+\definecolor{primaryblue}{RGB}{16, 44, 87}
+\definecolor{accentblue}{RGB}{53, 101, 169}
+\definecolor{darkgray}{RGB}{40, 40, 40}
+\definecolor{lightgray}{RGB}{245, 247, 250}
+\definecolor{codebg}{RGB}{240, 242, 245}
+\definecolor{bordergray}{RGB}{210, 215, 222}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accentblue,
+    filecolor=accentblue,      
+    urlcolor=accentblue,
+    citecolor=primaryblue,
+    pdfauthor={Dark Software Factory Autonomous Swarm},
+    pdftitle={The Dark Software Factory: Principles, Cognitive Architecture, Domain Language, Poset Lattice, and Autonomous Operating System (DarkOS)},
+    pdfsubject={Technical Report on Autonomous Software Engineering},
+    pdfkeywords={Dark Factory, DarkOS, Autonomous Software Engineering, Poset Lattice, Cognitive Architecture, BFO 2020}
+}
+
+% Page styling
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textcolor{darkgray}{Dark Software Factory Technical Report (v1.32.0)}}
+\fancyhead[R]{\small \textcolor{darkgray}{\thepage}}
+\fancyfoot[C]{\small \textcolor{darkgray}{Tier 0 Meta-Kernel Specification $\cdot$ Autonomous Swarm Engineering}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Code listing styling
+\lstset{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{bordergray},
+    keywordstyle=\color{primaryblue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{accentblue},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    tabsize=2,
+    showstringspaces=false
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{tenet}{Tenet}
+\newtheorem{invariant}{Invariant}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+
+\title{
+    \vspace{-2cm}
+    \textbf{\huge \textcolor{primaryblue}{The Dark Software Factory}} \\
+    \vspace{0.4cm}
+    \textbf{\Large Principles, Cognitive Architecture, Domain Language, Poset Lattice, and Autonomous Operating System (DarkOS)} \\
+    \vspace{0.6cm}
+    \large Comprehensive Technical Treatise \& Specification
+}
+
+\author{
+    \textbf{Dark Software Factory Autonomous Swarm \& Architecture Group} \\
+    \textit{Meta-Kernel \& Constitutional Engineering Division} \\
+    Classification: Tier 0 Meta-Kernel Standard $\cdot$ Version v1.32.0 (Appliance Release)
+}
+
+\date{September 2026 $\cdot$ Master Canon}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The \textbf{Dark Software Factory Operating System (DarkOS)} establishes a foundational architecture for lights-out, deterministic, cybernetic software manufacturing. Moving beyond conversational, stochastic, human-in-the-loop chat paradigms, DarkOS models software construction as an autopoietic, multi-agent cognitive loop operating over a mathematically bounded state space. Grounded in \textbf{Basic Formal Ontology (BFO 2020)}, a \textbf{7-Stratum Bounded Partially Ordered Set (Poset) Semi-Lattice} $(\mathcal{L}, \subseteq)$, a strongly-typed multi-scale domain language and Intermediate Representation (\textbf{DarkLang \& DarkIR}), a \textbf{7-Layer Cognitive Mind Stack}, \textbf{Prototypical Template Isolation \& Archetype Scaffolding (PTIA)}, and \textbf{Hermetic Container \& Bootable Live ISO Appliances}, DarkOS enables sovereign software repositories to operate, verify, journal, self-heal, and replicate with zero runtime lock-in. This technical report provides an exhaustive specification of the 43 Foundational Tenets, 41 Master Standards, control layer state machines, formal verification invariants, and runtime execution machinery.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\chapter{Executive Summary \& Historical Foundations}
+
+\section{The Paradigm Shift: From Chatbots to Lights-Out Manufacturing}
+Traditional software engineering paradigms rely on interactive, human-driven development cycles. While conversational AI coding assistants provide tactical code completions, they remain bottlenecked by stochastic drift, ephemeral attention loss, context window saturation, unverified claims, and non-reproducible local execution environments.
+
+The \textbf{Dark Software Factory} reconceptualizes software construction as an automated manufacturing pipeline. Originating from lights-out industrial manufacturing---where physical factories operate continuously without human illumination or physical presence---the software factory operates unattended once human intent is calibrated and formal Go-Ahead authorization (\texttt{APPROVED\_FOR\_AUTONOMOUS\_EXECUTION}) is granted.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[node distance=1.5cm, auto,
+    block/.style={rectangle, draw=primaryblue, fill=lightgray, thick, rounded corners, text width=12cm, align=center, minimum height=1cm},
+    subblock/.style={rectangle, draw=accentblue, fill=white, thick, rounded corners, text width=5cm, align=center, minimum height=1cm},
+    arrow/.style={draw=primaryblue, ->, >=stealth, thick}]
+
+    \node[block] (intent) {\textbf{Human Spark \& Bounded Intent Contract}\\Problem Statement $\cdot$ Scope Boundary $\cdot$ Signed Go-Ahead};
+    \node[block, below of=intent, yshift=-1.5cm] (darkos) {\textbf{Dark Software Factory Cognitive Engine (DarkOS)}\\
+        \begin{tikzpicture}[node distance=1.2cm]
+            \node[subblock] (exec) {\textbf{Executive Controller}\\Prefrontal Planning DAG};
+            \node[subblock, right of=exec, xshift=4.5cm] (motor) {\textbf{Swarm Motor}\\TDD Red-Green-Refactor};
+            \node[subblock, below of=exec, yshift=-0.5cm] (mem) {\textbf{Temporal Memory}\\\texttt{planning/} Context State};
+            \node[subblock, below of=motor, yshift=-0.5cm] (guard) {\textbf{Immune Guard}\\Doubt-Driven Adversary};
+            \draw[->, thick, accentblue] (exec) -- (motor);
+            \draw[->, thick, accentblue] (motor) -- (guard);
+            \draw[->, thick, accentblue] (guard) -- (mem);
+            \draw[->, thick, accentblue] (mem) -- (exec);
+        \end{tikzpicture}
+    };
+    \node[block, below of=darkos, yshift=-2.2cm] (vault) {\textbf{Central Collective Intelligence Vault (Tier 10)}\\Ecosystem Knowledge Graph $\cdot$ Poset Semi-Lattice $\cdot$ Skill Vault};
+
+    \draw[arrow] (intent) -- node[midway, right] {Formal Go-Ahead} (darkos);
+    \draw[arrow] (darkos) -- node[midway, right] {Non-Destructive Seeding \& Harvesting} (vault);
+\end{tikzpicture}
+\caption{The DarkOS Cybernetic Architecture and Feedback Flow.}
+\end{figure}
+
+\section{Ontological Foundations: BFO 2020}
+To achieve absolute semantic consistency across independent autonomous swarms, DarkOS grounds its entity types in \textbf{Basic Formal Ontology (ISO/IEC 21838-2:2020)}:
+\begin{itemize}
+    \item \textbf{Continuants ($BFO\_0000002$):} Independent entities that persist over time while maintaining structural identity, including repository files, Abstract Syntax Trees (ASTs), type schemas, compiler binaries, and test suites.
+    \item \textbf{Occurrents ($BFO\_0000003$):} Temporal processes, events, and execution runs, such as test execution traces, git commit transitions, multi-agent wave dispatches, and verification cycles.
+    \item \textbf{Information Artifact Ontology (IAO):} Formal representations of living documents, replay playbooks, and security audit reports.
+    \item \textbf{Common Core Ontologies (CCO):} Typed schemas for agent capabilities, user intent specifications, and task DAG execution nodes.
+\end{itemize}
+
+\section{The Triadic Cybernetic Symbiosis}
+DarkOS operates as an inseparable cybernetic triad:
+\begin{enumerate}
+    \item \textbf{Constitutional Kernel (\texttt{factory\_instructions}):} The single immutable source of truth for all principles, standards, and compliance contracts.
+    \item \textbf{Sensory Afferent Cortex (\texttt{feed-brain-gh}):} Continuous AST harvester, cross-repository commit stream tracker, and multi-resolution knowledge graph synthesizer.
+    \item \textbf{Motor Effector System (\texttt{seed-brain-gh}):} Non-destructive collective intelligence injector driven by the \texttt{/darkseed} meta-skill.
+\end{enumerate}
+
+\chapter{The 43 Foundational Factory Tenets}
+
+The operation of the Dark Software Factory is governed by 43 foundational constitutional tenets:
+
+\begin{enumerate}[label=\textbf{Tenet \arabic*:}, leftmargin=*]
+    \item \textbf{Lights-Out Autonomous Operation (The Dark Factory):} Systems and repositories are engineered for autonomous, deterministic end-to-end execution. Human oversight is elective in the long run.
+    \item \textbf{Persistent Context \& Rapid Assimilation:} Every repository maintains a standardized living context directory (\texttt{planning/}) enabling any agent to assimilate context in $< 30$ seconds.
+    \item \textbf{Deterministic Quality \& Zero Compromise:} Repositories are reproducible, strictly typed, fully verified, and zero-defect with zero compiler warnings (\texttt{-Wall -Werror}).
+    \item \textbf{Mandatory Routine Testing Across All Tiers:} Continuous execution of Unit, Integration, Functional, and Security testing as routine operational discipline prior to all commits and phase transitions.
+    \item \textbf{Full Test Suites \& Comprehensive Coverage:} Enforce $\ge 90\%$ statement/branch coverage, 100\% grammar/axiom coverage, and property-based fuzzing.
+    \item \textbf{Multi-Agent Self-Checking \& Cross-Checking:} Multi-tier verification hierarchy: Executor self-check $\to$ specialized subagent peer audit $\to$ cross-AI validation $\to$ optional human spot-check.
+    \item \textbf{Evidence Before Assertions:} Never assert that a system is fixed or compliant without direct terminal execution evidence.
+    \item \textbf{Spec-First, Code-Second:} No multi-file feature or architectural mutation begins without a written specification, threat model, and milestone plan.
+    \item \textbf{CI Quota Conservation:} Execute all builds, linters, and test suites thoroughly in the local environment before pushing or opening PRs.
+    \item \textbf{Living Synchronous Documentation:} Code, architecture blueprints, playbooks, and state trackers evolve synchronously in the same commit.
+    \item \textbf{Bounded Intent \& Anti-Aimless Construction:} All work is bounded by confirmed human intent (\texttt{INTENT.md}), unambiguous acceptance criteria, and quantitative constraints.
+    \item \textbf{Indefinite Productive Work \& Anti-Spinning Invariant:} Autonomous execution is authorized indefinitely while making verified forward progress. If wheel-spinning ($> 3$ oscillating retries) occurs, the system immediately halts.
+    \item \textbf{Capability Lattice Stratification \& Monotonic DAG Invariant:} Subsystems map to the 7-stratum bounded poset semi-lattice $(\mathcal{L}, \subseteq)$ (Tiers 10--70). Dependencies flow monotonically upwards.
+    \item \textbf{Preservation of Incidental Tooling \& Process Archaeology:} All scratch harnesses, telemetry probes, and one-off parsers are permanently preserved with forensic headers.
+    \item \textbf{Universal Process Journaling \& Omnidirectional Flow:} Every session maintains a synchronous journal in \texttt{planning/journal/}, feeding sensory data into \texttt{feed-brain-gh}.
+    \item \textbf{Collective Intelligence Seeding (\texttt{seed-brain-gh}):} Repositories receive collective indexes, passive directives, and synergy pointers non-destructively via demarcated HTML comment anchors.
+    \item \textbf{Sovereign Node Independence \& Ambient DarkOS Awareness:} Repositories function 100\% independently as self-contained sovereign software entities with zero forced runtime daemons.
+    \item \textbf{Human Primacy with Necessary Alignment Tracking:} Human judgment and workflows take precedence at all times while keeping alignment tracking intact.
+    \item \textbf{Dual-Audience Artifact Ergonomics:} Plans, documentation, and artifacts are crafted with equal excellence for human engineers and AI agents.
+    \item \textbf{Variable-Gear Autonomy (Clocked to Lights-Out):} Autonomy is non-binary: swarms run in Gear 1 (Clocked), Gear 2 (Bounded), or Gear 3 (Lights-Out).
+    \item \textbf{Continuous Observability \& Controllability:} Execution remains observable and controllable via telemetry cockpits (\texttt{darkos status}) and emergency stop switches.
+    \item \textbf{Cross-Repository Boundary Isolation \& Tiered Mutation Authority (CRMA):} Sovereign repository boundaries prevent lateral mutations. Application repositories have zero lateral write authority.
+    \item \textbf{DarkOS Domain Language \& Multi-Scale Execution IR:} Intent-to-execution pipelines are driven by DarkLang and strongly typed DarkIR modeling 4-tier temporal horizons (Nano to Macro).
+    \item \textbf{Modularity for Composability \& Frictionless Assembly:} Components are decoupled, orthogonal, and composable without premature generalized abstractions.
+    \item \textbf{Pragmatic Polyglot Substrates:} Choose the best tool for the task: Rust/Zig/C for high-speed binaries, HTML5 for UI, Python for meta-orchestration.
+    \item \textbf{Adversarial Architectural Justification \& Decision Defense:} Justify decisions along two axes: rock-solid stable execution and operational defense against adversarial critics.
+    \item \textbf{System Inventory, Discovery \& Pre-Ingestion Assimilation:} Zero-dependency, non-destructive discovery tools scan host software entities before assimilation at human behest.
+    \item \textbf{Pragmatic Tool Selection Freedom (Subject to Human Override):} Agents are free to select optimal tools based on quantitative fitness, subject to human review.
+    \item \textbf{Autonomous Tool Synthesis \& Resource Economy:} Agents synthesize new tools and diagnostic harnesses within token and safety constraints.
+    \item \textbf{Proactive Creativity \& Cumulative ADR Trajectory:} Agents propose optimizations and codify architectural proposals in Architecture Decision Records (\texttt{docs/adr/}).
+    \item \textbf{Continuous Self-Introspection \& Complexity Forecasting:} Systems continuously measure internal complexity (LOC, AST depth, coupling), forecasting monolithic behemoths ($\ge 250$ LOC).
+    \item \textbf{Cybernetic Self-Improvement \& Entropy Self-Correction:} The factory acts as an autopoietic organism, generating autonomous refactor plans when architectural entropy is detected.
+    \item \textbf{Primacy of Determinism:} Given identical inputs and seeds, execution produces bit-for-bit identical outputs, eliminating stochastic drift.
+    \item \textbf{Absolute Reproducibility:} Every build and test run is 100\% reproducible across machines, clean worktrees, sandboxed containers (\texttt{cvm}), and temporal epochs.
+    \item \textbf{Dual-Gate Introspection (Pre-Planning \& Pre-Action):} Self-introspection evaluates complexity budgets at two mandatory gates: Pre-Planning and Pre-Action.
+    \item \textbf{Total Omnipresent Alignment, Coherence \& Consistency:} Agents maintain uninterrupted cognitive awareness of all factory tenets throughout every step and mutation.
+    \item \textbf{GSD Decoupling \& DarkOS Independence:} GSD workflows are strictly optional for meta-planning and never hard-required in DarkOS core operations.
+    \item \textbf{Humility, Factual Directness \& Toulmin Claim Validation:} Assertions are factual, objective, and validated via 6-part formal Toulmin argumentation analysis.
+    \item \textbf{Prototypical Template Isolation \& Archetype Scaffolding (PTIA):} Scaffolding engines project standalone syntax-highlightable templates (\texttt{.template}) without embedded multi-line heredocs.
+    \item \textbf{Universal Agent Agnosticism:} Directives and skills seamlessly interoperate across Google Antigravity (AGY), Claude Code, Pi, OpenCode, Codex, and Cursor.
+    \item \textbf{Cross-Platform Adaptability \& Subsystem Interoperability:} Tooling operates across Linux, macOS, and WSL using strict POSIX standards, with PowerShell shims for Windows.
+    \item \textbf{Replicators \& Immutable Replay Logs:} Initialization runs generate immutable replay traces (\texttt{bootstrap\_trace.json}) and master playbooks (\texttt{REPLAY\_PLAYBOOK.md}).
+    \item \textbf{Autonomous Appliance Packaging, Birth Lifecycle \& Upstream Synchronization:} Hermetic container images (\texttt{darkos/cvm:latest}) and bootable ISOs (\texttt{darkos-cvm.iso}) execute zero-touch first-boot birth scaffolding and continuous upstream updates.
+\end{enumerate}
+
+\chapter{The 41 Master Factory Standards}
+
+The operational standards codify the concrete rules and automated verification gates:
+
+\begin{small}
+\begin{longtable}{llp{8.5cm}}
+\caption{The 41 Master Factory Standards Matrix.} \label{tab:standards} \\
+\toprule
+\textbf{Std} & \textbf{Title} & \textbf{Core Mandate \& Verification Mechanism} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Std} & \textbf{Title} & \textbf{Core Mandate \& Verification Mechanism} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\textit{Continued on next page...}} \\
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+\textbf{01} & Spec-Driven Dev & 5-phase SDD lifecycle, formal plans in \texttt{planning/plans/}. \\
+\textbf{02} & Repo Layout & Standard layout, AST/ModelIR/Emitter decoupling. \\
+\textbf{03} & Git Hygiene & Atomic conventional commits, local-first 4-tier verification. \\
+\textbf{04} & Testing Bar & Unit, Integration, Functional, Security; $\ge 90\%$ coverage bar. \\
+\textbf{05} & Security Scanning & Zero pipe-to-shell, array execution, Grade A CVSS $\ge 95$. \\
+\textbf{06} & Living Documentation & Synchronous doc updates, master playbooks, diagrams as code. \\
+\textbf{07} & Releases \& Packaging & Deterministic bundling scripts, standalone tarballs, SHA256. \\
+\textbf{08} & Dark Factory OS & Autonomous swarm orchestration, lights-out execution loops. \\
+\textbf{09} & Repo Context Memory & \texttt{planning/} context directory for $< 30$s assimilation. \\
+\textbf{10} & Central Skills \& Poset & Tier 10 \texttt{central\_skills}, monotonic semi-lattice ordering. \\
+\textbf{11} & Ecosystem KG & Sensory ingestion (\texttt{feed-brain-gh}), OpenCypher graphs. \\
+\textbf{12} & Incidental Tooling & Permanent preservation of session scripts with forensic headers. \\
+\textbf{13} & Process Journaling & Continuous structured narrative capture in \texttt{planning/journal/}. \\
+\textbf{14} & Collective Seeding & Non-destructive injection via HTML comment anchors. \\
+\textbf{15} & Skill Harvesting & Automated extraction, deduplication, and central skill distribution. \\
+\textbf{16} & Multi-Resolution Index & HMR Indexing (Tiers 0--2) for strict context conservation. \\
+\textbf{17} & Ontology \& Harmony & Basic Formal Ontology (BFO 2020) and OWL domain schemas. \\
+\textbf{18} & Dynamic Principles & Dynamic saving of operator principles with fleet inheritance. \\
+\textbf{18T} & Workspace Topology & Workspace layout routing, canonical paths, drift reconciliation. \\
+\textbf{19} & Triadic Symbiosis & Closed-loop feedback across constitutional DNA, feed, and seed. \\
+\textbf{19D} & DarkOS Decoupling & Rust C2 control, semantic routing, and hermetic CVM sandbox. \\
+\textbf{20} & Relative Pathing & Zero hardcoded absolute filesystem paths in committed assets. \\
+\textbf{21} & Monotonicity & Mathematical monotonicity ($u \subseteq v$), Expand-and-Contract. \\
+\textbf{22} & Swarm Federation & Ephemeral git worktree isolation, sovereign Lead Arbiter. \\
+\textbf{23} & Pre-Flight Harmony & 7-layer Mind Stack pre-flight audit gating plans before execution. \\
+\textbf{24} & Operational Bootstrap & Genesis deliverable, passing test suites, git hookback engine. \\
+\textbf{25} & URN Scheme & Canonical \texttt{darkos://} URI scheme, global skill installation. \\
+\textbf{26} & Sovereign Independence & Self-contained viability with zero runtime lock-in. \\
+\textbf{27} & Human Primacy & Human judgment precedence, dual-audience plan excellence. \\
+\textbf{28} & Variable-Gear & Variable gear execution (1--3) with real-time telemetry cockpits. \\
+\textbf{29} & CRMA Boundaries & Sovereign boundaries with tiered mutation authority. \\
+\textbf{30} & DarkLang \& DarkIR & Multi-scale DSL and Intermediate Representation (Nano to Macro). \\
+\textbf{31} & Modularity & High cohesion, loose coupling, Unix-style composable assembly. \\
+\textbf{32} & Polyglot Substrates & Rust/Zig for binaries, HTML for UI, Python for meta-orchestration. \\
+\textbf{33} & Adversarial Defense & Dual-axis decision defense: operational stress and critic defense. \\
+\textbf{34} & System Discovery & Zero-dependency workstation scanner and poset classification. \\
+\textbf{35} & Proactive Creativity & Tool selection freedom, tool synthesis, and mandatory ADRs. \\
+\textbf{36} & Self-Introspection & AST complexity metrics, behemoth forecasting ($\ge 250$ LOC). \\
+\textbf{37} & Determinism & Hermetic reproducibility (\texttt{cvm}) and Pre-Planning/Action gates. \\
+\textbf{38} & Total Alignment & Omnipresent principle awareness and whole-ecosystem coherence. \\
+\textbf{39} & Toulmin Validation & Epistemic humility and 6-part Toulmin argumentation analysis. \\
+\textbf{40} & PTIA Scaffolding & Isolated archetype vaults (\texttt{.template}), zero embedded heredocs. \\
+\textbf{41} & CVM Image \& ISO & Hermetic container images, live ISOs, zero-touch birth, and sync. \\
+\end{longtable}
+\end{small}
+
+\chapter{The Mathematical Poset Capability Lattice}
+
+\section{Formal Poset Stratification}
+The factory fleet is organized as a 7-stratum bounded partially ordered set semi-lattice:
+$$\mathcal{L} = \{ \text{Tier 10}, \text{Tier 20}, \text{Tier 30}, \text{Tier 40}, \text{Tier 50}, \text{Tier 60}, \text{Tier 70} \}$$
+
+\begin{definition}[Poset Semi-Lattice Ordering]
+A binary relation $\subseteq$ on $\mathcal{L}$ satisfies:
+\begin{enumerate}
+    \item \textbf{Reflexivity:} $\forall a \in \mathcal{L}, a \subseteq a$
+    \item \textbf{Antisymmetry:} $\forall a, b \in \mathcal{L}, (a \subseteq b \land b \subseteq a) \implies a = b$
+    \item \textbf{Transitivity:} $\forall a, b, c \in \mathcal{L}, (a \subseteq b \land b \subseteq c) \implies a \subseteq c$
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[node distance=1.1cm, auto,
+    tier/.style={rectangle, draw=primaryblue, fill=lightgray, thick, rounded corners, text width=10cm, align=center, minimum height=0.8cm},
+    arrow/.style={draw=accentblue, ->, >=stealth, thick}]
+
+    \node[tier] (t70) {\textbf{Tier 70: User Interfaces [$\top$ Supremum]}\\uitoolbox $\cdot$ Web Consoles $\cdot$ Design Systems $\cdot$ Dashboards};
+    \node[tier, below of=t70] (t60) {\textbf{Tier 60: Developer Tooling \& CLI Drivers}\\climah $\cdot$ darkos $\cdot$ factory\_status.sh $\cdot$ Scaffolding Engines};
+    \node[tier, below of=t60] (t50) {\textbf{Tier 50: Autonomous Swarms \& Skills}\\dark-software-factory $\cdot$ Subagent Dispatchers $\cdot$ Eval Harnesses};
+    \node[tier, below of=t50] (t40) {\textbf{Tier 40: Governance, Security \& FinOps}\\Static Analyzers $\cdot$ Policy Engines $\cdot$ Token Budget Trackers};
+    \node[tier, below of=t40] (t30) {\textbf{Tier 30: Knowledge Graphs \& Data Architecture}\\feed-brain-gh $\cdot$ OpenCypher Repos $\cdot$ Sub-30s Dossiers};
+    \node[tier, below of=t30] (t20) {\textbf{Tier 20: Compilers, Type Systems \& Formal Logic}\\OntoLogic $\cdot$ DarkLang AST Parsers $\cdot$ SMT Solvers};
+    \node[tier, below of=t20] (t10) {\textbf{Tier 10: Infrastructure \& Base Utility [$\bot$ Infimum]}\\central\_skills Vault $\cdot$ CVM Container Sandboxes $\cdot$ POSIX Shims};
+
+    \draw[arrow] (t10) -- (t20);
+    \draw[arrow] (t20) -- (t30);
+    \draw[arrow] (t30) -- (t40);
+    \draw[arrow] (t40) -- (t50);
+    \draw[arrow] (t50) -- (t60);
+    \draw[arrow] (t60) -- (t70);
+\end{tikzpicture}
+\caption{The 7-Stratum Bounded Poset Capability Lattice $(\mathcal{L}, \subseteq)$.}
+\end{figure}
+
+\section{Monotonicity Invariant \& Cycle Elimination}
+\begin{invariant}[Dependency Monotonicity]
+For any dependency edge $(u, v)$ where repository $u$ depends on repository $v$:
+$$\text{Stratum}(v) \le \text{Stratum}(u)$$
+Lower strata are mathematically prohibited from referencing higher strata.
+\end{invariant}
+
+The compliance engine executes graph cycle checks:
+\begin{itemize}
+    \item \texttt{INHIBITED\_BACK\_EDGE}: Rejects proposed edges where $\text{Stratum}(u) < \text{Stratum}(v)$.
+    \item \texttt{SELF\_LOOP\_REJECTED}: Rejects self-referential dependency cycles $(u, u)$.
+\end{itemize}
+
+\chapter{The 7-Layer Cognitive Architecture \& Mind Stack}
+
+DarkOS implements a 7-layer Cognitive Mind Stack modeled after neurological and distributed kernel architectures:
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[node distance=0.9cm, auto,
+    layer/.style={rectangle, draw=primaryblue, fill=lightgray, thick, rounded corners, text width=13cm, align=left, minimum height=0.75cm}]
+
+    \node[layer] (l6) {\textbf{Layer 6: Meta-Cognitive \& Immune Governance}\\Doubt-Driven Adversary $\cdot$ 4-Tier Verification Gate $\cdot$ Toulmin Auditor};
+    \node[layer, below of=l6] (l5) {\textbf{Layer 5: Motor \& Effector Subsystem}\\seed-brain-gh $\cdot$ Non-Destructive Injections $\cdot$ AST Synthesizers $\cdot$ Packaging};
+    \node[layer, below of=l5] (l4) {\textbf{Layer 4: Executive Controller \& Deliberative Reasoning}\\Socratic Intent Engine $\cdot$ Constraint Contracts $\cdot$ Task DAG Decomposer $\cdot$ TDD};
+    \node[layer, below of=l4] (l3) {\textbf{Layer 3: Epistemic \& Long-Term Collective Memory}\\feed-brain-gh Knowledge Graph $\cdot$ central\_skills Vault $\cdot$ Process Archaeology};
+    \node[layer, below of=l3] (l2) {\textbf{Layer 2: Perception \& Temporal Working Memory}\\\texttt{planning/} Active Field $\cdot$ State \& Intent Anchors $\cdot$ Context Virtualization};
+    \node[layer, below of=l2] (l1) {\textbf{Layer 1: Sensory Afferent Ingestion}\\Tree-Sitter Harvesters $\cdot$ Git Commit Streams $\cdot$ CI Telemetry Harvesters};
+    \node[layer, below of=l1] (l0) {\textbf{Layer 0: Physical Substrate \& Isolation Kernel}\\Git Worktree Namespaces $\cdot$ CVM Container Virtualization $\cdot$ POSIX Sandbox};
+\end{tikzpicture}
+\caption{The 7-Layer Cognitive Mind Stack.}
+\end{figure}
+
+\section{The 3 Cybernetic Feedback Loops}
+\begin{enumerate}
+    \item \textbf{The Inner Reflex Loop ($< 1\text{s}$):} Real-time compilation and unit test execution within local worktrees. Micro-failures trigger instant AST patch refactoring.
+    \item \textbf{The Deliberative Milestone Loop ($1\text{m} - 1\text{h}$):} Autonomous multi-subagent execution against roadmap phases, gated by 4-tier verification and Doubt-Driven adversarial review.
+    \item \textbf{The Collective Convergence Loop (Continuous):} Omnidirectional intelligence flow: journals and new skills are ingested into Tier 10 \texttt{central\_skills} and seeded into the fleet via \texttt{seed-brain-gh}.
+\end{enumerate}
+
+\chapter{DarkOS Control Layer \& Execution Machinery}
+
+The DarkOS Control Layer (\texttt{src/darkos/control/}) implements a multi-agent state machine utilizing LangGraph:
+
+\begin{lstlisting}[language=Python, caption={FactoryState Data Schema}]
+class FactoryState(TypedDict):
+    milestone: str
+    active_phase: str
+    target_dir: str
+    instruction: str
+    code_diff: str
+    command_to_run: str
+    test_results: dict
+    security_score: int
+    security_verdict: str  # "pending", "approved", "rejected"
+    security_violations: List[str]
+    errors: Annotated[List[str], operator.add]
+    iteration_count: int
+    max_iterations: int
+    status: str  # "running", "phase_complete", "shipped", "halted"
+    history: Annotated[List[str], operator.add]
+\end{lstlisting}
+
+\section{Multi-Agent Role Engine}
+\begin{itemize}
+    \item \textbf{Factory Manager (\texttt{factory\_manager\_node}):} Coordinates milestone transitions, enforces the anti-spinning invariant ($\text{iter} \ge \text{max\_iter} \implies \text{HALT}$), and handles final release shipping.
+    \item \textbf{Supervisor (\texttt{supervisor\_node}):} Manages individual phase lifecycles, verifies specification alignment, and dispatches Line Leads.
+    \item \textbf{Line Lead (\texttt{line\_lead\_node}):} Invokes \texttt{LLMClient} and \texttt{CodeSynthesizer} to generate code patches and test suites.
+    \item \textbf{Safety Officer (\texttt{safety\_officer\_node}):} Enforces OWASP and CWE security constraints, scanning for command injection, pipe-to-shell patterns, and credential leaks.
+    \item \textbf{Test Runner (\texttt{test\_runner\_node}):} Drives the 4-tier verification pyramid using \texttt{SubprocessExecutor} or \texttt{CVMExecutor}.
+\end{itemize}
+
+\chapter{DarkLang DSL \& Multi-Scale Execution Intermediate Representation}
+
+\section{Multi-Scale Temporal Horizons}
+DarkLang models time and execution across four formal horizons:
+\begin{itemize}
+    \item \textbf{NANO (ms to seconds):} Atomic assertions, individual AST mutations, single-file edits.
+    \item \textbf{MICRO (minutes to hours):} Task slices, unit/integration verification passes, subagent worktree sessions.
+    \item \textbf{MESO (days to weeks):} Roadmap phases, milestone deliveries, release bundling, architectural refactorings.
+    \item \textbf{MACRO (months to quarters):} Long-range autonomous initiatives, multi-repo epics, organizational evolutions.
+\end{itemize}
+
+\section{DarkLang Syntax \& DarkIR Schema}
+\begin{lstlisting}[caption={DarkLang Source Specification}]
+INTENT "Autonomous Appliance Packaging" {
+    EPOCH: "2026-Q3"
+    HORIZON: MESO
+    TIER: 60
+    AUTHOR: "Dark Factory Swarm"
+    
+    INVARIANT "zero_insecure_patterns" SEVERITY FATAL:
+        "grep -r 'curl.*|.*sh' . == 0"
+        
+    INVARIANT "coverage_above_90" SEVERITY FATAL:
+        "pytest --cov=src --cov-fail-under=90"
+        
+    TARGET "bsommers/factory_instructions": {
+        BRANCH: "main"
+        COMPLIANCE_GRADE: "A"
+    }
+}
+
+WORKFLOW "PackageAndVerify" {
+    GEAR: 3
+    TIMEOUT: 3600
+    
+    PHASE "ScaffoldAndTest" {
+        CONCURRENCY: 2
+        STEP "BuildAppliance" {
+            OP: EXEC
+            CMD: "darkos image build --tag darkos/cvm:latest"
+            HORIZON: MICRO
+        }
+        STEP "VerifyCompliance" {
+            OP: VERIFY
+            CMD: "./scripts/verify_factory_compliance.sh ."
+            ASSERT: "exit_code == 0"
+            HORIZON: NANO
+        }
+    }
+}
+\end{lstlisting}
+
+\chapter{Prototypical Template Isolation \& Scaffolding (PTIA)}
+
+Standard 40 mandates \textbf{Prototypical Template Isolation \& Archetype Scaffolding (PTIA)}, abolishing embedded multi-line heredocs in orchestration scripts:
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[node distance=1.5cm, auto,
+    box/.style={rectangle, draw=primaryblue, fill=lightgray, thick, rounded corners, text width=5cm, align=center, minimum height=1cm},
+    engine/.style={rectangle, draw=accentblue, fill=white, thick, rounded corners, text width=4cm, align=center, minimum height=1.2cm},
+    arrow/.style={draw=primaryblue, ->, >=stealth, thick}]
+
+    \node[box] (templates) {\textbf{Archetype Template Vault}\\(\texttt{templates/archetypes/node/})\\29 Isolated \texttt{.template} Assets};
+    \node[box, right of=templates, xshift=4cm] (params) {\textbf{Parameter Context}\\$\{\text{PROJECT\_NAME}, \text{SLUG}, \dots\}$};
+    \node[engine, below of=templates, xshift=2.75cm, yshift=-0.5cm] (scaffolder) {\textbf{RepositoryScaffolder}\\(\texttt{darkos init})};
+    \node[box, below of=scaffolder, yshift=-0.5cm] (target) {\textbf{Target Sovereign Node}\\Source $\cdot$ Tests $\cdot$ Config $\cdot$ Trace};
+
+    \draw[arrow] (templates) -- (scaffolder);
+    \draw[arrow] (params) -- (scaffolder);
+    \draw[arrow] (scaffolder) -- (target);
+\end{tikzpicture}
+\caption{PTIA Archetype Parameter Projection Pipeline.}
+\end{figure}
+
+\section{Archetype Asset Inventory}
+The canonical archetype vault (\texttt{templates/archetypes/node/}) maintains 29 standalone assets:
+\begin{itemize}
+    \item \textbf{Operational Core:} \texttt{src/package/\_\_init\_\_.py.template}, \texttt{core.py.template}, \texttt{cli.py.template}, \texttt{pyproject.toml.template}.
+    \item \textbf{Verification:} \texttt{test/test\_core.py.template}, \texttt{security-reports/initial\_audit.md.template}.
+    \item \textbf{Context Memory:} \texttt{planning/INTENT.md.template}, \texttt{PROJECT.md.template}, \texttt{ROADMAP.md.template}, \texttt{STATE.md.template}, \texttt{factory.config.json.template}, \texttt{codebase/*.template}.
+    \item \textbf{Agent Agnosticism:} \texttt{AGENTS.md.template}, \texttt{CLAUDE.md.template}, \texttt{.cursorrules.template}.
+    \item \textbf{Replicators \& Scripts:} \texttt{docs/superpowers/REPLAY\_PLAYBOOK.md.template}, \texttt{planning/replays/bootstrap\_trace.json.template}, \texttt{scripts/bootstrap\_repo.sh.template}, \texttt{scripts/bootstrap\_repo.ps1.template}.
+\end{itemize}
+
+\chapter{Hermetic CVM Sandbox, Live ISO Appliance \& Birth Lifecycle}
+
+Standard 41 and Tenet 43 establish the appliance packaging, virtualization, and self-updating birth lifecycle:
+
+\section{Container Virtualization Appliance (\texttt{darkos/cvm:latest})}
+Built deterministically via \texttt{CVMImageBuilder}, the appliance bakes in Python 3.11, git, coreutils, xorriso, DarkOS CLI tooling, archetype vaults, constitutional tenets, and the 4-tier testing toolchain.
+
+\section{Bootable Live ISO Appliance (\texttt{darkos-cvm.iso})}
+Synthesized via \texttt{CVMISOBuilder} using \texttt{xorriso} and GRUB2, the bootable ISO enables bare-metal or hypervisor deployment of a standalone Dark Software Factory appliance.
+
+\section{Autonomous First-Boot Birth Lifecycle}
+Upon first spawn or boot, \texttt{BirthLifecycle} (managed by \texttt{darkos-birth.service}):
+\begin{enumerate}
+    \item Inspects the target workspace (\texttt{/workspace} or working directory).
+    \item If uninitialized, executes zero-touch PTIA scaffolding (\texttt{darkos init}).
+    \item Runs the 4-tier verification and factory compliance check (\texttt{verify\_factory\_compliance.sh}).
+    \item Logs an immutable birth record to \texttt{planning/replays/bootstrap\_trace.json} and launches background daemons.
+\end{enumerate}
+
+\section{Continuous Upstream Update Acquisition (\texttt{UpdateClient})}
+Birthed nodes poll upstream repositories (\texttt{factory\_instructions}, \texttt{central\_skills}). Updates are applied additively via non-destructive HTML comment anchors (\texttt{<!-- SEED\_BRAIN\_GH\_START -->}), preserving local business logic.
+
+\chapter{Universal Agent Agnosticism \& OS Portability}
+
+\section{Universal Agent Framework Interoperability}
+DarkOS operational contracts are fully agent-agnostic:
+\begin{itemize}
+    \item \textbf{Google Antigravity (AGY):} Direct CLI orchestration, subagent dispatch, and global skill execution.
+    \item \textbf{Claude Code:} Direct memory ingestion via \texttt{CLAUDE.md}.
+    \item \textbf{Cursor IDE:} Native context rule injection via \texttt{.cursorrules} and \texttt{.cursor/rules/}.
+    \item \textbf{Pi / OpenCode / Codex:} Direct POSIX terminal and \texttt{AGENTS.md} driver execution.
+\end{itemize}
+
+\section{Cross-Platform Portability (Linux, macOS, WSL2)}
+All DarkOS orchestration tooling enforces:
+\begin{itemize}
+    \item Strict POSIX standards and normalized paths (\texttt{/}).
+    \item Zero committed absolute paths (Standard 20).
+    \item Declarative PowerShell (\texttt{bootstrap\_repo.ps1}) shims for Windows environments.
+\end{itemize}
+
+\chapter{Verification, Compliance \& Toulmin Validation}
+
+\section{The 4-Tier Verification Pyramid}
+\begin{enumerate}
+    \item \textbf{Tier 1 (Unit Testing):} Pure algorithms, grammar parsers, AST node constructors ($< 2\text{s}$, $\ge 90\%$ coverage).
+    \item \textbf{Tier 2 (Integration Testing):} Multi-component pipelines, AST transforms, compiler executions, and property-based fuzzing.
+    \item \textbf{Tier 3 (Functional Testing):} CLI subprocess journeys, REPL command evaluations, end-to-end user workflows.
+    \item \textbf{Tier 4 (Security Hardening):} OWASP Top 10 scans, CWE command injection audits, zero pipe-to-shell verification (Grade A CVSS $\ge 95$).
+\end{enumerate}
+
+\section{Epistemic Humility \& Toulmin Validation}
+\begin{definition}[6-Part Toulmin Argumentation Model]
+Every assertion regarding system status or capability must provide:
+\begin{enumerate}
+    \item \textbf{Claim:} The precise statement asserted.
+    \item \textbf{Data (Evidence):} Direct empirical terminal outputs, test results, or metric logs.
+    \item \textbf{Warrant:} The engineering principle explaining why data substantiates the claim.
+    \item \textbf{Backing:} The constitutional tenet or formal standard supporting the warrant.
+    \item \textbf{Qualifier:} Explicit operational boundaries and validity bounds.
+    \item \textbf{Conditions of Rebuttal:} Explicit circumstances under which the assertion is invalidated.
+\end{enumerate}
+\end{definition}
+
+\chapter{Future Horizons \& Conclusion}
+
+The Dark Software Factory represents an autopoietic, self-healing, and self-reproducing foundation for software systems engineering. Future evolutionary tracks include:
+\begin{itemize}
+    \item \textbf{Standalone Native C2 Engine (\texttt{climah}):} Re-implementing the core orchestration engine in Rust/Zig for sub-millisecond execution.
+    \item \textbf{SMT Formal Proof Verification (Z3 / Lean 4):} Integrating formal mathematical proofs into DarkLang invariant evaluation.
+    \item \textbf{Autonomous Multi-Cluster Synchronization:} Peer-to-peer collective intelligence distribution across air-gapped factory clusters.
+    \item \textbf{Autonomous CVE Auto-Remediation:} Real-time immune patching across thousands of sovereign nodes simultaneously.
+\end{itemize}
+
+\appendix
+\chapter{Formal Invariant Formulas}
+
+\section{Autonomous Phase Verification Formula}
+$$\text{Verdict}(\Phi) = \begin{cases} 
+\text{SHIPPED}, & \text{if } \big(\forall i \in I, \text{Eval}(i) = \top\big) \land \big(\forall t \in T, \text{Pass}(t) = \top\big) \land \text{SecurityScore} \ge 95 \\
+\text{BLOCKED}, & \text{if } \text{Oscillations} > 3 \lor \text{SecurityVerdict} = \text{"rejected"} \\
+\text{RUNNING}, & \text{otherwise}
+\end{cases}$$
+
+\section{Poset Monotonicity Invariant Metric}
+$$\mathcal{M}(G) = \prod_{(u,v) \in E} \mathbb{I}\Big(\text{Stratum}(v) \le \text{Stratum}(u)\Big)$$
+Where $\mathcal{M}(G) = 1$ denotes a strictly monotonic, cycle-free capability graph.
+
+\end{document}

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 543" width="2025" height="814.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g id="group_1">
+    <rect x="35" y="20" width="260" height="269" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="51" y="44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Untrusted: model output</text>
+  </g>
+  <g id="group_4">
+    <rect x="323.41" y="10" width="343.19" height="509" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="339.41" y="34" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Checked in-process (tripwires, not sandboxes)</text>
+  </g>
+  <g id="group_9">
+    <rect x="705" y="60" width="300" height="169" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="721" y="84" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Enforced boundary: container</text>
+  </g>
+  <g id="group_11">
+    <rect x="1035" y="10" width="280" height="389" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="1051" y="34" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Trusted: human and host</text>
+  </g>
+  <path d="M 270 112 L 325 112 L 325 108 L 380 108" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 270 232 L 325 232 L 325 228 L 380 228" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 610 108 L 670 108 L 670 162 L 730 162" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 610 228 L 670 228 L 670 162 L 730 162" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 610 348 L 670 348 L 670 162 L 730 162" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 980 162 L 1020 162 L 1020 102 L 1060 102" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1175 190 L 1175 162 L 1165 162 L 1165 134" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="281.7" y="101" width="86.59" height="18" rx="9" fill="#FFFFFF" />
+  <text x="325" y="113.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">proposed writes</text>
+</g>
+  <g class="badge">
+  <rect x="288.09" y="221" width="73.83" height="18" rx="9" fill="#FFFFFF" />
+  <text x="325" y="233.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">bounded text</text>
+</g>
+  <g class="badge">
+  <rect x="641.71" y="126" width="56.59" height="18" rx="9" fill="#FFFFFF" />
+  <text x="670" y="138.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">accepted</text>
+</g>
+  <g class="badge">
+  <rect x="609.41" y="171" width="56.59" height="18" rx="9" fill="#FFFFFF" />
+  <text x="637.71" y="183.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">accepted</text>
+</g>
+  <g class="badge">
+  <rect x="629.21" y="240.5" width="81.59" height="29" rx="9" fill="#FFFFFF" />
+  <text x="670" y="252.19" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="670" dy="0">reset --hard on</tspan> <tspan x="670" dy="12.5">mismatch</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="997.27" y="123" width="45.45" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1020" y="135.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">results</text>
+</g>
+  <g class="badge">
+  <rect x="1136.71" y="153" width="66.59" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1170" y="165.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">checked by</text>
+</g>
+  <g id="shape_2">
+    <rect x="60" y="80" width="210" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="165" y="108.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="165" dy="0">LLM or coding agent</tspan> <tspan x="165" dy="15.6">plans, code, tests</tspan></text>
+  </g>
+  <g id="shape_3">
+    <rect x="60" y="200" width="210" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="165" y="228.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="165" dy="0">Steering text</tspan> <tspan x="165" dy="15.6">guide / constrain</tspan></text>
+  </g>
+  <g id="shape_5">
+    <rect x="380" y="70" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="495" y="96.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="495" dy="0">Filtered writes</tspan> <tspan x="495" dy="15.6">owned files only, no locked</tspan> <tspan x="495" dy="15.6">tests or gate paths</tspan></text>
+  </g>
+  <g id="shape_6">
+    <rect x="380" y="190" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="495" y="216.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="495" dy="0">command_policy</tspan> <tspan x="495" dy="15.6">program allowlist,</tspan> <tspan x="495" dy="15.6">pytest option denylist</tspan></text>
+  </g>
+  <g id="shape_7">
+    <rect x="380" y="310" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="495" y="336.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="495" dy="0">Gate lock + test lock</tspan> <tspan x="495" dy="15.6">sha256 verified before</tspan> <tspan x="495" dy="15.6">and after each wave</tspan></text>
+  </g>
+  <g id="shape_8">
+    <rect x="380" y="430" width="230" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="495" y="458.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="495" dy="0">SelfModificationGuard</tspan> <tspan x="495" dy="15.6">no writes to DarkOS itself</tspan></text>
+  </g>
+  <g id="shape_10">
+    <rect x="730" y="120" width="250" height="84" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="855" y="150.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="855" dy="0">CVM executor</tspan> <tspan x="855" dy="15.6">network none, read-only root,</tspan> <tspan x="855" dy="15.6">no-new-privileges, 2g, 256 pids</tspan></text>
+  </g>
+  <g id="shape_12">
+    <rect x="1060" y="70" width="210" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1165" y="98.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1165" dy="0">darkos approve</tspan> <tspan x="1165" dy="15.6">only path onto main</tspan></text>
+  </g>
+  <g id="shape_13">
+    <rect x="1060" y="190" width="230" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1175" y="218.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1175" dy="0">Signed CI receipt</tspan> <tspan x="1175" dy="15.6">dedicated CI user, allowed signers</tspan></text>
+  </g>
+  <g id="shape_14">
+    <rect x="1060" y="310" width="210" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1165" y="338.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1165" dy="0">darkosd socket</tspan> <tspan x="1165" dy="15.6">0600, SO_PEERCRED</tspan></text>
+  </g>
+</svg>

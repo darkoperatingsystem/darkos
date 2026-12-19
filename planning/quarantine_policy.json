@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "budget": {
+    "max_bytes": 10737418240,
+    "max_entries": 500,
+    "warning_ratio": 0.8
+  },
+  "prune": {
+    "older_than_days": 30,
+    "evict_grades": ["D", "F"],
+    "prune_orphans": true,
+    "prune_scratch": true,
+    "force_admitted": false
+  },
+  "archive_admitted": false,
+  "archive_domain": null,
+  "keep_archive_source": false,
+  "dry_run": true
+}

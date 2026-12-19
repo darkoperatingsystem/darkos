@@ -1,0 +1,36 @@
+<section class="hero">
+<img class="logo" src="assets/logo.svg" alt="Dark Software Factory OS logo">
+<p class="lead">Describe software in prose. DarkOS drafts a reviewable intent, seals it, and builds it with test-first agents in a sandbox. A human approves the merge.</p>
+<div class="btns"><a class="btn" href="quickstart.html">Quickstart</a><a class="btn" href="{{manual}}">User manual</a><a class="btn" href="{{arch}}">Architecture</a><a class="btn" href="gallery.html">Gallery</a>{{repo_link}}</div>
+<div class="stats" aria-label="Project facts (derived from the repository)">
+<div class="stat"><b>{{version}}</b><span>version</span></div>
+<div class="stat"><b>{{tenets}}</b><span>tenets</span></div>
+<div class="stat"><b>{{standards}}</b><span>standards</span></div>
+<div class="stat"><b>{{caps}}</b><span>capabilities</span></div>
+<div class="stat"><b>{{caps_op}}</b><span>proven operational (E2)</span></div>
+</div>
+</section>
+
+<h2>make → review → build → ship</h2>
+<div class="flow">
+<div class="card"><h3>make</h3><p><code>darkos make "&lt;prose&gt;"</code> creates a git project and drafts <code>planning/INTENT.md</code>: requirements with measurable predicates, assumptions, non-goals.</p></div>
+<div class="card"><h3>review</h3><p>You see the ambiguity score, requirements, assumptions, planned tasks and budget. <code>--plan-only</code> stops here. Edit <code>INTENT.md</code> to change the plan.</p></div>
+<div class="card"><h3>build</h3><p>The intent anchor is sealed, preflight runs, then the spec-to-ship pipeline: spec gate, planner DAG, locked tests, worktree swarm, merge.</p></div>
+<div class="card"><h3>ship</h3><p>Green work lands on a <code>factory/*</code> branch with a <code>REPORT.md</code>. <code>darkos approve</code> merges it, checking a signed CI receipt where required.</p></div>
+</div>
+<p><a href="flow.html">Details of each step →</a></p>
+
+<h2>What it does</h2>
+<div class="grid">
+<div class="card"><h3>Intent you can audit</h3><p>The sealed intent anchor and per-commit trailers (<code>DarkOS-Reqs</code>, <code>DarkOS-Plan-Rev</code>) tie code back to requirements.</p></div>
+<div class="card"><h3>Dependency-aware plans</h3><p>The planner emits a task DAG. Workers verify against their requirement's test slice; discovered dependencies amend the plan within bounds; oversized tasks split.</p></div>
+<div class="card"><h3>Budgets that hold</h3><p>One run-wide budget of tokens, seconds and LLM calls (<code>--budget-time</code>, <code>--budget-tokens</code>). Overrun exits with code 3 and a partial report.</p></div>
+<div class="card"><h3>Steerable while running</h3><p><code>darkos steer</code> sends guidance or per-requirement constraints; <code>darkos watch --plan --follow</code> shows plan revisions live.</p></div>
+<div class="card"><h3>Sandboxed agents</h3><p>The agent runs in a container sandbox on your subscription login. Network is off by default; API keys only with <code>--auth api-key</code>.</p></div>
+<div class="card"><h3>Language profiles</h3><p>Python and Rust profiles are available (<code>--lang</code>). TypeScript and Go are registered placeholders.</p></div>
+<div class="card"><h3>Humans keep authority</h3><p>Merges need approval; for DarkOS itself a signed receipt of the full local CI is required. No domain is promoted to lights-out today.</p></div>
+<div class="card"><h3>Honest status</h3><p>{{caps_op}} of {{caps}} capabilities are graded as exercised on real work; the rest are labelled mechanism-verified, prototype or simulation.</p></div>
+</div>
+
+<h2>Preview</h2>
+<img class="shot" src="assets/screenshot-home.png" alt="Screenshot of this home page" loading="lazy" onerror="this.hidden=true">

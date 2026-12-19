@@ -1,0 +1,37 @@
+# DarkOS Container Virtualization Sandbox (CVM) Image — Rust profile
+# Base: rust:1.83-bookworm (pinned minor for reproducibility)
+# Purpose: Isolated, hermetic execution sandbox for Cargo test / clippy / fmt
+#
+# Network policy (hermetic, owner decision A): runtime stays offline
+# (CVMExecutor.offline=True → --network none). Factory Rust is std-only.
+# Crates needed while BUILDING this image may be pre-fetched here; project
+# crates at run time require checked-in vendor/ + .cargo/config.toml AND
+# explicit --allow-network (or a future --allow-crates). No default crates.io.
+
+FROM rust:1.83-bookworm
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    CARGO_HOME=/usr/local/cargo \
+    RUSTUP_HOME=/usr/local/rustup \
+    PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    HOME=/tmp \
+    TMPDIR=/tmp
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    git \
+    coreutils \
+    ca-certificates \
+    curl \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Clippy + rustfmt are required by the Rust profile lint/fmt commands.
+RUN rustup component add clippy rustfmt
+
+RUN groupadd -g 1000 darkos && \
+    useradd -u 1000 -g darkos -m -s /bin/bash darkos
+
+WORKDIR /workspace
+
+CMD ["cargo", "test"]

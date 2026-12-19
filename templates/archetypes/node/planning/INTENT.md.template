@@ -1,0 +1,18 @@
+# Intent Register & Go-Ahead Orders: {{PROJECT_NAME}}
+
+## 1. 🎯 Current Active Intent
+- **Goal:** Autonomous operational node for {{PROJECT_NAME}}.
+- **Problem Statement:** {{PROJECT_DESC}}
+- **Domain:** Tier {{STRATUM_TIER}} ({{STRATUM_NAME}}).
+- **Active Milestone:** Milestone 1 (Functional Baseline & Verification Gate).
+
+## 2. 📋 Intent Invariants & Acceptance Gates
+- **Gate 1:** 100% test pass rate (`uv run pytest test/ -v`).
+- **Gate 2:** Grade A factory compliance (`./scripts/verify_factory_compliance.sh .`).
+- **Gate 3:** Clean git status and Standard 13 journaling.
+
+## 3. ✍️ Operator Go-Ahead Order
+`[ APPROVED_FOR_AUTONOMOUS_EXECUTION ]`
+- **Authorized Operator:** System Bootstrapper
+- **Status:** ACTIVE
+- **Date:** {{TODAY}}

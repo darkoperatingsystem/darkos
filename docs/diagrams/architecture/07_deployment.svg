@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 469" width="1590" height="703.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g id="group_1">
+    <rect x="35" y="30" width="630" height="409" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="51" y="54" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Developer workstation (where the pipeline runs)</text>
+  </g>
+  <g id="group_6">
+    <rect x="735" y="40" width="290" height="309" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="751" y="64" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Kubernetes (optional)</text>
+  </g>
+  <path d="M 175 160 L 175 230" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 290 125 L 335 125 L 335 188 L 380 188" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 380 216 L 349 216 L 349 272 L 290 272" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 290 125 L 335 125 L 335 372 L 380 372" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 880 184 L 880 222 L 860 222 L 860 260" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="143.94" y="180.5" width="62.12" height="29" rx="9" fill="#FFFFFF" />
+  <text x="175" y="192.19" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="175" dy="0">worktrees,</tspan> <tspan x="175" dy="12.5">commits</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="339" y="137" width="87.14" height="18" rx="9" fill="#FFFFFF" />
+  <text x="382.57" y="149.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">every command</text>
+</g>
+  <g class="badge">
+  <rect x="353" y="248" width="43.79" height="18" rx="9" fill="#FFFFFF" />
+  <text x="374.9" y="260.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">mount</text>
+</g>
+  <g class="badge">
+  <rect x="303.94" y="275" width="62.13" height="18" rx="9" fill="#FFFFFF" />
+  <text x="335" y="287.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">status IPC</text>
+</g>
+  <g class="badge">
+  <rect x="848.94" y="213" width="42.12" height="18" rx="9" fill="#FFFFFF" />
+  <text x="870" y="225.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">watch</text>
+</g>
+  <g id="shape_2">
+    <rect x="60" y="90" width="230" height="70" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="175" y="121.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="175" dy="0">darkos CLI process</tspan> <tspan x="175" dy="15.6">ShipPipeline in-process</tspan></text>
+  </g>
+  <g id="shape_3">
+    <rect x="60" y="230" width="230" height="84" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="175" y="260.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="175" dy="0">Target git repo</tspan> <tspan x="175" dy="15.6">.darkos/, planning/,</tspan> <tspan x="175" dy="15.6">worktrees darkos/task-&lt;id&gt;</tspan></text>
+  </g>
+  <g id="shape_4">
+    <rect x="380" y="160" width="250" height="84" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="505" y="190.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="505" dy="0">docker or podman container</tspan> <tspan x="505" dy="15.6">darkos/cvm or darkos/cvm-rust</tspan> <tspan x="505" dy="15.6">workspace at /workspace</tspan></text>
+  </g>
+  <g id="shape_5">
+    <rect x="380" y="330" width="260" height="84" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="510" y="360.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="510" dy="0">darkosd (optional, systemd)</tspan> <tspan x="510" dy="15.6">UDS ~/.darkos/run/darkosd.sock</tspan> <tspan x="510" dy="15.6">health 127.0.0.1:8080</tspan></text>
+  </g>
+  <g id="shape_7">
+    <rect x="760" y="100" width="240" height="84" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="880" y="130.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="880" dy="0">darkos-operator</tspan> <tspan x="880" dy="15.6">DarkOSWorkspace and</tspan> <tspan x="880" dy="15.6">DarkOSWaveTask controller</tspan></text>
+  </g>
+  <g id="shape_8">
+    <rect x="760" y="260" width="200" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="860" y="288.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="860" dy="0">CRDs, RBAC</tspan> <tspan x="860" dy="15.6">deploy/k8s/*.yaml</tspan></text>
+  </g>
+</svg>

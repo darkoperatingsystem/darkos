@@ -1,0 +1,4401 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:a7e10b64-aa22-5d85-9073-898c5d5476e8",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-19T17:43:20Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "gen_sbom.py",
+          "version": "1.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:pypi/darkos@3.0.0",
+      "name": "darkos",
+      "version": "3.0.0",
+      "purl": "pkg:pypi/darkos@3.0.0",
+      "description": "Dark Software Factory Operating System (DarkOS) Unified Orchestrator",
+      "properties": [
+        {
+          "name": "darkos:license-file-present",
+          "value": "true"
+        },
+        {
+          "name": "darkos:license-status",
+          "value": "declared"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "darkos:git-commit",
+        "value": "49f45f382f2394db34dea9ba34d07efeb2249142"
+      },
+      {
+        "name": "darkos:lock-digest-sha256",
+        "value": "5806439f6f352bdb6d58816b3694282bdc655ff8c9806fe56adc0f27cc186fa3"
+      },
+      {
+        "name": "darkos:scope",
+        "value": "all locked Python groups/extras, Rust crates, docker/ images and pkgs, external tools"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "pkg:cargo/darklang-core@2.0.0",
+      "name": "darklang-core",
+      "version": "2.0.0",
+      "purl": "pkg:cargo/darklang-core@2.0.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:first-party",
+          "value": "true"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "first-party"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/itoa@1.0.18",
+      "name": "itoa",
+      "version": "1.0.18",
+      "purl": "pkg:cargo/itoa@1.0.18",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/itoa/itoa-1.0.18.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/memchr@2.8.3",
+      "name": "memchr",
+      "version": "2.8.3",
+      "purl": "pkg:cargo/memchr@2.8.3",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/memchr/memchr-2.8.3.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Unlicense OR MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/proc-macro2@1.0.107",
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "purl": "pkg:cargo/proc-macro2@1.0.107",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.107.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/quote@1.0.47",
+      "name": "quote",
+      "version": "1.0.47",
+      "purl": "pkg:cargo/quote@1.0.47",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/quote/quote-1.0.47.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/serde@1.0.230",
+      "name": "serde",
+      "version": "1.0.230",
+      "purl": "pkg:cargo/serde@1.0.230",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/serde/serde-1.0.230.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/serde_core@1.0.230",
+      "name": "serde_core",
+      "version": "1.0.230",
+      "purl": "pkg:cargo/serde_core@1.0.230",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/serde_core/serde_core-1.0.230.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/serde_derive@1.0.230",
+      "name": "serde_derive",
+      "version": "1.0.230",
+      "purl": "pkg:cargo/serde_derive@1.0.230",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/serde_derive/serde_derive-1.0.230.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/serde_json@1.0.157",
+      "name": "serde_json",
+      "version": "1.0.157",
+      "purl": "pkg:cargo/serde_json@1.0.157",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/serde_json/serde_json-1.0.157.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/syn@3.0.6",
+      "name": "syn",
+      "version": "3.0.6",
+      "purl": "pkg:cargo/syn@3.0.6",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/syn/syn-3.0.6.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8593e8e72159ed2257d083c7a454a85cbf854f37a0966d8d483aff8c8a3ebcee"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/thiserror-impl@2.0.20",
+      "name": "thiserror-impl",
+      "version": "2.0.20",
+      "purl": "pkg:cargo/thiserror-impl@2.0.20",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/thiserror-impl/thiserror-impl-2.0.20.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bc04cd3e1236dd4a98afca4569f2deb3f120e5422a4023be2cb683f8486292af"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/thiserror@2.0.20",
+      "name": "thiserror",
+      "version": "2.0.20",
+      "purl": "pkg:cargo/thiserror@2.0.20",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/thiserror/thiserror-2.0.20.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ec86235f5fcc2a73650310756d2ac5b138a5780bbbdfae3eeccec992c435ba4f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/unicode-ident@1.0.26",
+      "name": "unicode-ident",
+      "version": "1.0.26",
+      "purl": "pkg:cargo/unicode-ident@1.0.26",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.26.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "(MIT OR Apache-2.0) AND Unicode-3.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d245f478577f809a851594d02313b640fb437e0bb33866753cff937863096954"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:cargo/zmij@1.0.23",
+      "name": "zmij",
+      "version": "1.0.23",
+      "purl": "pkg:cargo/zmij@1.0.23",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "cargo"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://static.crates.io/crates/zmij/zmij-1.0.23.crate"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/bash",
+      "name": "bash",
+      "purl": "pkg:deb/debian/bash",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "apt"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm-rust"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/build-essential",
+      "name": "build-essential",
+      "purl": "pkg:deb/debian/build-essential",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "apt"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm-rust"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/ca-certificates",
+      "name": "ca-certificates",
+      "purl": "pkg:deb/debian/ca-certificates",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "apt"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm-rust"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/coreutils",
+      "name": "coreutils",
+      "purl": "pkg:deb/debian/coreutils",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "apt"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm-rust"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/curl",
+      "name": "curl",
+      "purl": "pkg:deb/debian/curl",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "apt"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm-rust"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/git",
+      "name": "git",
+      "purl": "pkg:deb/debian/git",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "apt"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm-rust"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:deb/debian/xorriso",
+      "name": "xorriso",
+      "purl": "pkg:deb/debian/xorriso",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "apt"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "bom-ref": "pkg:docker/python@3.11-slim?docker/Dockerfile.appliance",
+      "name": "python",
+      "version": "3.11-slim",
+      "purl": "pkg:docker/library/python@3.11-slim",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "docker"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "tag-only"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "bom-ref": "pkg:docker/rust@1.83-bookworm?docker/Dockerfile.cvm-rust",
+      "name": "rust",
+      "version": "1.83-bookworm",
+      "purl": "pkg:docker/library/rust@1.83-bookworm",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "docker"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "tag-only"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm-rust"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/ast-serialize@0.13.1",
+      "name": "ast-serialize",
+      "version": "0.13.1",
+      "purl": "pkg:pypi/ast-serialize@0.13.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "401cc84e8888d4d76f2c8d296fa006ed1a5ff993b6aff90dd777c03973efd025"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/21/d5/5dc1ee8a80c3b20a0b63c61b43ba6bc53517faecd1def47bcd752d22268e/ast_serialize-0.13.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/bandit@1.9.4",
+      "name": "bandit",
+      "version": "1.9.4",
+      "purl": "pkg:pypi/bandit@1.9.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b589e5de2afe70bd4d53fa0c1da6199f4085af666fde00e8a034f152a52cd628"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/aa/c3/0cb80dfe0f3076e5da7e4c5ad8e57bac6ac357ff4a6406205501cade4965/bandit-1.9.4.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/black?unpinned",
+      "name": "black",
+      "purl": "pkg:pypi/black",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:requirement",
+          "value": ">=24.0.0"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/boolean-py@5.0",
+      "name": "boolean-py",
+      "version": "5.0",
+      "purl": "pkg:pypi/boolean-py@5.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "BSD-2-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60cbc4bad079753721d32649545505362c754e121570ada4658b852a3a318d95"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/c4/cf/85379f13b76f3a69bca86b60237978af17d6aa0bc5998978c3b8cf05abb2/boolean_py-5.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cachecontrol@0.15.0",
+      "name": "cachecontrol",
+      "version": "0.15.0",
+      "purl": "pkg:pypi/cachecontrol@0.15.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "52157b539eb64d85c8c793660e86cf05cf95fad7b98c8ef6846e4a0ddffdb193"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/f6/03/825d9b1cb14c5ca1ce4dec89fbb87ef87bdd5d45eb5bd96a463aa1ead457/cachecontrol-0.15.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/certifi@2026.10.23",
+      "name": "certifi",
+      "version": "2026.10.23",
+      "purl": "pkg:pypi/certifi@2026.10.23",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MPL-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/fd/11/b524cbd9bbdaca58608e4cf4053fd463417549e1959fa8d3aa18319f9555/certifi-2026.10.23.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "runtime"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT-0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT-0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/charset-normalizer@3.5.2",
+      "name": "charset-normalizer",
+      "version": "3.5.2",
+      "purl": "pkg:pypi/charset-normalizer@3.5.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "39de2a259fc954455c57274dc94c79d5842774e1247a016aff30bc0efed0f4ef"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/33/1c/f41d4e74c28ab327ff3acd36053f7ea506c55872d7a90b0fa71aa3ab0c89/charset_normalizer-3.5.2.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/click@8.5.1",
+      "name": "click",
+      "version": "8.5.1",
+      "purl": "pkg:pypi/click@8.5.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "BSD-3-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/colorama@0.4.6",
+      "name": "colorama",
+      "version": "0.4.6",
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:dev,extra:security,extra:test,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "override"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "BSD-3-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/coverage@7.16.2",
+      "name": "coverage",
+      "version": "7.16.2",
+      "purl": "pkg:pypi/coverage@7.16.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ca64d9f1f384f151b9511bec01126072acd2f313439f8ed015a22d8790aab6fa"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/2f/55/d1eaf3e73781174340a00dc1ba2aee8a65f82fadb18e2797b192b6b3925b/coverage-7.16.2.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/coverage@7.18.0",
+      "name": "coverage",
+      "version": "7.18.0",
+      "purl": "pkg:pypi/coverage@7.18.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd7258fab7dbc3bedcc94d6e9d4431408e390f080687b3463dbee3147715867f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/50/6e/25ddd31de302ac7d4a19d10e1750ac13bbf0ca2a040298b9bb26ca0b2fba/coverage-7.18.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cryptography@50.0.1",
+      "name": "cryptography",
+      "version": "50.0.1",
+      "purl": "pkg:pypi/cryptography@50.0.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "runtime"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5dd9bda1c12b4162f6ff568eeb5e0ff956c28d14406e875cfe8a63a2d414ff20"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/bb/ad/5d6702db60b1e40b41ef513b6967ff5848f307d50f8449baf1634f5908f1/cryptography-50.0.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cyclonedx-python-lib@11.12.0",
+      "name": "cyclonedx-python-lib",
+      "version": "11.12.0",
+      "purl": "pkg:pypi/cyclonedx-python-lib@11.12.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "16767c4039de90c04e9f03348f8f0ed4b8ff842eaa7eefcad3a95685f970dacf"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/17/40/6509e6cfd7f2f3255501690f46375fdd224949e21fd1e96f4f4c8a9041b1/cyclonedx_python_lib-11.12.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/defusedxml@0.7.1",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "purl": "pkg:pypi/defusedxml@0.7.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "PSF-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1bb3032db185915b62d7c6209c5a8792be6a32ab2fedacc84e01b52c51aa3e69"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/0f/d5/c66da9b79e5bdb124974bfe172b4daf3c984ebd9c2a06e2b8a4dc7331c72/defusedxml-0.7.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/exceptiongroup@1.3.1",
+      "name": "exceptiongroup",
+      "version": "1.3.1",
+      "purl": "pkg:pypi/exceptiongroup@1.3.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:dev,extra:test,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/filelock@4.1.0",
+      "name": "filelock",
+      "version": "4.1.0",
+      "purl": "pkg:pypi/filelock@4.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ad7f724afef953e731b1cc39bcd3a09166d72ed7fcdf29e6e88b1c3235c6715d"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/4c/58/6fd434bec86eff7c38a3168454cb132b762b2bea9b3ac094101a2f7bc32a/filelock-4.1.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/filelock@4.7.0",
+      "name": "filelock",
+      "version": "4.7.0",
+      "purl": "pkg:pypi/filelock@4.7.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/fd/31/6a97257d2f6c287adae314ac5cdaf20fd89d700497daacbb16b9fa415b73/filelock-4.7.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/flake8?unpinned",
+      "name": "flake8",
+      "purl": "pkg:pypi/flake8",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:requirement",
+          "value": ">=7.0.0"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/grimp@3.18",
+      "name": "grimp",
+      "version": "3.18",
+      "purl": "pkg:pypi/grimp@3.18",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "BSD-2-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "581d3f0cd09983bbffa4507791baec8c4b56daf84a423c4e19b2b6f4888fd71d"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/42/f4/a0313ef208458d099d5a68e250046cc576aa21538f5d82e32bc1ab76d146/grimp-3.18.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/grimp@3.20",
+      "name": "grimp",
+      "version": "3.20",
+      "purl": "pkg:pypi/grimp@3.20",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "BSD-2-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f6e3052d9ce85af2d930ad5285d2ed5311ead2af1542add9f72e587ef679c25b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/f2/83/0513ead3a84244b62f75e144aeacc6a5121ca676ff6cffe8f20015dbc5fa/grimp-3.20.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/idna@3.20",
+      "name": "idna",
+      "version": "3.20",
+      "purl": "pkg:pypi/idna@3.20",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "BSD-3-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/import-linter@2.15",
+      "name": "import-linter",
+      "version": "2.15",
+      "purl": "pkg:pypi/import-linter@2.15",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "BSD-2-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1da912bea5e172a82a3ce617b5543f75cf64dc0d8f4d9b46c5578b68ccb81590"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/3c/81/1bb414f8c8bcd024499e91f112d317c36a86bc264da1fd43f9797fc2b7b0/import_linter-2.15.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/import-linter@2.17",
+      "name": "import-linter",
+      "version": "2.17",
+      "purl": "pkg:pypi/import-linter@2.17",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "BSD-2-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "74a4640c96b71965624d296508c3274655d3e4c2593c27b8330dd0570ebd6886"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/77/e1/2b459e6666297634e1f6461a51851eb50f64e571f4351cb4ad51fad312d5/import_linter-2.17.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/iniconfig@2.3.0",
+      "name": "iniconfig",
+      "version": "2.3.0",
+      "purl": "pkg:pypi/iniconfig@2.3.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:dev,extra:test,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c76315c77db068650d49c5b56314774a7804df16fee4402c1f19d6d15d8c4730"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/72/34/14ca021ce8e5dfedc35312d08ba8bf51fdd999c576889fc2c24cb97f4f10/iniconfig-2.3.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/librt@0.17.0",
+      "name": "librt",
+      "version": "0.17.0",
+      "purl": "pkg:pypi/librt@0.17.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fd18d1f708f78577556a7d76505048b9e3ad6ff61b8d9c91616a5a3f1e6c770b"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/ed/82/9b31a8cd0fe33fde43132f43d2dab766976afc0d3d0763ea6082c4385b22/librt-0.17.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/license-expression@30.4.4",
+      "name": "license-expression",
+      "version": "30.4.4",
+      "purl": "pkg:pypi/license-expression@30.4.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "73448f0aacd8d0808895bdc4b2c8e01a8d67646e4188f887375398c761f340fd"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/40/71/d89bb0e71b1415453980fd32315f2a037aad9f7f70f695c7cec7035feb13/license_expression-30.4.4.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/markdown-it-py@4.3.0",
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "purl": "pkg:pypi/markdown-it-py@4.3.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/16/fc/cee2c45553c9a9bf77d8b0c391560c556d7ed756b1f0bb35eb5d48db09ea/markdown_it_py-4.3.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mdurl@0.1.2",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/msgpack@1.2.4",
+      "name": "msgpack",
+      "version": "1.2.4",
+      "purl": "pkg:pypi/msgpack@1.2.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "475c44e12f2a5de766a8448783f149c9b33f3f49b88953c6cd739a77d93c732c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/cc/52/1ec7ead2c7528bf3d1db73e886fa4df10f9e6f0eb7854a448b7090cfcef7/msgpack-1.2.4.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mypy-extensions@1.2.0",
+      "name": "mypy-extensions",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/mypy-extensions@1.2.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c6e275a07f1c2fc096b62940452d0eaa3f3af7de45d704787866240a7c6d5a51"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/d0/6f/43edf3be2748d0e40974a5ee046a8bb4c9961a4bdd3e7d5c6dcbf32d1af6/mypy_extensions-1.2.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mypy?unpinned",
+      "name": "mypy",
+      "purl": "pkg:pypi/mypy",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:requirement",
+          "value": ">=1.8.0"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mypy@2.4.1",
+      "name": "mypy",
+      "version": "2.4.1",
+      "purl": "pkg:pypi/mypy@2.4.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "63b590965691e540a335fa74dadf31a7069142f6b72e234689bbd244edf55623"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/4a/3c/78ecece71ee4b5445389a4ccd11627cfb9c69e4de554d11060171f376305/mypy-2.4.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/packageurl-python@0.17.6",
+      "name": "packageurl-python",
+      "version": "0.17.6",
+      "purl": "pkg:pypi/packageurl-python@0.17.6",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1252ce3a102372ca6f86eb968e16f9014c4ba511c5c37d95a7f023e2ca6e5c25"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/f5/d6/3b5a4e3cfaef7a53869a26ceb034d1ff5e5c27c814ce77260a96d50ab7bb/packageurl_python-0.17.6.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/packaging@26.3",
+      "name": "packaging",
+      "version": "26.3",
+      "purl": "pkg:pypi/packaging@26.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:dev,extra:security,extra:test,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pathspec@1.1.1",
+      "name": "pathspec",
+      "version": "1.1.1",
+      "purl": "pkg:pypi/pathspec@1.1.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MPL-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MPL-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/5a/82/42f767fc1c1143d6fd36efb827202a2d997a375e160a71eb2888a925aac1/pathspec-1.1.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip-api@0.0.35",
+      "name": "pip-api",
+      "version": "0.0.35",
+      "purl": "pkg:pypi/pip-api@0.0.35",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "14dea05d7b3b68f4c7582213e3ae8932bbba8e1f754bf06b95263d5fa6ab4363"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/fc/08/47dfc28aa16ef0dbc38dd7c6e4fe24d124c3ed3a722a4a3e5021584a588c/pip_api-0.0.35.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip-audit@2.10.1",
+      "name": "pip-audit",
+      "version": "2.10.1",
+      "purl": "pkg:pypi/pip-audit@2.10.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1eb4565d19ebe5d48996f4b770b4d2b32887e12cb12cfa637f1a064011b55ffc"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/66/a4/f21d5f0a0edabcbce31560b73c7c5a6f72ae87af4236fd1069c8f59a353d/pip_audit-2.10.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip-requirements-parser@32.0.1",
+      "name": "pip-requirements-parser",
+      "version": "32.0.1",
+      "purl": "pkg:pypi/pip-requirements-parser@32.0.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b4fa3a7a0be38243123cf9d1f3518da10c51bdb165a2b2985566247f9155a7d3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/5e/2a/63b574101850e7f7b306ddbdb02cb294380d37948140eecd468fae392b54/pip-requirements-parser-32.0.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pip@26.3",
+      "name": "pip",
+      "version": "26.3",
+      "purl": "pkg:pypi/pip@26.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c36ae7da8695be67e3cd9f7d87919667ced53f57ce2ede75d89b5912ed2bc4c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/53/c7/f8d9e2e0e7c1ed8a22a10eeb3b5bf7860bc07d8446c7a978a882c5c8214b/pip-26.3.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/platformdirs@4.12.4",
+      "name": "platformdirs",
+      "version": "4.12.4",
+      "purl": "pkg:pypi/platformdirs@4.12.4",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "63743c02414e755de4e31b8f68125c1407495b86c5a006e203c01ff8b9924250"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/90/a1/d5f9002a70298c64a789779077d8dd90c10aa1f47fe40c86802df874f2a6/platformdirs-4.12.4.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/platformdirs@4.14.7",
+      "name": "platformdirs",
+      "version": "4.14.7",
+      "purl": "pkg:pypi/platformdirs@4.14.7",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5472257c1cf97a14658af52997011c7e59e4aebf3a24950b973c11b579e1b074"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/a6/2c/ec57eede0db493e61443c76ac7b4d24e94a24050afb3d598bf3678487f75/platformdirs-4.14.7.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pluggy@1.6.0",
+      "name": "pluggy",
+      "version": "1.6.0",
+      "purl": "pkg:pypi/pluggy@1.6.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:dev,extra:test,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7dcc130b76258d33b90f61b658791dede3486c3e6bfb003ee5c9bfb396dd22f3"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/f9/e2/3e91f31a7d2b083fe6ef3fa267035b518369d9511ffab804f839851d2779/pluggy-1.6.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/py-serializable@2.2.0",
+      "name": "py-serializable",
+      "version": "2.2.0",
+      "purl": "pkg:pypi/py-serializable@2.2.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8e4fa02e8de819c0488ccdb69c2d3109274adcf224c02357fd8729cb12727aab"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/48/8c/cad9596066de835b304be48b0eefa30dae1834afae6e670805831cc05ea2/py_serializable-2.2.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pycparser@3.0",
+      "name": "pycparser",
+      "version": "3.0",
+      "purl": "pkg:pypi/pycparser@3.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "runtime"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "BSD-3-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "600f49d217304a5902ac3c37e1281c9fe94e4d0489de643a9504c5cdfdfc6b29"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/1b/7d/92392ff7815c21062bea51aa7b87d45576f649f16458d78b7cf94b9ab2e6/pycparser-3.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pygments@2.21.0",
+      "name": "pygments",
+      "version": "2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:dev,extra:security,extra:test,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "BSD-2-Clause"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyoxigraph@0.5.11",
+      "name": "pyoxigraph",
+      "version": "0.5.11",
+      "purl": "pkg:pypi/pyoxigraph@0.5.11",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:fast,extra:ontology"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0; MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2b7d9bf02e7ed89cb0cbcf6c376aef361f1c3c9de49a7a8fb3ac231544bb6ba8"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/52/bb/df1eebcf8cfe6783a63b871f53bddeb461cac663505b18028ad44f0ccabf/pyoxigraph-0.5.11.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyparsing@3.3.3",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "purl": "pkg:pypi/pyparsing@3.3.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/e4/11/b213bebff182584360cb8d17c72c1677fec5c5c228de439e63bcf8ab1c8f/pyparsing-3.3.3.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest-asyncio?unpinned",
+      "name": "pytest-asyncio",
+      "purl": "pkg:pypi/pytest-asyncio",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:requirement",
+          "value": ">=0.23.0"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest-cov@7.1.0",
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "purl": "pkg:pypi/pytest-cov@7.1.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "30674f2b5f6351aa09702a9c8c364f6a01c27aae0c1366ae8016160d1efc56b2"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/b1/51/a849f96e117386044471c8ec2bd6cfebacda285da9525c9106aeb28da671/pytest_cov-7.1.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest-timeout@2.4.0",
+      "name": "pytest-timeout",
+      "version": "2.4.0",
+      "purl": "pkg:pypi/pytest-timeout@2.4.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e68e90b01f9eff71332b25001f85c75495fc4e3a836701876183c4bcfd0540a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/ac/82/4c9ecabab13363e72d880f2fb504c5f750433b2b6f16e99f4ec21ada284c/pytest_timeout-2.4.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest?unpinned",
+      "name": "pytest",
+      "purl": "pkg:pypi/pytest",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:requirement",
+          "value": ">=8.0.0"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.appliance"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest@9.1.1",
+      "name": "pytest",
+      "version": "9.1.1",
+      "purl": "pkg:pypi/pytest@9.1.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:dev,extra:test,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1088fbde8f2b49d95a549a195707afa7a76a3ce9bcadc26b6d71f0ffda5fe313"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/e4/47/b9efed96c114afcfa3c9d3fe98a76a1d14c74a9e266d397cf6eb64be5e01/pytest-9.1.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.3",
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/requests@2.34.2",
+      "name": "requests",
+      "version": "2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/rich@15.0.0",
+      "name": "rich",
+      "version": "15.0.0",
+      "purl": "pkg:pypi/rich@15.0.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/ruff@0.17.5",
+      "name": "ruff",
+      "version": "0.17.5",
+      "purl": "pkg:pypi/ruff@0.17.5",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:dev,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "625e57d80cd43352d12ea81690f3eac46cddc8c0f35026d137fb0f157f94592e"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/86/cc/7b71512eb8b49926efb887cc66c74dd993642943c29eba51a877f6b85692/ruff-0.17.5.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/sortedcontainers@2.4.0",
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "purl": "pkg:pypi/sortedcontainers@2.4.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "raw-spdx-id"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "25caa5a06cc30b6b83d11423433f65d1f9d76c4c6a0c90e3379eaa43b9bfdb88"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/e8/c4/ba2f8066cceb6f23394729afe52f3bf7adec04bf9ed2c820b39e19299111/sortedcontainers-2.4.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/stevedore@5.10.0",
+      "name": "stevedore",
+      "version": "5.10.0",
+      "purl": "pkg:pypi/stevedore@5.10.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6005f32c09dc3159802a61c04862770e439e32db22f6da78ba56e8a735466882"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/7a/ec/b628c3b1613fe9340de1c5daba957f5b152159ac350b6ce4ad3d2469f822/stevedore-5.10.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/stevedore@5.8.0",
+      "name": "stevedore",
+      "version": "5.8.0",
+      "purl": "pkg:pypi/stevedore@5.8.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "Apache-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b49867b32ca3016e94100e68dbf26e72aa7b8708d0a3f73c08aeb220370ac715"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/e9/88/35e4d27d9177d7df76d060e0a18f69c6c5794c96960c94042e20a12c8ba2/stevedore-5.8.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tomli-w@1.2.0",
+      "name": "tomli-w",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/tomli-w@1.2.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "classifier"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2dd14fac5a47c27be9cd4c976af5a12d87fb1f0b4512f81d69cce3b35ae25021"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/19/75/241269d1da26b624c0d5e110e8149093c759b7a286138f4efd61a60e75fe/tomli_w-1.2.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/tomli@2.4.1",
+      "name": "tomli",
+      "version": "2.4.1",
+      "purl": "pkg:pypi/tomli@2.4.1",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:dev,extra:security,extra:test,group:dev"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7c7e1a961a0b2f2472c1ac5b69affa0ae1132c39adcb67aba98568702b9cc23f"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/22/de/48c59722572767841493b26183a0d1cc411d54fd759c5607c4590b6563a6/tomli-2.4.1.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:dev,extra:security,extra:test,group:dev,runtime"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "PSF-2.0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/urllib3@2.8.0",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:scope-labels",
+          "value": "extra:security"
+        },
+        {
+          "name": "darkos:license-confidence",
+          "value": "normalized"
+        },
+        {
+          "name": "darkos:license-raw",
+          "value": "MIT"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/uv?unpinned",
+      "name": "uv",
+      "purl": "pkg:pypi/uv",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "pypi"
+        },
+        {
+          "name": "darkos:pinned",
+          "value": "false"
+        },
+        {
+          "name": "darkos:requirement",
+          "value": ">=0.4.0"
+        },
+        {
+          "name": "darkos:source",
+          "value": "docker/Dockerfile.cvm"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:agy",
+      "name": "agy",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/agents/spec.py:5"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:cargo",
+      "name": "cargo",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/substrates/build.py:54; src/darkos/langs/rust_profile.py:109"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:claude",
+      "name": "claude",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/agents/spec.py:5; src/darkos/agents/cli_args.py:18"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:clippy-driver",
+      "name": "clippy-driver",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/langs/rust_profile.py:109"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:codex",
+      "name": "codex",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/bootstrap/checks.py:26"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:cosign",
+      "name": "cosign",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/commands/sign.py:50"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:cursor-agent",
+      "name": "cursor-agent",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/bootstrap/checks.py:25"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:cvm",
+      "name": "cvm",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/agents/cvm_client.py:122; src/darkos/agents/preflight.py:43"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:docker",
+      "name": "docker",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/isolation/cvm.py; src/darkos/make/preflight.py:165"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:gh",
+      "name": "gh",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/ingest/crawler.py:29; src/darkos/bootstrap/checks.py:97"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:git",
+      "name": "git",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/control/git.py; src/darkos/commands/init.py"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:grub-mkrescue",
+      "name": "grub-mkrescue",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/control/image.py:241"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:mke2fs",
+      "name": "mke2fs",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/control/kvm.py:100"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:ontofire",
+      "name": "ontofire",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/ontology/ontofire_bridge.py:38 (sibling checkout)"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:ontologic",
+      "name": "ontologic",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/ontology/ontology.py:77 (sibling checkout)"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:podman",
+      "name": "podman",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/isolation/cvm.py:106; src/darkos/make/preflight.py:165"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:qemu-img",
+      "name": "qemu-img",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/control/kvm.py:100; src/darkos/commands/doctor.py:21"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:rustc",
+      "name": "rustc",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/langs/rust_profile.py:109"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:rustfmt",
+      "name": "rustfmt",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/langs/rust_profile.py:109"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:uv",
+      "name": "uv",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/supplychain/provenance_builder.py:59"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "tool:xorriso",
+      "name": "xorriso",
+      "scope": "optional",
+      "properties": [
+        {
+          "name": "darkos:ecosystem",
+          "value": "external-tool"
+        },
+        {
+          "name": "darkos:evidence",
+          "value": "src/darkos/control/image.py:240; src/darkos/commands/doctor.py:20"
+        },
+        {
+          "name": "darkos:version",
+          "value": "not-pinned"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:cargo/darklang-core@2.0.0",
+      "dependsOn": [
+        "pkg:cargo/serde@1.0.230",
+        "pkg:cargo/serde_json@1.0.157",
+        "pkg:cargo/thiserror@2.0.20"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/itoa@1.0.18",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/memchr@2.8.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/proc-macro2@1.0.107",
+      "dependsOn": [
+        "pkg:cargo/unicode-ident@1.0.26"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/quote@1.0.47",
+      "dependsOn": [
+        "pkg:cargo/proc-macro2@1.0.107"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/serde@1.0.230",
+      "dependsOn": [
+        "pkg:cargo/serde_core@1.0.230",
+        "pkg:cargo/serde_derive@1.0.230"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/serde_core@1.0.230",
+      "dependsOn": [
+        "pkg:cargo/serde_derive@1.0.230"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/serde_derive@1.0.230",
+      "dependsOn": [
+        "pkg:cargo/proc-macro2@1.0.107",
+        "pkg:cargo/quote@1.0.47",
+        "pkg:cargo/syn@3.0.6"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/serde_json@1.0.157",
+      "dependsOn": [
+        "pkg:cargo/itoa@1.0.18",
+        "pkg:cargo/memchr@2.8.3",
+        "pkg:cargo/serde@1.0.230",
+        "pkg:cargo/serde_core@1.0.230",
+        "pkg:cargo/zmij@1.0.23"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/syn@3.0.6",
+      "dependsOn": [
+        "pkg:cargo/proc-macro2@1.0.107",
+        "pkg:cargo/quote@1.0.47",
+        "pkg:cargo/unicode-ident@1.0.26"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/thiserror-impl@2.0.20",
+      "dependsOn": [
+        "pkg:cargo/proc-macro2@1.0.107",
+        "pkg:cargo/quote@1.0.47",
+        "pkg:cargo/syn@3.0.6"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/thiserror@2.0.20",
+      "dependsOn": [
+        "pkg:cargo/thiserror-impl@2.0.20"
+      ]
+    },
+    {
+      "ref": "pkg:cargo/unicode-ident@1.0.26",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:cargo/zmij@1.0.23",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/ast-serialize@0.13.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/bandit@1.9.4",
+      "dependsOn": [
+        "pkg:pypi/colorama@0.4.6",
+        "pkg:pypi/pyyaml@6.0.3",
+        "pkg:pypi/rich@15.0.0",
+        "pkg:pypi/stevedore@5.10.0",
+        "pkg:pypi/stevedore@5.8.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/boolean-py@5.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cachecontrol@0.15.0",
+      "dependsOn": [
+        "pkg:pypi/filelock@4.1.0",
+        "pkg:pypi/filelock@4.7.0",
+        "pkg:pypi/msgpack@1.2.4",
+        "pkg:pypi/requests@2.34.2"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/certifi@2026.10.23",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cffi@2.1.1",
+      "dependsOn": [
+        "pkg:pypi/pycparser@3.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/charset-normalizer@3.5.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/click@8.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/colorama@0.4.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/coverage@7.16.2",
+      "dependsOn": [
+        "pkg:pypi/tomli@2.4.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/coverage@7.18.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/cryptography@50.0.1",
+      "dependsOn": [
+        "pkg:pypi/cffi@2.1.1",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/cyclonedx-python-lib@11.12.0",
+      "dependsOn": [
+        "pkg:pypi/license-expression@30.4.4",
+        "pkg:pypi/packageurl-python@0.17.6",
+        "pkg:pypi/py-serializable@2.2.0",
+        "pkg:pypi/sortedcontainers@2.4.0",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/darkos@3.0.0",
+      "dependsOn": [
+        "pkg:pypi/bandit@1.9.4",
+        "pkg:pypi/cryptography@50.0.1",
+        "pkg:pypi/import-linter@2.15",
+        "pkg:pypi/import-linter@2.17",
+        "pkg:pypi/mypy@2.4.1",
+        "pkg:pypi/pip-audit@2.10.1",
+        "pkg:pypi/pyoxigraph@0.5.11",
+        "pkg:pypi/pytest-cov@7.1.0",
+        "pkg:pypi/pytest-timeout@2.4.0",
+        "pkg:pypi/pytest@9.1.1",
+        "pkg:pypi/ruff@0.17.5"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/defusedxml@0.7.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/exceptiongroup@1.3.1",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/filelock@4.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/filelock@4.7.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/grimp@3.18",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/grimp@3.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/idna@3.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/import-linter@2.15",
+      "dependsOn": [
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/grimp@3.18",
+        "pkg:pypi/rich@15.0.0",
+        "pkg:pypi/tomli@2.4.1",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/import-linter@2.17",
+      "dependsOn": [
+        "pkg:pypi/click@8.5.1",
+        "pkg:pypi/grimp@3.20",
+        "pkg:pypi/rich@15.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/iniconfig@2.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/librt@0.17.0",
+      "dependsOn": [
+        "pkg:pypi/mypy-extensions@1.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/license-expression@30.4.4",
+      "dependsOn": [
+        "pkg:pypi/boolean-py@5.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/markdown-it-py@4.3.0",
+      "dependsOn": [
+        "pkg:pypi/mdurl@0.1.2"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/mdurl@0.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/msgpack@1.2.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mypy-extensions@1.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/mypy@2.4.1",
+      "dependsOn": [
+        "pkg:pypi/ast-serialize@0.13.1",
+        "pkg:pypi/librt@0.17.0",
+        "pkg:pypi/mypy-extensions@1.2.0",
+        "pkg:pypi/pathspec@1.1.1",
+        "pkg:pypi/tomli@2.4.1",
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/packageurl-python@0.17.6",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/packaging@26.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pathspec@1.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pip-api@0.0.35",
+      "dependsOn": [
+        "pkg:pypi/pip@26.3"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pip-audit@2.10.1",
+      "dependsOn": [
+        "pkg:pypi/cachecontrol@0.15.0",
+        "pkg:pypi/cyclonedx-python-lib@11.12.0",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/pip-api@0.0.35",
+        "pkg:pypi/pip-requirements-parser@32.0.1",
+        "pkg:pypi/platformdirs@4.12.4",
+        "pkg:pypi/platformdirs@4.14.7",
+        "pkg:pypi/requests@2.34.2",
+        "pkg:pypi/rich@15.0.0",
+        "pkg:pypi/tomli-w@1.2.0",
+        "pkg:pypi/tomli@2.4.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pip-requirements-parser@32.0.1",
+      "dependsOn": [
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/pyparsing@3.3.3"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pip@26.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/platformdirs@4.12.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/platformdirs@4.14.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pluggy@1.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/py-serializable@2.2.0",
+      "dependsOn": [
+        "pkg:pypi/defusedxml@0.7.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pycparser@3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pygments@2.21.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyoxigraph@0.5.11",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyparsing@3.3.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pytest-cov@7.1.0",
+      "dependsOn": [
+        "pkg:pypi/coverage@7.16.2",
+        "pkg:pypi/coverage@7.18.0",
+        "pkg:pypi/pluggy@1.6.0",
+        "pkg:pypi/pytest@9.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pytest-timeout@2.4.0",
+      "dependsOn": [
+        "pkg:pypi/pytest@9.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pytest@9.1.1",
+      "dependsOn": [
+        "pkg:pypi/colorama@0.4.6",
+        "pkg:pypi/exceptiongroup@1.3.1",
+        "pkg:pypi/iniconfig@2.3.0",
+        "pkg:pypi/packaging@26.3",
+        "pkg:pypi/pluggy@1.6.0",
+        "pkg:pypi/pygments@2.21.0",
+        "pkg:pypi/tomli@2.4.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pyyaml@6.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/requests@2.34.2",
+      "dependsOn": [
+        "pkg:pypi/certifi@2026.10.23",
+        "pkg:pypi/charset-normalizer@3.5.2",
+        "pkg:pypi/idna@3.20",
+        "pkg:pypi/urllib3@2.8.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/rich@15.0.0",
+      "dependsOn": [
+        "pkg:pypi/markdown-it-py@4.3.0",
+        "pkg:pypi/pygments@2.21.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/ruff@0.17.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/sortedcontainers@2.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/stevedore@5.10.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/stevedore@5.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tomli-w@1.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/tomli@2.4.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/urllib3@2.8.0",
+      "dependsOn": []
+    }
+  ]
+}

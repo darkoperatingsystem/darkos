@@ -1,0 +1,6 @@
+# Testing Strategy: {{PROJECT_NAME}}
+
+## Test Verification Disciplines
+1. **Unit Tests:** `uv run pytest test/test_core.py -v`
+2. **Compliance Verification:** `./scripts/verify_factory_compliance.sh .`
+3. **Execution Gate:** 100% passing tests required before all commits.

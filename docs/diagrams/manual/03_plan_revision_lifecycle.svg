@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 836" width="2100" height="1254">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 290 75 L 345 75 L 345 78 L 400 78" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 525 116 L 525 158 L 435 158 L 435 200" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 250 238 L 320 238" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 550 225.33 L 595 225.33 L 595 238 L 640 238" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 790 238 L 830 238 L 830 225.33 L 870 225.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 870 250.67 L 805 250.67 L 805 303 L 565 303 L 565 250.67 L 550 250.67" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 1060 238 L 1130 238" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 715 288 L 715 380" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 630 430 L 550 430" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 800 430 L 900 430" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 435 468 L 435 514 L 425 514 L 425 560" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1015 468 L 1015 514 L 1085 514 L 1085 560" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 550 598 L 660 598" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 960 598 L 890 598" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 775 560 L 775 495 L 565 495 L 565 291 L 435 291 L 435 276" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 425 636 L 425 678 L 185 678 L 185 720" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 330 758 L 440 758" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="454.35" y="149" width="51.29" height="18" rx="9" fill="#FFFFFF" />
+  <text x="480" y="161.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">rev N+1</text>
+</g>
+  <g class="badge">
+  <rect x="814.22" y="222.67" width="31.56" height="18" rx="9" fill="#FFFFFF" />
+  <text x="830" y="235.11" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">yes</text>
+</g>
+  <g class="badge">
+  <rect x="605.31" y="294" width="106.04" height="18" rx="9" fill="#FFFFFF" />
+  <text x="658.33" y="306.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">tasks left: next wave</text>
+</g>
+  <g class="badge">
+  <rect x="1067.82" y="229" width="54.36" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1095" y="241.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">none left</text>
+</g>
+  <g class="badge">
+  <rect x="701.44" y="325" width="27.12" height="18" rx="9" fill="#FFFFFF" />
+  <text x="715" y="337.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">no</text>
+</g>
+  <g class="badge">
+  <rect x="569.61" y="421" width="48.78" height="18" rx="9" fill="#FFFFFF" />
+  <text x="594" y="433.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">imports</text>
+</g>
+  <g class="badge">
+  <rect x="830.6" y="421" width="38.79" height="18" rx="9" fill="#FFFFFF" />
+  <text x="850" y="433.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">other</text>
+</g>
+  <g class="badge">
+  <rect x="576.71" y="589" width="56.59" height="18" rx="9" fill="#FFFFFF" />
+  <text x="605" y="601.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">accepted</text>
+</g>
+  <g class="badge">
+  <rect x="538.65" y="371" width="52.7" height="18" rx="9" fill="#FFFFFF" />
+  <text x="565" y="383.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">requeue</text>
+</g>
+  <g class="badge">
+  <rect x="280.32" y="669" width="49.35" height="18" rx="9" fill="#FFFFFF" />
+  <text x="305" y="681.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">refused</text>
+</g>
+  <g class="badge">
+  <rect x="349.49" y="749" width="71.02" height="18" rx="9" fill="#FFFFFF" />
+  <text x="385" y="761.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">if impossible</text>
+</g>
+  <g id="shape_1">
+    <rect x="40" y="40" width="250" height="70" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="165" y="71.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="165" dy="0">darkos steer --req REQ-N &quot;text&quot;</tspan> <tspan x="165" dy="15.6">(any time during the run)</tspan></text>
+  </g>
+  <g id="shape_2">
+    <rect x="400" y="40" width="250" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="525" y="66.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="525" dy="0">Before the next wave:</tspan> <tspan x="525" dy="15.6">plan rev N+1 adds the text to</tspan> <tspan x="525" dy="15.6">the REQ&#x27;s unfinished tasks</tspan></text>
+  </g>
+  <g id="shape_3">
+    <rect x="40" y="200" width="210" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="145" y="226.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="145" dy="0">Plan rev 1</tspan> <tspan x="145" dy="15.6">from INTENT.md</tspan> <tspan x="145" dy="15.6">shown by darkos watch --plan</tspan></text>
+  </g>
+  <g id="shape_4">
+    <rect x="320" y="200" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="435" y="226.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="435" dy="0">Run wave k</tspan> <tspan x="435" dy="15.6">one worktree per task;</tspan> <tspan x="435" dy="15.6">each worker checks its REQ slice</tspan></text>
+  </g>
+  <g id="shape_5">
+    <path d="M 715 188 L 790 238 L 715 288 L 640 238 Z" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+    <text x="715" y="234.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="715" dy="0">All tasks</tspan> <tspan x="715" dy="14.4">green?</tspan></text>
+  </g>
+  <g id="shape_6">
+    <rect x="870" y="200" width="190" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="965" y="226.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="965" dy="0">Merge green tasks</tspan> <tspan x="965" dy="15.6">run tests of all</tspan> <tspan x="965" dy="15.6">merged tasks</tspan></text>
+  </g>
+  <g id="shape_7">
+    <rect x="1130" y="200" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1245" y="226.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1245" dy="0">No tasks left:</tspan> <tspan x="1245" dy="15.6">release branch</tspan> <tspan x="1245" dy="15.6">factory/M1-Phase-1, exit 0</tspan></text>
+  </g>
+  <g id="shape_8">
+    <path d="M 715 380 L 800 430 L 715 480 L 630 430 Z" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+    <text x="715" y="426.93" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="12" font-weight="500"><tspan x="715" dy="0">Why did a</tspan> <tspan x="715" dy="14.4">worker fail?</tspan></text>
+  </g>
+  <g id="shape_9">
+    <rect x="320" y="392" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="435" y="418.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="435" dy="0">It needs a file its task</tspan> <tspan x="435" dy="15.6">does not own</tspan> <tspan x="435" dy="15.6">(dependency discovered)</tspan></text>
+  </g>
+  <g id="shape_10">
+    <rect x="900" y="392" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1015" y="418.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1015" dy="0">Any other reason, or over</tspan> <tspan x="1015" dy="15.6">250 lines in several files</tspan> <tspan x="1015" dy="15.6">(ADaPT split)</tspan></text>
+  </g>
+  <g id="shape_11">
+    <rect x="300" y="560" width="250" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="425" y="586.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="425" dy="0">Amend: add an edge from the</tspan> <tspan x="425" dy="15.6">owner, or add a task for the</tspan> <tspan x="425" dy="15.6">file if a REQ needs it</tspan></text>
+  </g>
+  <g id="shape_12">
+    <rect x="960" y="560" width="250" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1085" y="594.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1085" dy="0">Replace the task with a chain:</tspan> <tspan x="1085" dy="15.6">one subtask per owned file</tspan></text>
+  </g>
+  <g id="shape_13">
+    <rect x="660" y="560" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="775" y="586.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="775" dy="0">Plan rev N+1 adopted</tspan> <tspan x="775" dy="15.6">failed task requeued;</tspan> <tspan x="775" dy="15.6">green tasks still merge</tspan></text>
+  </g>
+  <g id="shape_14">
+    <rect x="40" y="720" width="290" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="185" y="746.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="185" dy="0">Refused (cycle or bound):</tspan> <tspan x="185" dy="15.6">collapse the offending subgraph</tspan> <tspan x="185" dy="15.6">into one task (adopted as rev N+1)</tspan></text>
+  </g>
+  <g id="shape_15">
+    <rect x="440" y="720" width="270" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="575" y="746.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="575" dy="0">Still impossible: halt, exit 1</tspan> <tspan x="575" dy="15.6">lists unmet REQs;</tspan> <tspan x="575" dy="15.6">edit INTENT.md, darkos build</tspan></text>
+  </g>
+</svg>

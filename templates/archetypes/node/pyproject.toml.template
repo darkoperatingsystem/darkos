@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "{{SLUG}}"
+version = "0.1.0"
+description = "{{PROJECT_DESC}}"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+{{SLUG}} = "{{SLUG}}.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = ["src"]
+python_files = ["test_*.py"]
+

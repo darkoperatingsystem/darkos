@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 566" width="1710" height="849">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <path d="M 230 75 L 260 75 L 260 82 L 290 82" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 500 82 L 560 82" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 780 82 L 840 82" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 955 124 L 955 187 L 950 187 L 950 250" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 840 292 L 790 292" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 560 292 L 510 292" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 290 292 L 250 292" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 985 450 L 985 392 L 950 392 L 950 334" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="511.44" y="73" width="37.12" height="18" rx="9" fill="#FFFFFF" />
+  <text x="530" y="85.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">pass</text>
+</g>
+  <g class="badge">
+  <rect x="780.33" y="73" width="59.34" height="18" rx="9" fill="#FFFFFF" />
+  <text x="810" y="85.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">TaskDAG</text>
+</g>
+  <g class="badge">
+  <rect x="921.43" y="178" width="62.14" height="18" rx="9" fill="#FFFFFF" />
+  <text x="952.5" y="190.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">red locked</text>
+</g>
+  <g class="badge">
+  <rect x="794.21" y="277.5" width="41.58" height="29" rx="9" fill="#FFFFFF" />
+  <text x="815" y="289.19" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="815" dy="0">green</tspan> <tspan x="815" dy="12.5">tasks</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="515.33" y="271.25" width="39.34" height="41.5" rx="9" fill="#FFFFFF" />
+  <text x="535" y="282.94" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600"><tspan x="535" dy="0">no</tspan> <tspan x="535" dy="12.5">tasks</tspan> <tspan x="535" dy="12.5">left</tspan></text>
+</g>
+  <g class="badge">
+  <rect x="941.15" y="383" width="52.7" height="18" rx="9" fill="#FFFFFF" />
+  <text x="967.5" y="395.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">requeue</text>
+</g>
+  <g id="shape_1">
+    <rect x="40" y="40" width="190" height="70" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="135" y="71.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="135" dy="0">INTENT.md + sealed</tspan> <tspan x="135" dy="15.6">intent_anchor.json</tspan></text>
+  </g>
+  <g id="shape_2">
+    <rect x="290" y="40" width="210" height="84" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="395" y="70.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="395" dy="0">1 SpecGate</tspan> <tspan x="395" dy="15.6">ambiguity score &lt;= 0.25,</tspan> <tspan x="395" dy="15.6">then SMT verification</tspan></text>
+  </g>
+  <g id="shape_3">
+    <rect x="560" y="40" width="220" height="84" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="670" y="70.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="670" dy="0">2 PlannerNode</tspan> <tspan x="670" dy="15.6">TaskDAG: disjoint waves,</tspan> <tspan x="670" dy="15.6">spec_hash, self-mod check</tspan></text>
+  </g>
+  <g id="shape_4">
+    <rect x="840" y="40" width="230" height="84" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="955" y="70.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="955" dy="0">3 SpecTestSynthesizer</tspan> <tspan x="955" dy="15.6">acceptance tests, red baseline,</tspan> <tspan x="955" dy="15.6">sha256 lock + commit</tspan></text>
+  </g>
+  <g id="shape_5">
+    <rect x="840" y="250" width="220" height="84" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="950" y="280.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="950" dy="0">4 WorktreeSwarm</tspan> <tspan x="950" dy="15.6">one worktree per task,</tspan> <tspan x="950" dy="15.6">filtered writes, 250 LOC cap</tspan></text>
+  </g>
+  <g id="shape_6">
+    <rect x="560" y="250" width="230" height="84" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="675" y="280.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="675" dy="0">Wave merge</tspan> <tspan x="675" dy="15.6">--no-ff into factory/&lt;m&gt;-&lt;p&gt;,</tspan> <tspan x="675" dy="15.6">locks verified, tests run</tspan></text>
+  </g>
+  <g id="shape_7">
+    <rect x="290" y="250" width="220" height="84" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="400" y="280.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="400" dy="0">5 ReleasePackager</tspan> <tspan x="400" dy="15.6">SBOM, release.sig,</tspan> <tspan x="400" dy="15.6">compliance gate, commit</tspan></text>
+  </g>
+  <g id="shape_8">
+    <rect x="40" y="257" width="210" height="70" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="145" y="288.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="145" dy="0">Branch factory/M1-Phase-1</tspan> <tspan x="145" dy="15.6">human: darkos approve</tspan></text>
+  </g>
+  <g id="shape_9">
+    <rect x="290" y="450" width="240" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="410" y="478.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="410" dy="0">Budget gate between phases</tspan> <tspan x="410" dy="15.6">exit 3 on tokens, time, calls</tspan></text>
+  </g>
+  <g id="shape_10">
+    <rect x="580" y="450" width="250" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="705" y="478.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="705" dy="0">Gate lock captured, recaptured</tspan> <tspan x="705" dy="15.6">after phase 3, checked per wave</tspan></text>
+  </g>
+  <g id="shape_11">
+    <rect x="870" y="450" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="985" y="476.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="985" dy="0">Plan amendment</tspan> <tspan x="985" dy="15.6">dependency_discovered, steer</tspan> <tspan x="985" dy="15.6">-&gt; plan rev N+1</tspan></text>
+  </g>
+</svg>

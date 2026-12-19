@@ -1,0 +1,56 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest & test caches
+.pytest_cache/
+.coverage
+htmlcov/
+.flowscope/
+
+# Environments
+.venv/
+venv/
+ENV/
+
+# Build and distribution
+build/
+dist/
+*.egg-info/
+target/
+src/darklang/target/
+
+# IDE and OS artifacts
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Claude Code session checkpoints (canonical copies live in docs/superpowers/plans/)
+.claude/checkpoints/
+*.pyc
+
+# generated pipeline output
+output/
+
+# Local tool state and secrets (never published)
+.tracker/
+.mypy_cache/
+.ruff_cache/
+.darkos/
+.claude/
+.sensitive-local*
+.env
+.env.*
+!.env.example

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# darkos
+# Executable wrapper for the Dark Software Factory Operating System (DarkOS) CLI.
+# ==============================================================================
+set -euo pipefail
+
+# Resolve symlinks to locate canonical repository root
+TARGET="${BASH_SOURCE[0]}"
+if command -v readlink >/dev/null 2>&1; then
+  CANONICAL="$(readlink -f "$TARGET" 2>/dev/null || true)"
+  if [[ -n "$CANONICAL" ]]; then
+    TARGET="$CANONICAL"
+  fi
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "$TARGET")" && pwd)"
+FACTORY_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+export PYTHONPATH="${FACTORY_DIR}/src:${PYTHONPATH:-}"
+
+if command -v uv >/dev/null 2>&1; then
+  exec uv run python3 -m darkos.cli "$@"
+else
+  exec python3 -m darkos.cli "$@"
+fi

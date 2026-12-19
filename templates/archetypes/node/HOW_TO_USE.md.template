@@ -1,0 +1,13 @@
+# Practical Operations Guide: {{PROJECT_NAME}}
+
+## 1. Development Workflow
+1. Clone or navigate to the repository.
+2. Initialize virtual environment and install dependencies: `uv pip install -e ".[dev]"`.
+3. Run verification test suite: `uv run pytest test/ -v`.
+4. Run compliance linter: `./scripts/verify_factory_compliance.sh .`.
+
+## 2. CLI Execution
+```bash
+python3 -m {{SLUG}}.cli --health
+python3 -m {{SLUG}}.cli --health --json
+```

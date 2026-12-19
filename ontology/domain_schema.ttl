@@ -1,0 +1,45 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+@prefix dsf: <http://bsommers.github.io/factory_instructions/domain#> .
+@prefix : <http://bsommers.github.io/factory_instructions/> .
+
+<http://bsommers.github.io/factory_instructions/> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/> ,
+                <http://bsommers.github.io/factory_instructions/domain#> ;
+    rdfs:label "Dark Software Factory Integrated 4-Tier Semantic Schema" ;
+    rdfs:comment "Unified root semantic model connecting BFO 2020 (Tier 1), CCO (Tier 2), and DSF Domain (Tier 3)." ;
+    owl:versionInfo "1.38.0" .
+
+#################################################################
+#    Root Factory Node Individual Instance
+#################################################################
+
+:FactoryInstructionsNode a dsf:DarkSoftwareFactory ;
+    rdfs:label "factory_instructions Root Node" ;
+    dsf:hasStratumTier :Tier10Infrastructure ;
+    cco:has_agent :DarkOSSupervisorAgent ;
+    dsf:enforcesStandard :Standard01_SDD , :Standard42_ChangelogSync , :Standard43_CapabilitiesRegistry .
+
+:Tier10Infrastructure a dsf:PosetStratum ;
+    rdfs:label "Tier 10: Infrastructure Root Factory" ;
+    dsf:poset_tier_level 10 .
+
+:DarkOSSupervisorAgent a cco:AutonomousSoftwareAgent ;
+    rdfs:label "DarkOS Supervisor Agent" .
+
+:Standard01_SDD a dsf:OperationalStandard ;
+    dsf:standard_number 1 ;
+    rdfs:label "Standard 01: Spec-Driven Development" .
+
+:Standard42_ChangelogSync a dsf:OperationalStandard ;
+    dsf:standard_number 42 ;
+    rdfs:label "Standard 42: Pre-Commit Changelog Synchronization" .
+
+:Standard43_CapabilitiesRegistry a dsf:OperationalStandard ;
+    dsf:standard_number 43 ;
+    rdfs:label "Standard 43: Continuous Capability Manifest Synchronization" .

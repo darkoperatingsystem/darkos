@@ -1,0 +1,12 @@
+# Operational State & Telemetry: {{PROJECT_NAME}}
+
+## 1. 📊 Real-Time Status
+- **Active Milestone:** M1
+- **Active Phase:** Phase 1.1 (Functional Baseline)
+- **Status:** INITIALIZED / COMPLIANT (Grade A)
+- **Last Sync:** {{TODAY}}
+- **Sandbox Engine:** {{EXECUTOR}}
+
+## 2. 📝 Active Actions
+- [ ] Implement domain-specific capability handlers.
+- [ ] Connect ecosystem sensory/motor anchors (`feed-brain-gh`, `seed-brain-gh`).

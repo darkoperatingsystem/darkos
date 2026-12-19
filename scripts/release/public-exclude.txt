@@ -1,0 +1,69 @@
+# Paths left out of the public downstream repository (darkoperatingsystem/darkos).
+# One gitignore-style pattern per line: a trailing "/" matches a directory and
+# everything under it; other lines are fnmatch globs against the repo-relative path.
+# A leading "!" re-includes a path; the last matching line wins.
+# Files under scripts/release/public-overlay/ are copied over the exported tree.
+
+# Internal working trees (owner decision D1)
+planning/
+.planning
+journal/
+
+# darkos runs on its own repository: keep the project files it reads
+!planning/INTENT.md
+!planning/PROJECT.md
+!planning/factory.config.json
+!planning/quarantine_policy.json
+!planning/codebase/
+
+# Evidence for an E2 capability claim
+!journal/2026-11-20-second-real-self-build-experiment.md
+
+review/
+artifacts/
+tools/incidental
+graphs/
+security-reports/
+.security-reports
+
+# Release-audit working files that name private repositories and machines (D6)
+docs/release/COORDINATION.md
+docs/release/SENSITIVE-CONTENT.md
+
+# Author-workstation scripts that clone or rewrite private sibling repositories (D4)
+scripts/reorganize_workspace.sh
+scripts/update_factory_principles.sh
+skills/update-factory-principles/
+
+# Private fleet inventory (a redacted copy, FLEET_INGESTION_REPORT_REDACTED.md, ships instead)
+docs/reports/BSOMMERS_INGESTION_REPORT.md
+
+# Internal reviews, reports and executed plans (DOC-INVENTORY verdict: archive, audience: maintainer)
+docs/superpowers/plans/
+docs/REPOSITORY_TOPOLOGY.md
+docs/ARCHITECTURE_REVIEW.md
+docs/ARCHITECTURE_REVIEW_2026-11-07.md
+docs/INDEPENDENT_ANALYSIS_AND_IMPROVEMENT_PLAN.md
+docs/REPO_GRADE_REPORT_CARD.md
+docs/REPO_WIDE_COMPREHENSIVE_REVIEW_AND_REFINEMENT_REPORT.md
+docs/SENSORY_KNOWLEDGE_GRAPH_REPORT.md
+docs/PRODUCTION_READINESS_PLAN.md
+docs/ORGANIZATION_AND_STRUCTURE_CONSIDERATIONS.md
+docs/reports/COGNITIVE_REPAIR_REPORT.md
+docs/plans/BORG_ASSIMILATION_PLAN.md
+docs/plans/CRITICAL_FAILURE_MODE_ANALYSIS_AND_RESILIENCE_PLAN.md
+docs/plans/DARKLANG_V3_GAP_ANALYSIS_AND_REMEDIATION_PLAN.md
+docs/plans/EVENT_DRIVEN_MESSAGE_BROKER_RESEARCH_PLAN.md
+docs/plans/FLEET_TOPOLOGY_RECONCILIATION_PLAN.md
+docs/plans/OPTION_C_CORE_PLATFORM_HYBRID_TRANSITION_BLUEPRINT.md
+docs/plans/RECURSIVE_SUBORDINATE_CAPABILITY_RECONCILIATION_BLUEPRINT.md
+docs/plans/RED_THREAD_ALIGNMENT_PLAN.md
+docs/plans/SPEC_TO_SHIP_IMPLEMENTATION_PLAN.md
+docs/superpowers/FEED_BRAIN_GH_INTEGRATION.md
+
+# Release working notes
+docs/release/DOC-INVENTORY.md
+docs/release/LINKS.md
+
+# Overlay sources (already copied into place by the export)
+scripts/release/public-overlay/

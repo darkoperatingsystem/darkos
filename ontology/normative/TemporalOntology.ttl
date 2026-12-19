@@ -1,0 +1,28 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+
+<http://www.ontologyrepository.com/CommonCoreOntologies/TemporalOntology> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ;
+    rdfs:label "Common Core Ontologies: Temporal Ontology (TO)" ;
+    rdfs:comment "Normative CCO Module modeling temporal intervals, instants, and process boundary timestamps." ;
+    owl:versionInfo "1.5" .
+
+cco:TemporalInterval a owl:Class ;
+    rdfs:subClassOf bfo:0000038 ;
+    rdfs:label "Temporal Interval" ;
+    rdfs:comment "A one-dimensional temporal region that has a non-zero duration." .
+
+cco:TemporalInstant a owl:Class ;
+    rdfs:subClassOf bfo:0000038 ;
+    rdfs:label "Temporal Instant" ;
+    rdfs:comment "A zero-dimensional temporal region that is a point in time (e.g. git commit time, snapshot timestamp)." .
+
+cco:occurs_at a owl:ObjectProperty ;
+    rdfs:label "occurs_at" ;
+    rdfs:domain bfo:0000003 ;
+    rdfs:range bfo:0000038 ;
+    rdfs:comment "Relates an occurrent to the temporal region during which it occurs." .

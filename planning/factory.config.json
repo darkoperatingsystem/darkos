@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "factory_instructions",
+  "version": "3.0.0",
+  "role": "constitutional_standards_and_templates",
+  "poset": {
+    "tier": 10,
+    "stratum": "CONSTITUTIONAL_INFRASTRUCTURE"
+  },
+  "system_harmony": {
+    "factory_instructions": "darkos://autonomous-ai/factory_instructions",
+    "seed_brain": "darkos://meta/seed-brain-gh",
+    "feed_brain": "darkos://meta/feed-brain-gh",
+    "central_skills": "darkos://meta/central_skills"
+  },
+  "anchors": {
+    "harmony_block_id": "collective-harmony"
+  }
+}

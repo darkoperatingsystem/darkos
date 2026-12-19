@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1705 697" width="2557.5" height="1045.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g id="group_1">
+    <rect x="40" y="70" width="640" height="161" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="56" y="94" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">darkos make &quot;&lt;spec&gt;&quot;  (drafts the intent)</text>
+  </g>
+  <g id="group_6">
+    <rect x="730" y="70" width="620" height="307" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="746" y="94" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">darkos build [PATH]  (runs the reviewed intent)</text>
+  </g>
+  <path d="M 235 168 L 275 168" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 425 168 L 465 168" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 655 168 L 705 168 L 705 178 L 755 178" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 455 329 L 740 329 L 740 178 L 755 178" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 945 178 L 985 178" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1135 178 L 1155 178 L 1155 167.33 L 1175 167.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1175 188.67 L 1150 188.67 L 1150 261 L 950 261 L 950 301.33 L 935 301.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 935 326.67 L 955 326.67 L 955 314 L 975 314" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1075 352 L 1075 394.5 L 1040 394.5 L 1040 437" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1125 469 L 1235 469" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1425 469 L 1475 469" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1040 501 L 1040 551" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="680.33" y="164" width="49.35" height="18" rx="9" fill="#FFFFFF" />
+  <text x="705" y="176.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">draft ok</text>
+</g>
+  <g class="badge">
+  <rect x="721.44" y="244.5" width="37.13" height="18" rx="9" fill="#FFFFFF" />
+  <text x="740" y="256.94" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">build</text>
+</g>
+  <g class="badge">
+  <rect x="1139.22" y="163.67" width="31.56" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1155" y="176.11" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">yes</text>
+</g>
+  <g class="badge">
+  <rect x="941.72" y="311.33" width="26.56" height="18" rx="9" fill="#FFFFFF" />
+  <text x="955" y="323.77" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">ok</text>
+</g>
+  <g class="badge">
+  <rect x="1154.49" y="460" width="51.03" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1180" y="472.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">shipped</text>
+</g>
+  <g class="badge">
+  <rect x="1010.6" y="517" width="58.8" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1040" y="529.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">otherwise</text>
+</g>
+  <g id="shape_2">
+    <rect x="65" y="136" width="170" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="150" y="156.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="150" dy="0">Prose spec</tspan> <tspan x="150" dy="15.6">argument, --from</tspan> <tspan x="150" dy="15.6">FILE or stdin</tspan></text>
+  </g>
+  <g id="shape_3">
+    <rect x="275" y="136" width="150" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="350" y="164.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="350" dy="0">1 Project</tspan> <tspan x="350" dy="15.6">git init, PROMPT.md</tspan></text>
+  </g>
+  <g id="shape_4">
+    <rect x="465" y="130" width="190" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="560" y="156.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="560" dy="0">2 Draft</tspan> <tspan x="560" dy="15.6">planning/INTENT.md</tspan> <tspan x="560" dy="15.6">spec gate, 2 repair rounds</tspan></text>
+  </g>
+  <g id="shape_5">
+    <rect x="265" y="291" width="190" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="360" y="317.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="360" dy="0">Existing project</tspan> <tspan x="360" dy="15.6">with planning/INTENT.md</tspan> <tspan x="360" dy="15.6">(edit it by hand)</tspan></text>
+  </g>
+  <g id="shape_7">
+    <rect x="755" y="140" width="190" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="850" y="166.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="850" dy="0">3 Review</tspan> <tspan x="850" dy="15.6">requirements, tasks, budget</tspan> <tspan x="850" dy="15.6">--plan-only stops here</tspan></text>
+  </g>
+  <g id="shape_8">
+    <path d="M 1060 130 L 1135 178 L 1060 226 L 985 178 Z" fill="#FFFFFF" stroke="#000000" stroke-width="1"/>
+    <text x="1060" y="175.18" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500"><tspan x="1060" dy="0">Confirm?</tspan> <tspan x="1060" dy="13.2">--yes or y/N</tspan></text>
+  </g>
+  <g id="shape_9">
+    <rect x="1175" y="146" width="150" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1250" y="174.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1250" dy="0">4 Seal</tspan> <tspan x="1250" dy="15.6">intent_anchor.json</tspan></text>
+  </g>
+  <g id="shape_10">
+    <rect x="765" y="276" width="170" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="850" y="302.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="850" dy="0">5 Preflight</tspan> <tspan x="850" dy="15.6">git, agent, sandbox,</tspan> <tspan x="850" dy="15.6">budget (--check stops)</tspan></text>
+  </g>
+  <g id="shape_11">
+    <rect x="975" y="276" width="200" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1075" y="302.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1075" dy="0">6 Pipeline</tspan> <tspan x="1075" dy="15.6">spec gate, plan, locked tests,</tspan> <tspan x="1075" dy="15.6">wave swarm, release</tspan></text>
+  </g>
+  <g id="shape_12">
+    <rect x="955" y="437" width="170" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1040" y="465.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1040" dy="0">7 REPORT.md</tspan> <tspan x="1040" dy="15.6">.darkos/runs/&lt;id&gt;/</tspan></text>
+  </g>
+  <g id="shape_13">
+    <rect x="1235" y="437" width="190" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1330" y="465.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1330" dy="0">Branch factory/M1-Phase-1</tspan> <tspan x="1330" dy="15.6">status shipped, exit 0</tspan></text>
+  </g>
+  <g id="shape_14">
+    <rect x="1475" y="437" width="190" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1570" y="465.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1570" dy="0">darkos approve --latest</tspan> <tspan x="1570" dy="15.6">you merge into main</tspan></text>
+  </g>
+  <g id="shape_15">
+    <rect x="945" y="551" width="190" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1040" y="577.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1040" dy="0">Not shipped</tspan> <tspan x="1040" dy="15.6">exit 1, 2, 3 or 130</tspan> <tspan x="1040" dy="15.6">fix, then darkos build</tspan></text>
+  </g>
+</svg>

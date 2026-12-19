@@ -1,0 +1,14 @@
+# Genesis Journal: {{PROJECT_NAME}}
+
+## 1. 🎯 Intent & Motivation Log
+- Initialized operational Dark Software Factory node for {{PROJECT_NAME}} ({{PROJECT_DESC}}).
+
+## 2. ⚡ Execution Delta & Changelog
+- Scaffolding instantiated via Standard 42 Prototypical Template Isolation & Archetype Scaffolding.
+- Generated functional baseline `src/{{SLUG}}/core.py`, `src/{{SLUG}}/cli.py`, and `test/test_core.py`.
+
+## 3. 🔍 Discovery & Forensics Log
+- All initial verification tests and factory compliance audits passed on genesis cycle.
+
+## 4. 💡 Creative Thoughts & Speculative Ideas
+- Ready for autonomous feature syntheses and domain expansion.

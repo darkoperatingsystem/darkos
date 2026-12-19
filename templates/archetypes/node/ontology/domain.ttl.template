@@ -1,0 +1,12 @@
+@prefix : <https://darkfactory.dev/ontology/{{SLUG}}#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:{{SLUG}} a owl:Ontology ;
+    rdfs:label "{{PROJECT_NAME}} Domain Ontology" ;
+    rdfs:comment "{{PROJECT_DESC}}" .
+
+:NodeEngine a owl:Class ;
+    rdfs:subClassOf bfo:BFO_0000040 ;
+    rdfs:label "NodeEngine" .

@@ -1,0 +1,10 @@
+# Development & Architectural Conventions: {{PROJECT_NAME}}
+
+## 1. Code Standards
+- Strict Python 3.10+ typing (`typing`, `dataclasses`).
+- Zero linter warnings (`flake8`, `mypy`).
+- 100% test coverage across primary paths.
+
+## 2. Documentation Standards
+- Standard 22: Strict relative markdown pathing.
+- Standard 13: Four-part synchronous process journaling in `journal/`.

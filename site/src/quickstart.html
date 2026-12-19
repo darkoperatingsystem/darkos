@@ -1,0 +1,31 @@
+<h1>Quickstart</h1>
+<p class="muted">From a checkout of the repository. Needs Python 3.10+, <code>uv</code>, git, and for real runs a container runtime and a coding agent login (<code>claude</code> or <code>agy</code>).</p>
+
+<h2>1. Check the machine</h2>
+<pre><code>uv run darkos doctor
+uv run darkos bootstrap</code></pre>
+
+<h2>2. Offline dry run (no LLM, deterministic)</h2>
+<pre><code>uv run darkos make "A CLI that counts words in a file" --mock --plan-only</code></pre>
+<p>Creates a project under <code>~/darkos-projects/&lt;slug&gt;</code> (override with <code>DARKOS_PROJECTS_DIR</code> or <code>--into DIR</code>), drafts the intent and stops after the review.</p>
+
+<h2>3. Real run</h2>
+<pre><code>uv run darkos make --check --llm-cli claude          # preflight only, creates nothing
+uv run darkos make "..." --llm-cli claude --plan-only  # draft and review, stop
+uv run darkos make --from spec.md --llm-cli claude --yes
+uv run darkos build ~/darkos-projects/my-tool --yes    # after editing planning/INTENT.md</code></pre>
+<p>Real runs default to 2,000,000 tokens, 3600 s and 200 LLM calls. Change with <code>--budget-time 90m --budget-tokens 3M</code>.</p>
+
+<h2>4. Watch, steer, ship</h2>
+<pre><code>uv run darkos runs
+uv run darkos watch --plan --follow
+uv run darkos steer --req REQ-001 "use argparse, no third-party deps"
+uv run darkos approve --list --repo ~/darkos-projects/my-tool</code></pre>
+<p>The report is at <code>.darkos/runs/&lt;id&gt;/REPORT.md</code> inside the project.</p>
+
+<h2>5. Verify the factory itself</h2>
+<pre><code>./scripts/local_ci.sh
+uv run darkos capabilities --verify</code></pre>
+<p>Hosted CI is intentionally off; <code>local_ci.sh</code> is the gate.</p>
+
+<p>Next: <a href="{{manual}}">User manual</a> · <a href="{{make}}"><code>darkos make</code> reference</a> · <a href="flow.html">the flow</a></p>

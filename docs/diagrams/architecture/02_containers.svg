@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 641" width="2130" height="961.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g id="group_2">
+    <rect x="235" y="80" width="770" height="481" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="251" y="104" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">darkos package (one Python process per command)</text>
+  </g>
+  <path d="M 180 178 L 260 178" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 470 178 L 520 178" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 710 178 L 735 178 L 735 165.33 L 760 165.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 760 190.67 L 725 190.67 L 725 285 L 445 285 L 445 338 L 430 338" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 760 190.67 L 735 190.67 L 735 325.33 L 710 325.33" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 870 216 L 870 258 L 855 258 L 855 300" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 760 190.67 L 725 190.67 L 725 445 L 485 445 L 485 498 L 470 498" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 870 216 L 870 285 L 725 285 L 725 445 L 650 445 L 650 460" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 950 338 L 1045 338 L 1045 345 L 1140 345" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 710 350.67 L 745 350.67 L 745 445 L 1125 445 L 1125 505 L 1140 505" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 365 140 L 365 125 L 1265 125 L 1265 140" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="547.26" y="276" width="75.48" height="18" rx="9" fill="#FFFFFF" />
+  <text x="585" y="288.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">profile lookup</text>
+</g>
+  <g class="badge">
+  <rect x="739" y="216.67" width="87.14" height="18" rx="9" fill="#FFFFFF" />
+  <text x="782.57" y="229.11" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">every command</text>
+</g>
+  <g class="badge">
+  <rect x="787.75" y="243" width="78.25" height="18" rx="9" fill="#FFFFFF" />
+  <text x="826.87" y="255.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">events, steers</text>
+</g>
+  <g class="badge">
+  <rect x="572.54" y="436" width="64.92" height="18" rx="9" fill="#FFFFFF" />
+  <text x="605" y="448.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">lock, guard</text>
+</g>
+  <g class="badge">
+  <rect x="1020.32" y="332.5" width="49.37" height="18" rx="9" fill="#FFFFFF" />
+  <text x="1045" y="344.94" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">append</text>
+</g>
+  <g class="badge">
+  <rect x="903.38" y="436" width="63.25" height="18" rx="9" fill="#FFFFFF" />
+  <text x="935" y="448.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">docker run</text>
+</g>
+  <g class="badge">
+  <rect x="783.94" y="116" width="62.13" height="18" rx="9" fill="#FFFFFF" />
+  <text x="815" y="128.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">status IPC</text>
+</g>
+  <g id="shape_1">
+    <rect x="30" y="153" width="150" height="50" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="105" y="182.47" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" text-anchor="middle">Developer</text>
+  </g>
+  <g id="shape_3">
+    <rect x="260" y="140" width="210" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="365" y="166.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="365" dy="0">CLI</tspan> <tspan x="365" dy="15.6">cli.py + commands/</tspan> <tspan x="365" dy="15.6">~57 verbs, CommandRegistry</tspan></text>
+  </g>
+  <g id="shape_4">
+    <rect x="520" y="140" width="190" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="615" y="166.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="615" dy="0">make/</tspan> <tspan x="615" dy="15.6">draft, review, seal,</tspan> <tspan x="615" dy="15.6">preflight, report</tspan></text>
+  </g>
+  <g id="shape_5">
+    <rect x="760" y="140" width="220" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="870" y="166.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="870" dy="0">control/ engine</tspan> <tspan x="870" dy="15.6">ShipPipeline, control layer,</tspan> <tspan x="870" dy="15.6">alignment, budgets</tspan></text>
+  </g>
+  <g id="shape_6">
+    <rect x="260" y="300" width="170" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="345" y="326.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="345" dy="0">langs/</tspan> <tspan x="345" dy="15.6">Python and Rust</tspan> <tspan x="345" dy="15.6">profiles</tspan></text>
+  </g>
+  <g id="shape_7">
+    <rect x="520" y="300" width="190" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="615" y="326.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="615" dy="0">isolation/</tspan> <tspan x="615" dy="15.6">subprocess, docker,</tspan> <tspan x="615" dy="15.6">cvm executors</tspan></text>
+  </g>
+  <g id="shape_8">
+    <rect x="760" y="300" width="190" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="855" y="326.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="855" dy="0">steer/</tspan> <tspan x="855" dy="15.6">run dir, steer.jsonl,</tspan> <tspan x="855" dy="15.6">events.jsonl</tspan></text>
+  </g>
+  <g id="shape_9">
+    <rect x="260" y="460" width="210" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="365" y="486.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="365" dy="0">evolve/</tspan> <tspan x="365" dy="15.6">gate lock, self-mod guard,</tspan> <tspan x="365" dy="15.6">CI receipts, policy</tspan></text>
+  </g>
+  <g id="shape_10">
+    <rect x="520" y="460" width="260" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="650" y="486.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="650" dy="0">Libraries</tspan> <tspan x="650" dy="15.6">ontology, crypto, supplychain,</tspan> <tspan x="650" dy="15.6">telemetry, mesh, consensus, lang</tspan></text>
+  </g>
+  <g id="shape_11">
+    <rect x="1140" y="140" width="250" height="90" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1265" y="173.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1265" dy="0">darkosd and darkos-operator</tspan> <tspan x="1265" dy="15.6">daemon/: IPC socket, health,</tspan> <tspan x="1265" dy="15.6">systemd, K8s controller</tspan></text>
+  </g>
+  <g id="shape_12">
+    <rect x="1140" y="300" width="250" height="90" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1265" y="333.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1265" dy="0">State on disk</tspan> <tspan x="1265" dy="15.6">.darkos/runs/&lt;id&gt;/, planning/,</tspan> <tspan x="1265" dy="15.6">artifacts/, test lock commit</tspan></text>
+  </g>
+  <g id="shape_13">
+    <rect x="1140" y="460" width="250" height="90" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1265" y="493.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1265" dy="0">Sandbox images</tspan> <tspan x="1265" dy="15.6">darkos/cvm, darkos/cvm-rust</tspan> <tspan x="1265" dy="15.6">(docker/Dockerfile.*)</tspan></text>
+  </g>
+</svg>

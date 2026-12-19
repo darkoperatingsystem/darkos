@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 591" width="2175" height="886.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g id="group_2">
+    <rect x="35" y="130" width="250" height="421" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="51" y="154" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Plan control</text>
+  </g>
+  <g id="group_6">
+    <rect x="305" y="130" width="240" height="291" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="321" y="154" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Budgets</text>
+  </g>
+  <g id="group_9">
+    <rect x="565" y="130" width="540" height="369" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="581" y="154" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Alignment</text>
+  </g>
+  <g id="group_15">
+    <rect x="1155" y="130" width="260" height="289" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="1171" y="154" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Integrity (evolve/)</text>
+  </g>
+  <path d="M 640 78 L 275 78 L 275 228 L 260 228" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 640 78 L 535 78 L 535 222 L 520 222" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 755 116 L 755 153 L 835 153 L 835 190" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 870 78 L 1165 78 L 1165 228 L 1180 228" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 160 330 L 160 266" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 425 254 L 425 320" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 835 254 L 835 277 L 695 277 L 695 300" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 835 254 L 835 395 L 695 395 L 695 410" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 850 332 L 825 332 L 825 442 L 800 442" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 850 442 L 800 442" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 1285 266 L 1285 330" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="802.27" y="400" width="45.45" height="18" rx="9" fill="#FFFFFF" />
+  <text x="825" y="412.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">verdict</text>
+</g>
+  <g id="shape_1">
+    <rect x="640" y="40" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="755" y="74.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="755" dy="0">ShipPipeline</tspan> <tspan x="755" dy="15.6">phases 1 to 5, wave loop</tspan></text>
+  </g>
+  <g id="shape_3">
+    <rect x="60" y="190" width="200" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="160" y="216.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="160" dy="0">PlanAmender</tspan> <tspan x="160" dy="15.6">PlanPatch, AmendBounds,</tspan> <tspan x="160" dy="15.6">TimeFeasibility</tspan></text>
+  </g>
+  <g id="shape_4">
+    <rect x="60" y="330" width="200" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="160" y="358.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="160" dy="0">PlanSteering</tspan> <tspan x="160" dy="15.6">constrain -&gt; rev N+1</tspan></text>
+  </g>
+  <g id="shape_5">
+    <rect x="60" y="450" width="200" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="160" y="476.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="160" dy="0">plan_slices</tspan> <tspan x="160" dy="15.6">per-REQ test selectors,</tspan> <tspan x="160" dy="15.6">commit trailers</tspan></text>
+  </g>
+  <g id="shape_7">
+    <rect x="330" y="190" width="190" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="425" y="218.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="425" dy="0">BudgetTracker</tspan> <tspan x="425" dy="15.6">tokens, seconds, calls</tspan></text>
+  </g>
+  <g id="shape_8">
+    <rect x="330" y="320" width="190" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="425" y="346.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="425" dy="0">RunBudget</tspan> <tspan x="425" dy="15.6">root, reserve, child</tspan> <tspan x="425" dy="15.6">(workers 0.55)</tspan></text>
+  </g>
+  <g id="shape_10">
+    <rect x="730" y="190" width="210" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="835" y="218.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="835" dy="0">PipelineAlignment</tspan> <tspan x="835" dy="15.6">red thread, opt-in</tspan></text>
+  </g>
+  <g id="shape_11">
+    <rect x="590" y="300" width="210" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="695" y="328.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="695" dy="0">Intent anchor</tspan> <tspan x="695" dy="15.6">REQ-NNN, NG-NNN, sha256</tspan></text>
+  </g>
+  <g id="shape_12">
+    <rect x="590" y="410" width="210" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="695" y="438.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="695" dy="0">RedThreadLedger</tspan> <tspan x="695" dy="15.6">hash-chained JSONL</tspan></text>
+  </g>
+  <g id="shape_13">
+    <rect x="850" y="300" width="210" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="955" y="328.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="955" dy="0">TrajectorySentinel</tspan> <tspan x="955" dy="15.6">6 signals -&gt; verdict</tspan></text>
+  </g>
+  <g id="shape_14">
+    <rect x="850" y="410" width="230" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="965" y="438.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="965" dy="0">BoundedPosetReconciler</tspan> <tspan x="965" dy="15.6">strata 0-5, bounded repair</tspan></text>
+  </g>
+  <g id="shape_16">
+    <rect x="1180" y="190" width="210" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1285" y="216.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1285" dy="0">ImmutableGateLock</tspan> <tspan x="1285" dy="15.6">sha256 of gate files,</tspan> <tspan x="1285" dy="15.6">optional HMAC seal</tspan></text>
+  </g>
+  <g id="shape_17">
+    <rect x="1180" y="330" width="210" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="1285" y="358.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="1285" dy="0">SelfModificationGuard</tspan> <tspan x="1285" dy="15.6">DAG, writes, branch diff</tspan></text>
+  </g>
+</svg>

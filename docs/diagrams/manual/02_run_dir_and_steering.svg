@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 831" width="1710" height="1246.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g id="group_1">
+    <rect x="40" y="70" width="280" height="585" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="56" y="94" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">Another terminal (the operator)</text>
+  </g>
+  <g id="group_7">
+    <rect x="430" y="70" width="280" height="691" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="446" y="94" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">.darkos/runs/&lt;id&gt;/  (git-ignored)</text>
+  </g>
+  <g id="group_12">
+    <rect x="820" y="70" width="280" height="585" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" stroke-dasharray="6,4" />
+    <text x="836" y="94" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">darkos make / build (the run)</text>
+  </g>
+  <path d="M 295 168 L 455 168" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 295 274 L 375 274 L 375 380 L 455 380" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 295 380 L 455 380" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 295 486 L 375 486 L 375 380 L 455 380" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 295 592 L 455 592" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 845 168 L 685 168" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 685 380 L 765 380 L 765 274 L 845 274" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 685 380 L 845 380" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 685 380 L 765 380 L 765 486 L 845 486" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="5,5" marker-end="url(#arrow)" />
+  <path d="M 845 592 L 685 592" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <path d="M 845 592 L 765 592 L 765 698 L 685 698" fill="none" stroke="#000000" stroke-width="1" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="358.11" y="159" width="33.78" height="18" rx="9" fill="#FFFFFF" />
+  <text x="375" y="171.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">tails</text>
+</g>
+  <g class="badge">
+  <rect x="347.82" y="371" width="54.37" height="18" rx="9" fill="#FFFFFF" />
+  <text x="375" y="383.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">appends</text>
+</g>
+  <g class="badge">
+  <rect x="354.49" y="583" width="41.01" height="18" rx="9" fill="#FFFFFF" />
+  <text x="375" y="595.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">reads</text>
+</g>
+  <g class="badge">
+  <rect x="737.82" y="159" width="54.37" height="18" rx="9" fill="#FFFFFF" />
+  <text x="765" y="171.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">appends</text>
+</g>
+  <g class="badge">
+  <rect x="743.66" y="371" width="42.69" height="18" rx="9" fill="#FFFFFF" />
+  <text x="765" y="383.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">polled</text>
+</g>
+  <g class="badge">
+  <rect x="743.94" y="583" width="42.11" height="18" rx="9" fill="#FFFFFF" />
+  <text x="765" y="595.44" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="10" font-weight="600" text-anchor="middle">writes</text>
+</g>
+  <g id="shape_2">
+    <rect x="65" y="130" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="180" y="164.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="180" dy="0">darkos watch [--follow]</tspan> <tspan x="180" dy="15.6">[--plan] [--json]</tspan></text>
+  </g>
+  <g id="shape_3">
+    <rect x="65" y="236" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="180" y="270.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="180" dy="0">darkos steer &quot;text&quot;</tspan> <tspan x="180" dy="15.6">guidance for every call</tspan></text>
+  </g>
+  <g id="shape_4">
+    <rect x="65" y="342" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="180" y="376.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="180" dy="0">darkos steer --req REQ-N &quot;text&quot;</tspan> <tspan x="180" dy="15.6">constraint on one requirement</tspan></text>
+  </g>
+  <g id="shape_5">
+    <rect x="65" y="448" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="180" y="482.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="180" dy="0">darkos steer</tspan> <tspan x="180" dy="15.6">--pause | --resume | --halt</tspan></text>
+  </g>
+  <g id="shape_6">
+    <rect x="65" y="554" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="180" y="588.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="180" dy="0">darkos runs</tspan> <tspan x="180" dy="15.6">list runs and states</tspan></text>
+  </g>
+  <g id="shape_8">
+    <rect x="455" y="130" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="570" y="164.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="570" dy="0">events.jsonl</tspan> <tspan x="570" dy="15.6">seq, ts, kind, actor, payload</tspan></text>
+  </g>
+  <g id="shape_9">
+    <rect x="455" y="236" width="230" height="288" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="570" y="361.07" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="570" dy="0">steer.jsonl</tspan> <tspan x="570" dy="15.6">guide | constrain |</tspan> <tspan x="570" dy="15.6">pause | resume | halt</tspan> <tspan x="570" dy="15.6">(one line per steer)</tspan></text>
+  </g>
+  <g id="shape_10">
+    <rect x="455" y="554" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="570" y="580.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="570" dy="0">status.json</tspan> <tspan x="570" dy="15.6">running, then shipped | halted</tspan> <tspan x="570" dy="15.6">| failed | aborted</tspan></text>
+  </g>
+  <g id="shape_11">
+    <rect x="455" y="660" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="570" y="694.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="570" dy="0">REPORT.md</tspan> <tspan x="570" dy="15.6">written at the end</tspan></text>
+  </g>
+  <g id="shape_13">
+    <rect x="845" y="130" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="960" y="164.67" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="960" dy="0">Pipeline phases</tspan> <tspan x="960" dy="15.6">emit one event each</tspan></text>
+  </g>
+  <g id="shape_14">
+    <rect x="845" y="236" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="960" y="262.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="960" dy="0">Before each LLM call</tspan> <tspan x="960" dy="15.6">guidance appended as</tspan> <tspan x="960" dy="15.6">binding operator block</tspan></text>
+  </g>
+  <g id="shape_15">
+    <rect x="845" y="342" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="960" y="368.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="960" dy="0">Before each wave</tspan> <tspan x="960" dy="15.6">constraints folded into</tspan> <tspan x="960" dy="15.6">plan revision N+1</tspan></text>
+  </g>
+  <g id="shape_16">
+    <rect x="845" y="448" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="960" y="474.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="960" dy="0">At each safe point</tspan> <tspan x="960" dy="15.6">pause blocks, halt</tspan> <tspan x="960" dy="15.6">ends the run (exit 130)</tspan></text>
+  </g>
+  <g id="shape_17">
+    <rect x="845" y="554" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1" />
+    <text x="960" y="580.87" text-anchor="middle" fill="#000000" font-family="Arimo, 'Liberation Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="500"><tspan x="960" dy="0">Finish</tspan> <tspan x="960" dy="15.6">status, REPORT.md,</tspan> <tspan x="960" dy="15.6">exit code</tspan></text>
+  </g>
+</svg>

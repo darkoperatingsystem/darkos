@@ -1,0 +1,8 @@
+# Operational Roadmap: {{PROJECT_NAME}}
+
+## Active Milestone: M1 (Functional Baseline & Self-Verification)
+
+- [x] **Phase 1.1:** Repository scaffolding & directory topology.
+- [x] **Phase 1.2:** Functional Python package core & CLI entry points.
+- [x] **Phase 1.3:** Test suite baseline & 100% verification pass.
+- [ ] **Phase 1.4:** Extended capability implementations and ecosystem integration.

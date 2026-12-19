@@ -1,0 +1,56 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+
+<http://www.ontologyrepository.com/CommonCoreOntologies/QualityOntology> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ;
+    rdfs:label "Common Core Ontologies: Quality Ontology (QO)" ;
+    rdfs:comment "Normative CCO Module modeling qualities, defects, reliability attributes, and performance metrics." ;
+    owl:versionInfo "1.5" .
+
+cco:Quality a owl:Class ;
+    rdfs:subClassOf bfo:0000019 ;
+    rdfs:label "Quality" ;
+    rdfs:comment "A specifically dependent continuant that is directly perceptible or measurable." .
+
+cco:DefectQuality a owl:Class ;
+    rdfs:subClassOf cco:Quality ;
+    rdfs:label "Defect Quality" ;
+    rdfs:comment "A quality representing a departure of a quality from its intended or standard specification." .
+
+cco:SecurityPostureQuality a owl:Class ;
+    rdfs:subClassOf cco:Quality ;
+    rdfs:label "Security Posture Quality" ;
+    rdfs:comment "A quality reflecting the resilience of an artifact against unauthorized manipulation or penetration." .
+
+cco:ReliabilityQuality a owl:Class ;
+    rdfs:subClassOf cco:Quality ;
+    rdfs:label "Reliability Quality" ;
+    rdfs:comment "A quality measuring the consistency with which a system performs its required functions under stated conditions." .
+
+cco:CodeComplexityQuality a owl:Class ;
+    rdfs:subClassOf cco:Quality ;
+    rdfs:label "Code Complexity Quality" ;
+    rdfs:comment "A quality measuring the cognitive or structural complexity of code (e.g. cyclomatic complexity, LOC count)." .
+
+cco:PerformanceQuality a owl:Class ;
+    rdfs:subClassOf cco:Quality ;
+    rdfs:label "Performance Quality" ;
+    rdfs:comment "A quality quantifying execution duration, throughput, or resource consumption." .
+
+cco:has_quality a owl:ObjectProperty ;
+    rdfs:label "has_quality" ;
+    rdfs:domain bfo:0000004 ;
+    rdfs:range cco:Quality ;
+    rdfs:comment "Relates an independent continuant bearer to its inhering quality." ;
+    owl:inverseOf cco:quality_of .
+
+cco:quality_of a owl:ObjectProperty ;
+    rdfs:label "quality_of" ;
+    rdfs:domain cco:Quality ;
+    rdfs:range bfo:0000004 ;
+    rdfs:comment "Relates a quality to the bearer in which it inheres." ;
+    owl:inverseOf cco:has_quality .

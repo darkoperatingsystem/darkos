@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: darkos-system
+  labels:
+    control-plane: darkos-operator
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: darkos-operator
+  namespace: darkos-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: darkos-operator-role
+rules:
+  - apiGroups:
+      - darkos.io
+    resources:
+      - darkosworkspaces
+      - darkosworkspaces/status
+      - darkoswavetasks
+      - darkoswavetasks/status
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+  - apiGroups:
+      - ""
+    resources:
+      - pods
+      - events
+      - configmaps
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+  - apiGroups:
+      - batch
+    resources:
+      - jobs
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: darkos-operator-binding
+subjects:
+  - kind: ServiceAccount
+    name: darkos-operator
+    namespace: darkos-system
+roleRef:
+  kind: ClusterRole
+  name: darkos-operator-role
+  apiGroup: rbac.authorization.k8s.io

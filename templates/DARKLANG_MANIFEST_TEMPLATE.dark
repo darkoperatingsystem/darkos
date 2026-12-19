@@ -1,0 +1,60 @@
+// ==============================================================================
+// DarkLang Manifest Template: Autonomous Workflow Specification
+// Part of DarkOS Standard 30 (DarkLang & Execution IR)
+// ==============================================================================
+
+intent "AutonomousFeatureConstruction" {
+    epoch: "2026-Q3"
+    horizon: meso
+    tier: 10
+    author: "Dark Software Factory Swarm"
+
+    invariants {
+        assert no_absolute_paths
+        assert zero_destructive_mv
+        assert test_coverage >= 0.90
+        assert lateral_writes == blocked
+    }
+
+    target {
+        repo: "darkos://target/project"
+        branch: "feature/autonomous-core"
+    }
+}
+
+workflow "BuildAndVerify" {
+    gear: 2 // Bounded Autonomous
+    timeout: 3600
+
+    phase "Preparation" {
+        horizon: micro
+        step "CheckCleanTree" {
+            horizon: nano
+            git status --porcelain
+            verify "git.status == clean"
+        }
+    }
+
+    phase "Implementation" {
+        horizon: micro
+        step "CompileCore" {
+            horizon: nano
+            exec "cargo build --release"
+            verify "build.exit_code == 0"
+        }
+    }
+
+    phase "Verification" {
+        horizon: micro
+        step "ExecuteTests" {
+            horizon: nano
+            run "cargo test"
+            assert "tests.failed == 0"
+        }
+        step "AuditCompliance" {
+            horizon: nano
+            run "darkos audit"
+            assert "compliance.grade == A"
+        }
+    }
+}

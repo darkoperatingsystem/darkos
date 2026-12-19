@@ -1,0 +1,59 @@
+name: Feature request
+description: Propose a new capability or a change to existing behavior.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the problem before the solution. Larger changes are easier to review when the
+        design is agreed first. Security issues belong in private reporting: see SECURITY.md.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you file
+      options:
+        - label: I searched [existing issues](https://github.com/bsommers/darkos/issues) and found no duplicate.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do today, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What should DarkOS do? Show the command or interface you would expect, if you have one in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you use now, or other designs you rejected, and why.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI commands
+        - Make / build pipeline
+        - Plans and planning
+        - Language profiles
+        - Steering and observation
+        - Budgets and run reports
+        - Ontology and knowledge graph
+        - Installation and bootstrap
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to open a pull request for this, following CONTRIBUTING.md.

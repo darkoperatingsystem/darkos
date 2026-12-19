@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "project_name": "{{PROJECT_NAME}}",
+  "repository": "{{REPO_SLUG}}",
+  "last_updated": "{{TIMESTAMP_ISO}}",
+  "summary": {
+    "total_capabilities": 3,
+    "operational": 3,
+    "beta": 0,
+    "planned": 0,
+    "categories": [
+      "Command-Line Interface",
+      "Quality Gates & Verification"
+    ]
+  },
+  "quick_answers": {
+    "can_execute_cli": {
+      "supported": true,
+      "capability_id": "CAP-{{SLUG_UPPER}}-CLI",
+      "command": "python3 -m {{SLUG}}.cli",
+      "details": "Executes application commands via modular CLI entrypoint."
+    },
+    "can_run_tests": {
+      "supported": true,
+      "capability_id": "CAP-{{SLUG_UPPER}}-TEST",
+      "command": "uv run pytest test/ -v",
+      "details": "Executes self-contained test suite ensuring zero regressions."
+    },
+    "can_audit_compliance": {
+      "supported": true,
+      "capability_id": "CAP-{{SLUG_UPPER}}-COMPLIANCE",
+      "command": "./scripts/verify_factory_compliance.sh .",
+      "details": "Audits factory standards compliance across 11 gates."
+    }
+  },
+  "capabilities": [
+    {
+      "id": "CAP-{{SLUG_UPPER}}-CLI",
+      "name": "Modular Application CLI",
+      "category": "Command-Line Interface",
+      "status": "OPERATIONAL",
+      "description": "Executes sovereign node domain commands.",
+      "entrypoints": {
+        "cli": "python3 -m {{SLUG}}.cli",
+        "api": "{{SLUG}}.cli.main"
+      },
+      "inputs": ["CLI arguments"],
+      "outputs": ["Terminal stdout/stderr"],
+      "verification_command": "uv run pytest test/ -v",
+      "tags": ["cli", "entrypoint"]
+    },
+    {
+      "id": "CAP-{{SLUG_UPPER}}-TEST",
+      "name": "Sovereign Unit & Integration Test Suite",
+      "category": "Quality Gates & Verification",
+      "status": "OPERATIONAL",
+      "description": "Hermetic test suite guaranteeing code quality and contract adherence.",
+      "entrypoints": {
+        "cli": "uv run pytest test/ -v"
+      },
+      "inputs": ["test/"],
+      "outputs": ["Pytest execution report"],
+      "verification_command": "uv run pytest test/ -v",
+      "tags": ["test", "verification"]
+    },
+    {
+      "id": "CAP-{{SLUG_UPPER}}-COMPLIANCE",
+      "name": "Factory Architectural Compliance Linter",
+      "category": "Quality Gates & Verification",
+      "status": "OPERATIONAL",
+      "description": "Verifies 11 factory compliance gates and standards adherence.",
+      "entrypoints": {
+        "script": "./scripts/verify_factory_compliance.sh ."
+      },
+      "inputs": ["."],
+      "outputs": ["Compliance report Grade A"],
+      "verification_command": "./scripts/verify_factory_compliance.sh .",
+      "tags": ["compliance", "linter", "standards"]
+    }
+  ]
+}

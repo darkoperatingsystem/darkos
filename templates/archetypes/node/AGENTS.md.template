@@ -1,0 +1,73 @@
+# Universal Agent Operating Guide: {{PROJECT_NAME}}
+
+This repository is an autonomous sovereign node in the Dark Software Factory ecosystem (Tier {{STRATUM_TIER}}: {{STRATUM_NAME}}).
+It is **Agent Agnostic** and operates seamlessly with Google Antigravity (AGY), Claude Code, Cursor, Pi, OpenCode, OpenAI Codex, and any modern agentic coding assistant.
+
+---
+
+## 🎯 Universal Agent Principles
+
+1. **Persistent Context Assimilation ($< 30$s):**
+   Before initiating work, assimilate repository purpose and state from:
+   - `planning/INTENT.md` (Confirmed user intent & scope)
+   - `planning/PROJECT.md` (Domain invariants & requirements)
+   - `planning/ROADMAP.md` (Milestones & phase tracking)
+   - `planning/STATE.md` (Active blockers & next steps)
+   - `planning/codebase/` (System maps & conventions)
+
+2. **Spec-First, Code-Second:**
+   No multi-file feature or refactor without a written specification and threat model.
+
+3. **Mandatory 4-Tier Verification:**
+   Before claiming tasks complete or committing code:
+   - Unit & integration tests: `uv run pytest test/ -v`
+   - Factory compliance: `./scripts/verify_factory_compliance.sh .`
+
+4. **Zero-Warning & Type Safety Discipline:**
+   All code must compile cleanly with 0 warnings and pass static analysis.
+
+5. **Epistemic Humility & Evidence Before Assertions:**
+   Never make blind claims of task completion without terminal execution logs.
+
+6. **Pre-Commit Changelog & Documentation Sync (Standard 44):**
+   Update `docs/CHANGELOG.md` and inspect living documentation before committing any changes.
+
+7. **Continuous Capability Manifest Sync (Standard 45):**
+   Synchronize `docs/capabilities.json` and `docs/CAPABILITIES.md` upon any functionality delta.
+
+8. **Universal Fast Python Toolchain & uv Primacy (Standard 49):**
+   Prioritize Astral `uv` (`uv run pytest`, `uv venv`, `uv pip`) with seamless virtualenv fallback.
+
+---
+
+## 🛠️ Cross-Platform Execution Commands
+
+- **Linux / macOS / WSL:**
+  ```bash
+  # Verify changelog sync
+  darkos changelog verify
+
+  # Verify capabilities manifest
+  darkos capabilities --verify
+
+  # Execute test suite (prioritizing uv run)
+  uv run pytest test/ -v
+
+  # Check compliance
+  ./scripts/verify_factory_compliance.sh .
+
+  # Run CLI entrypoint
+  python3 -m {{SLUG}}.cli
+  ```
+
+- **Windows (PowerShell Placeholder):**
+  ```powershell
+  # PowerShell execution placeholder (WSL recommended)
+  uv run pytest test/
+  ```
+
+---
+
+## 🔄 Replicators & Replay Traces
+See `docs/REPLAY_PLAYBOOK.md` and `planning/replays/bootstrap_trace.json` for deterministic reproduction steps.
+

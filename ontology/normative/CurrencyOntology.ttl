@@ -1,0 +1,38 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+
+<http://www.ontologyrepository.com/CommonCoreOntologies/CurrencyOntology> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ;
+    rdfs:label "Common Core Ontologies: Currency & Cost Ontology (CurrO)" ;
+    rdfs:comment "Normative CCO Module modeling monetary cost, compute budgets, LLM token quotas, and financial constraints." ;
+    owl:versionInfo "1.5" .
+
+cco:Currency a owl:Class ;
+    rdfs:subClassOf bfo:0000031 ;
+    rdfs:label "Currency" ;
+    rdfs:comment "A standardized system of money or computational credit in common use." .
+
+cco:ResourceCost a owl:Class ;
+    rdfs:subClassOf bfo:0000019 ;
+    rdfs:label "Resource Cost" ;
+    rdfs:comment "A quality measuring the economic or computational expenditure required for an operation." .
+
+cco:TokenCost a owl:Class ;
+    rdfs:subClassOf cco:ResourceCost ;
+    rdfs:label "Token Cost" ;
+    rdfs:comment "A resource cost quantified by LLM input and output prompt tokens." .
+
+cco:ComputeTimeCost a owl:Class ;
+    rdfs:subClassOf cco:ResourceCost ;
+    rdfs:label "Compute Time Cost" ;
+    rdfs:comment "A resource cost quantified by CPU/GPU execution duration." .
+
+cco:has_cost a owl:ObjectProperty ;
+    rdfs:label "has_cost" ;
+    rdfs:domain bfo:0000015 ;
+    rdfs:range cco:ResourceCost ;
+    rdfs:comment "Relates a process or task execution to its consumed resource cost." .

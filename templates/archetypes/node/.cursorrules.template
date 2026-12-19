@@ -1,0 +1,14 @@
+# Cursor AI Rules: {{PROJECT_NAME}}
+# Compliant with Dark Software Factory Tenets & Standard 42 PTIA
+
+# 1. Directives & Context
+# Follow all guidelines in AGENTS.md and planning/STATE.md.
+# Assimilate repository context from planning/ directory before modifying code.
+
+# 2. Code Quality & Invariants
+# - Zero warnings, strict type hints, 100% passing tests.
+# - Spec-first, code-second: confirm intent in planning/INTENT.md before multi-file edits.
+# - Pre-commit changelog: update docs/CHANGELOG.md and living docs before committing (Standard 44).
+# - Run `uv run pytest test/ -v` and `./scripts/verify_factory_compliance.sh .` locally.
+# - Output pure, concise, production-ready code with zero conversational fluff.
+

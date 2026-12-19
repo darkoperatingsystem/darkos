@@ -1,0 +1,10 @@
+# Subsystem Architecture: {{PROJECT_NAME}}
+
+## 1. Core Modules
+- `src/{{SLUG}}/core.py`: Implements `NodeEngine` operational core.
+- `src/{{SLUG}}/cli.py`: Command-line interface and diagnostic entry point.
+- `src/{{SLUG}}/__init__.py`: Package export declarations and metadata.
+
+## 2. Invariants
+- Zero unhandled exceptions in `NodeEngine.health_check()`.
+- Deterministic response payloads.

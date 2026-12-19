@@ -1,0 +1,127 @@
+{
+  "version": "1.0.0",
+  "specification": "ISO/IEC 21838-2:2021 & CCO v1.5",
+  "total_modules": 12,
+  "modules": [
+    {
+      "name": "AgentOntology",
+      "file": "AgentOntology.ttl",
+      "iri": "http://www.ontologyrepository.com/CommonCoreOntologies/AgentOntology",
+      "sha256": "156229d5309380276632397c3ecd47a7b156fa1c3d587083372ca82fc23ede49",
+      "classes": 5,
+      "object_properties": 2,
+      "datatype_properties": 0,
+      "size_bytes": 2199
+    },
+    {
+      "name": "ArtifactOntology",
+      "file": "ArtifactOntology.ttl",
+      "iri": "http://www.ontologyrepository.com/CommonCoreOntologies/ArtifactOntology",
+      "sha256": "be07aba1c0afc3d2e755b36d6c8ecaa1ea85447e646adbdc7361c87d20b281b6",
+      "classes": 6,
+      "object_properties": 1,
+      "datatype_properties": 0,
+      "size_bytes": 2167
+    },
+    {
+      "name": "CurrencyOntology",
+      "file": "CurrencyOntology.ttl",
+      "iri": "http://www.ontologyrepository.com/CommonCoreOntologies/CurrencyOntology",
+      "sha256": "046a0bcc74c6a5d486f3acfe12a11b8465049007b01b988d71e84a8dec7a87e5",
+      "classes": 4,
+      "object_properties": 1,
+      "datatype_properties": 0,
+      "size_bytes": 1707
+    },
+    {
+      "name": "EventOntology",
+      "file": "EventOntology.ttl",
+      "iri": "http://www.ontologyrepository.com/CommonCoreOntologies/EventOntology",
+      "sha256": "015e639b30e65d8ebfb19224223887c31dd416c0e8148832d23729b0e5bc5b5f",
+      "classes": 6,
+      "object_properties": 4,
+      "datatype_properties": 0,
+      "size_bytes": 2855
+    },
+    {
+      "name": "ExtendedRelationOntology",
+      "file": "ExtendedRelationOntology.ttl",
+      "iri": "http://www.ontologyrepository.com/CommonCoreOntologies/ExtendedRelationOntology",
+      "sha256": "5a68754eefec1e928a29d57160b2abda9f226209e22400ccf2b2b3801abf7959",
+      "classes": 0,
+      "object_properties": 6,
+      "datatype_properties": 0,
+      "size_bytes": 2285
+    },
+    {
+      "name": "GeospatialOntology",
+      "file": "GeospatialOntology.ttl",
+      "iri": "http://www.ontologyrepository.com/CommonCoreOntologies/GeospatialOntology",
+      "sha256": "da6c76b2bbfdfc527d0894b90a6e104197cb6075f70414675d361cf900a222b4",
+      "classes": 3,
+      "object_properties": 1,
+      "datatype_properties": 0,
+      "size_bytes": 1533
+    },
+    {
+      "name": "InformationEntityOntology",
+      "file": "InformationEntityOntology.ttl",
+      "iri": "http://www.ontologyrepository.com/CommonCoreOntologies/InformationEntityOntology",
+      "sha256": "90bb61bfc3832ccc08071fd67040e1987ad6dd27f57e99940e13b8eb7f80b976",
+      "classes": 7,
+      "object_properties": 4,
+      "datatype_properties": 0,
+      "size_bytes": 3680
+    },
+    {
+      "name": "MidLevelOntology",
+      "file": "MidLevelOntology.ttl",
+      "iri": "http://www.ontologyrepository.com/CommonCoreOntologies/MidLevelOntology",
+      "sha256": "da8011b70bbe453d537f3cd21fdf6567e9a72a0f193edee0d05b01927e6ee3dd",
+      "classes": 2,
+      "object_properties": 0,
+      "datatype_properties": 0,
+      "size_bytes": 2139
+    },
+    {
+      "name": "QualityOntology",
+      "file": "QualityOntology.ttl",
+      "iri": "http://www.ontologyrepository.com/CommonCoreOntologies/QualityOntology",
+      "sha256": "9e5bead22fa4d88806bcc8d24fcec320b069ec4cc7ea9bd3b13d9d20c4e11460",
+      "classes": 6,
+      "object_properties": 2,
+      "datatype_properties": 0,
+      "size_bytes": 2544
+    },
+    {
+      "name": "TemporalOntology",
+      "file": "TemporalOntology.ttl",
+      "iri": "http://www.ontologyrepository.com/CommonCoreOntologies/TemporalOntology",
+      "sha256": "7957714faccb03b6daa6e7f164eb0e92061eafda209011d1657ea4681c4a5542",
+      "classes": 2,
+      "object_properties": 1,
+      "datatype_properties": 0,
+      "size_bytes": 1337
+    },
+    {
+      "name": "UnitsOfMeasureOntology",
+      "file": "UnitsOfMeasureOntology.ttl",
+      "iri": "http://www.ontologyrepository.com/CommonCoreOntologies/UnitsOfMeasureOntology",
+      "sha256": "25ced66b75bf22d1dd21ccf88719ca6abcd1cd685078eb92db7e51b826db1b91",
+      "classes": 4,
+      "object_properties": 1,
+      "datatype_properties": 0,
+      "size_bytes": 1781
+    },
+    {
+      "name": "bfo_2020",
+      "file": "bfo_2020.ttl",
+      "iri": "http://purl.obolibrary.org/obo/bfo.owl",
+      "sha256": "7fd4160933195b7ce4afedd7392d0a5340abec6b277f2d71685cc6e5b6c1662d",
+      "classes": 16,
+      "object_properties": 4,
+      "datatype_properties": 0,
+      "size_bytes": 5589
+    }
+  ]
+}

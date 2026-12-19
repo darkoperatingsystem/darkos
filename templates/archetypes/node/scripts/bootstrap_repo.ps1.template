@@ -1,0 +1,27 @@
+# ==============================================================================
+# bootstrap_repo.ps1
+# Universal Dark Software Factory Operational Bootstrapper (PowerShell Placeholder)
+# Compliant with Standard 26 (Operational Bootstrap) & Standard 42 (PTIA).
+# ==============================================================================
+# NOTE: Windows Native is currently out of scope.
+# For Windows environments, running under Windows Subsystem for Linux (WSL)
+# using ./scripts/bootstrap_repo.sh or 'darkos init' is standard and recommended.
+# ==============================================================================
+
+param (
+    [string]$TargetPath = ".",
+    [string]$ProjectName = "{{PROJECT_NAME}}",
+    [int]$Tier = {{STRATUM_TIER}},
+    [string]$Executor = "{{EXECUTOR}}"
+)
+
+Write-Host "🚀 [DarkOS] Bootstrapping Factory Node: $ProjectName (PowerShell Placeholder)" -ForegroundColor Cyan
+Write-Host "  • Target Path  : $TargetPath"
+Write-Host "  • Poset Tier   : $Tier"
+Write-Host "  • Recommendation: Execute under WSL or Linux container for full compliance."
+
+if (Get-Command darkos -ErrorAction SilentlyContinue) {
+    darkos init $TargetPath --name $ProjectName --tier $Tier --executor $Executor
+} else {
+    python -m darkos.cli init $TargetPath --name $ProjectName --tier $Tier --executor $Executor
+}

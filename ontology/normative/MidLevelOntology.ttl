@@ -1,0 +1,32 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+
+<http://www.ontologyrepository.com/CommonCoreOntologies/MidLevelOntology> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/AgentOntology> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/InformationEntityOntology> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/ArtifactOntology> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/QualityOntology> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/EventOntology> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/TemporalOntology> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/GeospatialOntology> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/UnitsOfMeasureOntology> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/CurrencyOntology> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/ExtendedRelationOntology> ;
+    rdfs:label "Common Core Ontologies: Mid-Level Master Suite (MLO)" ;
+    rdfs:comment "Normative CCO Module unifying the 11 Common Core Ontologies into an integrated mid-level semantic substrate." ;
+    owl:versionInfo "1.5" .
+
+cco:SystemOfSystems a owl:Class ;
+    rdfs:subClassOf cco:Artifact ;
+    rdfs:label "System of Systems" ;
+    rdfs:comment "An aggregate of interacting autonomous systems collaborating towards collective objectives." .
+
+cco:AutonomousSoftwareFactory a owl:Class ;
+    rdfs:subClassOf cco:SystemOfSystems ;
+    rdfs:label "Autonomous Software Factory" ;
+    rdfs:comment "A closed-loop automated system capable of end-to-end software synthesis, verification, and deployment." .

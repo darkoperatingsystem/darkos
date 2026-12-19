@@ -1,0 +1,87 @@
+name: Bug report
+description: Something DarkOS does wrong, with steps to reproduce.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. **Do not report security vulnerabilities here.**
+        Use private reporting instead: [SECURITY.md](https://github.com/bsommers/darkos/blob/main/SECURITY.md).
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you file
+      options:
+        - label: I searched [existing issues](https://github.com/bsommers/darkos/issues) and found no duplicate.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One sentence describing the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands, in order. Use a minimal project if you can.
+      placeholder: |
+        1. uv run darkos ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the exit code and the relevant output.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: DarkOS version or commit
+      placeholder: "for example v3.0.0 or the output of git rev-parse --short HEAD"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you run DarkOS
+      options:
+        - From a source checkout with uv
+        - Installed package
+        - Container or appliance image
+        - Other (describe in the steps)
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Python
+      placeholder: "for example Ubuntu 24.04, Python 3.12"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and output
+      description: |
+        Paste the relevant output. **Remove secrets first**: API keys, tokens, passwords, private keys,
+        and personal or machine-specific paths.
+      render: shell
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that might help, such as a recent change or a workaround you found.

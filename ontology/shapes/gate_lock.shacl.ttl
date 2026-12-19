@@ -1,0 +1,88 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dsfo: <https://darkos.org/ontology/dsfo#> .
+
+<https://darkos.org/ontology/shapes/gate_lock> a owl:Ontology ;
+    rdfs:label "DSF-O Immutable Gate Lock and Evolution Proposal SHACL Shapes" ;
+    rdfs:comment "Normative SHACL constraints validating Milestone 68 ImmutableGateLock and EvolutionProposal artifacts." ;
+    owl:versionInfo "1.0.0" .
+
+dsfo:ImmutableGateLockShape a sh:NodeShape ;
+    sh:targetClass dsfo:ImmutableGateLock ;
+    rdfs:label "Immutable Gate Lock Shape" ;
+    sh:property [
+        sh:path dsfo:manifestSha256 ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[0-9a-fA-F]{64}$" ;
+        sh:message "ImmutableGateLock MUST declare a 64-hex SHA-256 manifest digest." ;
+    ] ;
+    sh:property [
+        sh:path dsfo:repoRoot ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 1 ;
+        sh:message "ImmutableGateLock MUST specify a non-empty repository root." ;
+    ] ;
+    sh:property [
+        sh:path dsfo:capturedAt ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ImmutableGateLock MUST record an ISO-8601 capture timestamp." ;
+    ] ;
+    sh:property [
+        sh:path dsfo:lockedPathCount ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:minInclusive 1 ;
+        sh:message "ImmutableGateLock MUST seal at least one immutable gate path." ;
+    ] .
+
+dsfo:EvolutionProposalShape a sh:NodeShape ;
+    sh:targetClass dsfo:EvolutionProposal ;
+    rdfs:label "Evolution Proposal Shape" ;
+    sh:property [
+        sh:path dsfo:proposalId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 1 ;
+        sh:message "EvolutionProposal MUST specify a deterministic non-empty proposalId." ;
+    ] ;
+    sh:property [
+        sh:path dsfo:proposalKind ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "ontology_class" "ontology_property" "standard_amendment" "skill_seed" ) ;
+        sh:message "EvolutionProposal MUST use a canonical proposalKind." ;
+    ] ;
+    sh:property [
+        sh:path dsfo:targetPath ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 1 ;
+        sh:message "EvolutionProposal MUST declare its target artifact path." ;
+    ] ;
+    sh:property [
+        sh:path dsfo:proposalStatus ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "proposed" "validated" "applied" "rejected" ) ;
+        sh:message "EvolutionProposal MUST have a valid lifecycle status." ;
+    ] ;
+    sh:property [
+        sh:path dsfo:rationale ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "EvolutionProposal MUST include an empirical rationale." ;
+    ] .

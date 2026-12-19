@@ -1,0 +1,6 @@
+# System Integrations: {{PROJECT_NAME}}
+
+## Upstream & Downstream Contracts
+- **Stratum Authority:** Tier {{STRATUM_TIER}} ({{STRATUM_NAME}}).
+- **CRMA Boundary:** Standard 31 sovereign node boundary.
+- **Fleet Sync:** `darkos fleet sync` compatible.

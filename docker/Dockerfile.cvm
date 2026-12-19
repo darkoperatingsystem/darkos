@@ -1,0 +1,41 @@
+# DarkOS Container Virtualization Sandbox (CVM) Image
+# Base: python:3.11-slim
+# Purpose: Isolated, hermetic execution sandbox for Dark Factory verification & test suites
+
+FROM python:3.11-slim
+
+# Non-interactive and unbuffered environment configuration
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOME=/tmp \
+    TMPDIR=/tmp
+
+# Install essential build and runtime packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    git \
+    coreutils \
+    ca-certificates \
+    curl \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Pre-install Astral uv, standard testing, and linting tooling (Standard 49 / Tenet 48)
+RUN pip install --no-cache-dir \
+    "uv>=0.4.0" \
+    "pytest>=8.0.0" \
+    "pytest-asyncio>=0.23.0" \
+    "flake8>=7.0.0" \
+    "mypy>=1.8.0" \
+    "black>=24.0.0"
+
+# Create standard unprivileged user and group for non-root execution
+RUN groupadd -g 1000 darkos && \
+    useradd -u 1000 -g darkos -m -s /bin/bash darkos
+
+# Set workspace directory
+WORKDIR /workspace
+
+# Default entry command
+CMD ["pytest", "-v"]

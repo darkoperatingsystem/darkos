@@ -1,0 +1,719 @@
+{
+  "$schema": "./model.schema.json",
+  "name": "DarkOS",
+  "version": 1,
+  "note": "C4 model of DarkOS. status: running = implemented and exercised by tests; specified = documented, not exercised against the real system. Diagrams in docs/diagrams/architecture mirror this model.",
+  "elements": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "level": "context",
+      "kind": "person",
+      "status": "running",
+      "description": "Writes INTENT.md, runs darkos, steers, approves the merge."
+    },
+    {
+      "id": "operator",
+      "name": "Operator",
+      "level": "context",
+      "kind": "person",
+      "status": "running",
+      "description": "Runs darkosd and the Kubernetes operator."
+    },
+    {
+      "id": "darkos",
+      "name": "DarkOS",
+      "level": "context",
+      "kind": "software_system",
+      "status": "running",
+      "description": "Spec-to-ship software factory: CLI, library and daemon.",
+      "path": "src/darkos"
+    },
+    {
+      "id": "llm",
+      "name": "LLM provider or coding agent",
+      "level": "context",
+      "kind": "external_system",
+      "status": "running",
+      "description": "Receives prompts, returns plans, code and tests."
+    },
+    {
+      "id": "target_repo",
+      "name": "Target project (git)",
+      "level": "context",
+      "kind": "external_system",
+      "status": "running",
+      "description": "Git repository that receives worktrees and a factory/* branch."
+    },
+    {
+      "id": "container_runtime",
+      "name": "Container runtime (docker or podman)",
+      "level": "context",
+      "kind": "external_system",
+      "status": "running",
+      "description": "Sandbox for every command."
+    },
+    {
+      "id": "darklang_verifier",
+      "name": "DarkLang verifier (SMT)",
+      "level": "context",
+      "kind": "external_system",
+      "status": "running",
+      "description": "Checks the spec's formal assertions.",
+      "path": "src/darklang"
+    },
+    {
+      "id": "ci_signer",
+      "name": "CI receipt signer",
+      "level": "context",
+      "kind": "external_system",
+      "status": "running",
+      "description": "Dedicated OS user with an SSH signing key; signs the tested tree."
+    },
+    {
+      "id": "k8s",
+      "name": "Kubernetes cluster",
+      "level": "context",
+      "kind": "external_system",
+      "status": "specified",
+      "description": "Hosts DarkOSWorkspace and DarkOSWaveTask resources (mock-tested only)."
+    },
+    {
+      "id": "cli",
+      "name": "CLI",
+      "level": "container",
+      "kind": "container",
+      "status": "running",
+      "description": "cli.py and commands/: argparse front end, CommandRegistry, 57 verbs.",
+      "path": "src/darkos/commands",
+      "parent": "darkos"
+    },
+    {
+      "id": "make",
+      "name": "Make front end",
+      "level": "container",
+      "kind": "container",
+      "status": "running",
+      "description": "Draft, review, seal, preflight, scaffold, run, report.",
+      "path": "src/darkos/make",
+      "parent": "darkos"
+    },
+    {
+      "id": "engine",
+      "name": "Engine (control/)",
+      "level": "container",
+      "kind": "container",
+      "status": "running",
+      "description": "ShipPipeline, spec gate, planner, test synthesizer, worktree swarm, release packager, control layer.",
+      "path": "src/darkos/control",
+      "parent": "darkos"
+    },
+    {
+      "id": "langs",
+      "name": "Language profiles",
+      "level": "container",
+      "kind": "container",
+      "status": "running",
+      "description": "Per-language test, build and sandbox settings. python and rust available.",
+      "path": "src/darkos/langs",
+      "parent": "darkos"
+    },
+    {
+      "id": "isolation",
+      "name": "Isolation",
+      "level": "container",
+      "kind": "container",
+      "status": "running",
+      "description": "Executors: subprocess, docker/cvm, kvm.",
+      "path": "src/darkos/isolation",
+      "parent": "darkos"
+    },
+    {
+      "id": "steer",
+      "name": "Steering",
+      "level": "container",
+      "kind": "container",
+      "status": "running",
+      "description": "Run directory, events.jsonl and steer.jsonl.",
+      "path": "src/darkos/steer",
+      "parent": "darkos"
+    },
+    {
+      "id": "evolve",
+      "name": "Evolve",
+      "level": "container",
+      "kind": "container",
+      "status": "running",
+      "description": "Gate lock, self-modification guard, CI receipts, policy adaptation.",
+      "path": "src/darkos/evolve",
+      "parent": "darkos"
+    },
+    {
+      "id": "daemon",
+      "name": "Daemon",
+      "level": "container",
+      "kind": "container",
+      "status": "running",
+      "description": "darkosd (IPC, health, systemd) and the Kubernetes operator.",
+      "path": "src/darkos/daemon",
+      "parent": "darkos"
+    },
+    {
+      "id": "libraries",
+      "name": "Libraries",
+      "level": "container",
+      "kind": "container",
+      "status": "running",
+      "description": "ontology, crypto, supplychain, telemetry, mesh, consensus, lang, ingest, substrates, agents.",
+      "path": "src/darkos/ontology",
+      "parent": "darkos"
+    },
+    {
+      "id": "state",
+      "name": "State on disk",
+      "level": "container",
+      "kind": "container",
+      "status": "running",
+      "description": "Run directories, planning files, artifacts; DarkOS has no database.",
+      "parent": "darkos"
+    },
+    {
+      "id": "images",
+      "name": "Sandbox images",
+      "level": "container",
+      "kind": "container",
+      "status": "running",
+      "description": "darkos/cvm and darkos/cvm-rust.",
+      "path": "docker",
+      "parent": "darkos"
+    },
+    {
+      "id": "spec_gate",
+      "name": "SpecGate",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Ambiguity score and SMT verification.",
+      "path": "src/darkos/control/spec_gate.py",
+      "parent": "engine"
+    },
+    {
+      "id": "planner",
+      "name": "PlannerNode",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "TaskDAG with disjoint waves and spec hash.",
+      "path": "src/darkos/control/planner_dag.py",
+      "parent": "engine"
+    },
+    {
+      "id": "test_synth",
+      "name": "SpecTestSynthesizer",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Acceptance tests, red baseline, sha256 lock.",
+      "path": "src/darkos/control/test_synth.py",
+      "parent": "engine"
+    },
+    {
+      "id": "swarm",
+      "name": "WorktreeSwarmRunner",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "One worktree per task, filtered writes, 250 LOC cap.",
+      "path": "src/darkos/control/worktree_swarm.py",
+      "parent": "engine"
+    },
+    {
+      "id": "merger",
+      "name": "WorktreeMerger",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "No-ff merge, lock verification, reset on mismatch.",
+      "path": "src/darkos/control/worktree_merge.py",
+      "parent": "engine"
+    },
+    {
+      "id": "packager",
+      "name": "ReleasePackager",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "SBOM, release.sig, compliance gate, commit.",
+      "path": "src/darkos/control/release_packager.py",
+      "parent": "engine"
+    },
+    {
+      "id": "ship_pipeline",
+      "name": "ShipPipeline",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Runs phases 1 to 5 and the wave loop.",
+      "path": "src/darkos/control/ship_pipeline.py",
+      "parent": "engine"
+    },
+    {
+      "id": "plan_amend",
+      "name": "PlanAmender",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Bounded plan patches and the breach ladder.",
+      "path": "src/darkos/control/plan_amend.py",
+      "parent": "engine"
+    },
+    {
+      "id": "plan_steer",
+      "name": "PlanSteering",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Folds constrain steers into plan rev N+1.",
+      "path": "src/darkos/control/plan_steer.py",
+      "parent": "engine"
+    },
+    {
+      "id": "plan_slices",
+      "name": "plan_slices",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Per-REQ test selectors and commit trailers.",
+      "path": "src/darkos/control/plan_slices.py",
+      "parent": "engine"
+    },
+    {
+      "id": "budget",
+      "name": "BudgetTracker",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Tokens, seconds, calls.",
+      "path": "src/darkos/control/budget.py",
+      "parent": "engine"
+    },
+    {
+      "id": "run_budget",
+      "name": "RunBudget",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Budget tree with reserve and child.",
+      "path": "src/darkos/control/run_budget.py",
+      "parent": "engine"
+    },
+    {
+      "id": "alignment",
+      "name": "PipelineAlignment",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Wires the red thread into the pipeline (opt-in).",
+      "path": "src/darkos/control/alignment_wiring.py",
+      "parent": "engine"
+    },
+    {
+      "id": "anchor",
+      "name": "Intent anchor",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Frozen REQ and non-goal list with sha256.",
+      "path": "src/darkos/control/intent_anchor.py",
+      "parent": "engine"
+    },
+    {
+      "id": "ledger",
+      "name": "RedThreadLedger",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Hash-chained JSONL ledger.",
+      "path": "src/darkos/control/red_thread.py",
+      "parent": "engine"
+    },
+    {
+      "id": "sentinel",
+      "name": "TrajectorySentinel",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Six weighted drift signals.",
+      "path": "src/darkos/control/trajectory.py",
+      "parent": "engine"
+    },
+    {
+      "id": "reconciler",
+      "name": "BoundedPosetReconciler",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Bounded downward reconciliation.",
+      "path": "src/darkos/control/poset_reconciler.py",
+      "parent": "engine"
+    },
+    {
+      "id": "machinery",
+      "name": "FactoryMachinery",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Legacy repair loop (roles and state graph).",
+      "path": "src/darkos/control/machinery.py",
+      "parent": "engine"
+    },
+    {
+      "id": "gate_lock",
+      "name": "ImmutableGateLock",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "sha256 of gate files, optional HMAC seal.",
+      "path": "src/darkos/evolve/gate_lock.py",
+      "parent": "evolve"
+    },
+    {
+      "id": "self_mod_guard",
+      "name": "SelfModificationGuard",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Rejects plans, writes and branch diffs that touch gate files.",
+      "path": "src/darkos/evolve/self_mod_guard.py",
+      "parent": "evolve"
+    },
+    {
+      "id": "ci_receipt",
+      "name": "CI receipts",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "ssh-keygen signed receipts checked at approve.",
+      "path": "src/darkos/evolve/ci_receipt.py",
+      "parent": "evolve"
+    },
+    {
+      "id": "approve",
+      "name": "darkos approve",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "The only path onto main.",
+      "path": "src/darkos/commands/approve.py",
+      "parent": "cli"
+    },
+    {
+      "id": "cvm_executor",
+      "name": "CVMExecutor",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Hardened docker or podman executor.",
+      "path": "src/darkos/isolation/cvm.py",
+      "parent": "isolation"
+    },
+    {
+      "id": "subprocess_executor",
+      "name": "SubprocessExecutor",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Host executor, no shell, process-group kill.",
+      "path": "src/darkos/isolation/executor.py",
+      "parent": "isolation"
+    },
+    {
+      "id": "command_policy",
+      "name": "command_policy",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Program allowlist and pytest option denylist.",
+      "path": "src/darkos/control/command_policy.py",
+      "parent": "isolation"
+    },
+    {
+      "id": "ipc_server",
+      "name": "IPC server",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Unix socket, 0600, SO_PEERCRED, length-prefixed JSON.",
+      "path": "src/darkos/daemon/ipc_server.py",
+      "parent": "daemon"
+    },
+    {
+      "id": "health",
+      "name": "Health server",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "/healthz, /readyz, /statusz on loopback.",
+      "path": "src/darkos/daemon/health.py",
+      "parent": "daemon"
+    },
+    {
+      "id": "k8s_operator",
+      "name": "Kubernetes operator",
+      "level": "component",
+      "kind": "component",
+      "status": "running",
+      "description": "Controller for DarkOSWorkspace and DarkOSWaveTask.",
+      "path": "src/darkos/daemon/k8s_operator_daemon.py",
+      "parent": "daemon"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "developer",
+      "target": "darkos",
+      "description": "Runs make, build, watch, steer, approve.",
+      "status": "running"
+    },
+    {
+      "source": "operator",
+      "target": "k8s",
+      "description": "Applies manifests.",
+      "status": "specified"
+    },
+    {
+      "source": "k8s",
+      "target": "darkos",
+      "description": "Reconciled by darkos-operator.",
+      "status": "specified"
+    },
+    {
+      "source": "darkos",
+      "target": "llm",
+      "description": "Sends prompts, receives replies.",
+      "status": "running"
+    },
+    {
+      "source": "darkos",
+      "target": "target_repo",
+      "description": "Creates worktrees, merges, commits.",
+      "status": "running"
+    },
+    {
+      "source": "darkos",
+      "target": "container_runtime",
+      "description": "Runs commands in sandboxes.",
+      "status": "running"
+    },
+    {
+      "source": "darkos",
+      "target": "darklang_verifier",
+      "description": "Verifies the spec.",
+      "status": "running"
+    },
+    {
+      "source": "ci_signer",
+      "target": "darkos",
+      "description": "Receipt verified at approve.",
+      "status": "running"
+    },
+    {
+      "source": "developer",
+      "target": "cli",
+      "description": "Invokes.",
+      "status": "running"
+    },
+    {
+      "source": "cli",
+      "target": "make",
+      "description": "Runs make and build.",
+      "status": "running"
+    },
+    {
+      "source": "make",
+      "target": "engine",
+      "description": "Calls run_pipeline.",
+      "status": "running"
+    },
+    {
+      "source": "engine",
+      "target": "langs",
+      "description": "Looks up the profile.",
+      "status": "running"
+    },
+    {
+      "source": "engine",
+      "target": "isolation",
+      "description": "Runs every command.",
+      "status": "running"
+    },
+    {
+      "source": "engine",
+      "target": "steer",
+      "description": "Emits events, polls steers.",
+      "status": "running"
+    },
+    {
+      "source": "engine",
+      "target": "evolve",
+      "description": "Gate lock and self-mod guard.",
+      "status": "running"
+    },
+    {
+      "source": "engine",
+      "target": "libraries",
+      "description": "Uses ontology, supplychain, telemetry.",
+      "status": "running"
+    },
+    {
+      "source": "steer",
+      "target": "state",
+      "description": "Appends run files.",
+      "status": "running"
+    },
+    {
+      "source": "isolation",
+      "target": "images",
+      "description": "Runs docker.",
+      "status": "running"
+    },
+    {
+      "source": "cli",
+      "target": "daemon",
+      "description": "Status over IPC.",
+      "status": "running"
+    },
+    {
+      "source": "ship_pipeline",
+      "target": "spec_gate",
+      "description": "Phase 1.",
+      "status": "running"
+    },
+    {
+      "source": "ship_pipeline",
+      "target": "planner",
+      "description": "Phase 2.",
+      "status": "running"
+    },
+    {
+      "source": "ship_pipeline",
+      "target": "test_synth",
+      "description": "Phase 3.",
+      "status": "running"
+    },
+    {
+      "source": "ship_pipeline",
+      "target": "swarm",
+      "description": "Phase 4.",
+      "status": "running"
+    },
+    {
+      "source": "swarm",
+      "target": "merger",
+      "description": "Merges green tasks.",
+      "status": "running"
+    },
+    {
+      "source": "ship_pipeline",
+      "target": "packager",
+      "description": "Phase 5.",
+      "status": "running"
+    },
+    {
+      "source": "ship_pipeline",
+      "target": "plan_amend",
+      "description": "Amends the plan on dependency_discovered.",
+      "status": "running"
+    },
+    {
+      "source": "plan_steer",
+      "target": "plan_amend",
+      "description": "Constraints become rev N+1.",
+      "status": "running"
+    },
+    {
+      "source": "ship_pipeline",
+      "target": "budget",
+      "description": "Budget gate between phases.",
+      "status": "running"
+    },
+    {
+      "source": "budget",
+      "target": "run_budget",
+      "description": "Root and children.",
+      "status": "running"
+    },
+    {
+      "source": "ship_pipeline",
+      "target": "alignment",
+      "description": "Records stages.",
+      "status": "running"
+    },
+    {
+      "source": "alignment",
+      "target": "anchor",
+      "description": "Loads.",
+      "status": "running"
+    },
+    {
+      "source": "alignment",
+      "target": "ledger",
+      "description": "Appends.",
+      "status": "running"
+    },
+    {
+      "source": "sentinel",
+      "target": "ledger",
+      "description": "Verdicts.",
+      "status": "running"
+    },
+    {
+      "source": "reconciler",
+      "target": "ledger",
+      "description": "Records repairs.",
+      "status": "running"
+    },
+    {
+      "source": "ship_pipeline",
+      "target": "gate_lock",
+      "description": "Captures and verifies.",
+      "status": "running"
+    },
+    {
+      "source": "gate_lock",
+      "target": "self_mod_guard",
+      "description": "Shares immutable path rules.",
+      "status": "running"
+    },
+    {
+      "source": "approve",
+      "target": "self_mod_guard",
+      "description": "Audits branch diff (DarkOS target).",
+      "status": "running"
+    },
+    {
+      "source": "approve",
+      "target": "ci_receipt",
+      "description": "Checks receipt.",
+      "status": "running"
+    },
+    {
+      "source": "swarm",
+      "target": "cvm_executor",
+      "description": "Runs worker commands.",
+      "status": "running"
+    },
+    {
+      "source": "cvm_executor",
+      "target": "command_policy",
+      "description": "Parses commands.",
+      "status": "running"
+    },
+    {
+      "source": "ipc_server",
+      "target": "health",
+      "description": "Same daemon process.",
+      "status": "running"
+    }
+  ]
+}

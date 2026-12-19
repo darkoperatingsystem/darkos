@@ -1,0 +1,48 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+
+<http://www.ontologyrepository.com/CommonCoreOntologies/ArtifactOntology> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ;
+    rdfs:label "Common Core Ontologies: Artifact Ontology (AO)" ;
+    rdfs:comment "Normative CCO Module modeling physical and digital artifacts, hardware appliances, machines, and tools." ;
+    owl:versionInfo "1.5" .
+
+cco:Artifact a owl:Class ;
+    rdfs:subClassOf bfo:0000040 ;
+    rdfs:label "Artifact" ;
+    rdfs:comment "A Material Entity designed, produced, or intentionally modified to realize some function." .
+
+cco:ArtifactFunction a owl:Class ;
+    rdfs:subClassOf bfo:0000016 ;
+    rdfs:label "Artifact Function" ;
+    rdfs:comment "A disposition of an artifact designed to be realized in purposeful processes." .
+
+cco:ComputingDevice a owl:Class ;
+    rdfs:subClassOf cco:Artifact ;
+    rdfs:label "Computing Device" ;
+    rdfs:comment "An artifact designed to perform automated electronic information processing." .
+
+cco:StorageMedium a owl:Class ;
+    rdfs:subClassOf cco:Artifact ;
+    rdfs:label "Storage Medium" ;
+    rdfs:comment "An artifact designed to persistently store digital information." .
+
+cco:VirtualMachine a owl:Class ;
+    rdfs:subClassOf cco:Artifact ;
+    rdfs:label "Virtual Machine" ;
+    rdfs:comment "A software emulation of a computer system providing hardware virtualization (e.g. KVM appliance, CVM sandbox)." .
+
+cco:SoftwareSystem a owl:Class ;
+    rdfs:subClassOf cco:Artifact ;
+    rdfs:label "Software System" ;
+    rdfs:comment "An engineered collection of software programs, configuration files, and documentation." .
+
+cco:has_function a owl:ObjectProperty ;
+    rdfs:label "has_function" ;
+    rdfs:domain cco:Artifact ;
+    rdfs:range cco:ArtifactFunction ;
+    rdfs:comment "Relates an artifact to its designed function." .

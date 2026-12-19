@@ -1,0 +1,23 @@
+# Reviewed findings of scripts/release/scan_sensitive.py (2026-12-19).
+# RULE_GLOB  PATH_GLOB  [--match REGEX]  # reason
+
+# Published contact address for conduct reports, security reports and the public commit author
+I001  CODE_OF_CONDUCT.md                    --match 'bil@bilism\.org'  # public contact
+I001  SECURITY.md                           --match 'bil@bilism\.org'  # public contact
+I001  docs/release/RELEASE-PLAN.md          --match 'bil@bilism\.org'  # public contact
+I001  scripts/release/export_public.py      --match 'bil@bilism\.org'  # usage example
+
+# darkos's own bot commit identities
+I001  src/darkos/*                          --match '@(factory\.ai|darkos\.local)'  # bot identity, not a person
+I001  test/*                                --match '@(factory\.ai|darkos\.local|factory\.local|swarm\.ai|e\.com)'  # fixture identities
+
+# The carrier-grade NAT range is in the SSRF denylist and its test, not a real host
+H001  src/darkos/control/registry_net.py                      # denylist range
+H001  test/test_registry_client_security.py                   # denylist test
+
+# Regexes that detect home paths
+P001  src/darkos/assimilate/quarantine.py   --match 'home'     # detection regex
+P00*  standards/22_STRICT_RELATIVE_PATHING_AND_PORTABILITY.md  --line 52  # grep pattern in the standard
+
+# cargo-deny advisory output (RustSec advisory records; no paths or hosts)
+F003  docs/release/sbom/scans/cargo-deny-advisories.jsonl     # SBOM scan evidence

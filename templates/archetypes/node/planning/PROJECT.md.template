@@ -1,0 +1,13 @@
+# Project Governance & Architecture: {{PROJECT_NAME}}
+
+## 1. 🎯 Purpose & Scope
+- **Project Name:** {{PROJECT_NAME}}
+- **Package Slug:** `{{SLUG}}`
+- **Poset Stratum Tier:** Tier {{STRATUM_TIER}} ({{STRATUM_NAME}})
+- **Description:** {{PROJECT_DESC}}
+
+## 2. 🏛️ Architectural Invariants
+- **Hermetic Sandbox Execution:** Isolation engine defaults to {{EXECUTOR}}.
+- **Standard 22 Strict Relative Pathing:** All documentation and links resolve relatively.
+- **Standard 31 Sovereign Node Independence:** Fully executable without active central daemons.
+- **Continuous Compliance:** Grade A compliance verified on all commit boundaries.

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://darkos.org/schemas/darkos-capability-v2.json",
+  "title": "DarkOS Capability Manifest Schema v2",
+  "description": "Standardized schema for machine-processable repository capability self-description (Standard 43 / Standard 48).",
+  "type": "object",
+  "required": [
+    "$schema",
+    "repository",
+    "stratum",
+    "version",
+    "last_reconciled",
+    "manifest_sha256",
+    "capabilities"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "repository": {
+      "type": "string",
+      "description": "Canonical name or repository slug"
+    },
+    "stratum": {
+      "type": "integer",
+      "description": "Poset hierarchy stratum tier (10-70)",
+      "minimum": 10,
+      "maximum": 80
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of repository capabilities"
+    },
+    "upstream_node": {
+      "type": "string",
+      "description": "Identifier of parent or upstream orchestrator node"
+    },
+    "last_reconciled": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp of last reconciliation sweep"
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 content digest of normalized manifest for anti-loop fixed-point termination"
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total_capabilities": { "type": "integer", "minimum": 0 },
+        "operational": { "type": "integer", "minimum": 0 },
+        "beta": { "type": "integer", "minimum": 0 },
+        "planned": { "type": "integer", "minimum": 0 },
+        "categories": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "quick_answers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "supported": { "type": "boolean" },
+          "capability_id": { "type": "string" },
+          "command": { "type": "string" },
+          "details": { "type": "string" }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "status",
+          "description",
+          "entrypoints"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^CAP-[A-Z0-9_-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["OPERATIONAL", "BETA", "PLANNED", "DEPRECATED"]
+          },
+          "description": {
+            "type": "string"
+          },
+          "entrypoints": {
+            "type": "object",
+            "properties": {
+              "cli": { "type": "string" },
+              "python": { "type": "string" }
+            }
+          },
+          "verification": {
+            "type": "object",
+            "properties": {
+              "test_command": { "type": "string" },
+              "compliance_gate": { "type": "string" }
+            }
+          },
+          "dependencies": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

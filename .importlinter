@@ -1,0 +1,31 @@
+[importlinter]
+root_package = darkos
+include_external_packages = False
+
+
+[importlinter:contract:core-no-upward]
+name = Core packages do not import daemon, commands or cli
+type = forbidden
+source_modules =
+    darkos.control
+    darkos.mesh
+    darkos.isolation
+    darkos.telemetry
+    darkos.ontology
+    darkos.consensus
+    darkos.supplychain
+    darkos.evolve
+    darkos.crypto
+    darkos.lang
+forbidden_modules =
+    darkos.daemon
+    darkos.commands
+    darkos.cli
+
+[importlinter:contract:layers]
+name = cli > commands > daemon (no upward imports between hosting layers)
+type = layers
+layers =
+    darkos.cli
+    darkos.commands
+    darkos.daemon

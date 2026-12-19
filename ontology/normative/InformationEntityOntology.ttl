@@ -1,0 +1,75 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+
+<http://www.ontologyrepository.com/CommonCoreOntologies/InformationEntityOntology> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ;
+    rdfs:label "Common Core Ontologies: Information Entity Ontology (InfoEntityO)" ;
+    rdfs:comment "Normative CCO Module modeling information content entities, information bearing artifacts, data schemas, algorithms, and code." ;
+    owl:versionInfo "1.5" .
+
+cco:InformationContentEntity a owl:Class ;
+    rdfs:subClassOf bfo:0000031 ;
+    rdfs:label "Information Content Entity" ;
+    rdfs:comment "A Generically Dependent Continuant that is about something or represents some pattern." .
+
+cco:InformationBearingArtifact a owl:Class ;
+    rdfs:subClassOf bfo:0000040 ;
+    rdfs:label "Information Bearing Artifact" ;
+    rdfs:comment "A Material Entity designed to bear information content entities (e.g. disk sector, RAM block, printed paper)." .
+
+cco:DescriptiveInformationContentEntity a owl:Class ;
+    rdfs:subClassOf cco:InformationContentEntity ;
+    rdfs:label "Descriptive Information Content Entity" ;
+    rdfs:comment "An Information Content Entity that describes some state of affairs (e.g. architecture documentation, status report)." .
+
+cco:DirectiveInformationContentEntity a owl:Class ;
+    rdfs:subClassOf cco:InformationContentEntity ;
+    rdfs:label "Directive Information Content Entity" ;
+    rdfs:comment "An Information Content Entity that prescribes an action or sequence of actions (e.g. algorithm, build plan, DarkLang manifest)." .
+
+cco:DesignativeInformationContentEntity a owl:Class ;
+    rdfs:subClassOf cco:InformationContentEntity ;
+    rdfs:label "Designative Information Content Entity" ;
+    rdfs:comment "An Information Content Entity that designates or names a specific entity (e.g. URI, UUID, git commit SHA)." .
+
+cco:Algorithm a owl:Class ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity ;
+    rdfs:label "Algorithm" ;
+    rdfs:comment "A finite sequence of well-defined computer-implementable instructions." .
+
+cco:SourceCodeArtifact a owl:Class ;
+    rdfs:subClassOf cco:InformationBearingArtifact ;
+    rdfs:label "Source Code Artifact" ;
+    rdfs:comment "A physical or virtual persistent file encoding source text." .
+
+cco:is_bearer_of a owl:ObjectProperty ;
+    rdfs:label "is_bearer_of" ;
+    rdfs:domain bfo:0000004 ;
+    rdfs:range bfo:0000020 ;
+    rdfs:comment "Relation between an independent continuant and its dependent continuants." ;
+    owl:inverseOf cco:inheres_in .
+
+cco:inheres_in a owl:ObjectProperty ;
+    rdfs:label "inheres_in" ;
+    rdfs:domain bfo:0000020 ;
+    rdfs:range bfo:0000004 ;
+    rdfs:comment "Relation between a dependent continuant and its bearer." ;
+    owl:inverseOf cco:is_bearer_of .
+
+cco:is_prescribed_by a owl:ObjectProperty ;
+    rdfs:label "is_prescribed_by" ;
+    rdfs:domain bfo:0000015 ;
+    rdfs:range cco:DirectiveInformationContentEntity ;
+    rdfs:comment "Relation linking an execution process to the directive information entity that governs it." ;
+    owl:inverseOf cco:prescribes .
+
+cco:prescribes a owl:ObjectProperty ;
+    rdfs:label "prescribes" ;
+    rdfs:domain cco:DirectiveInformationContentEntity ;
+    rdfs:range bfo:0000015 ;
+    rdfs:comment "Relation linking directive information to the process it specifies." ;
+    owl:inverseOf cco:is_prescribed_by .

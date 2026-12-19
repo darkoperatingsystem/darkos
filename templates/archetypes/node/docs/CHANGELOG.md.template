@@ -1,0 +1,21 @@
+# Consolidated Changelog: {{PROJECT_NAME}}
+
+All notable changes, architectural milestones, and capability updates for {{PROJECT_NAME}} (Poset Tier {{STRATUM_TIER}}: {{STRATUM_NAME}}) are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), adhering to [Semantic Versioning](https://semver.org/spec/v2.0.0.html), Standard 44 (*Pre-Commit Changelog & Documentation Synchronization*), and Standard 45 (*Continuous Capability Manifest Synchronization*).
+
+---
+
+## [v0.1.0] - {{TODAY}}
+
+### Added
+- Initial genesis repository scaffolding via Standard 42 PTIA.
+- Core functional execution engine in `src/{{SLUG}}/core.py`.
+- Interactive CLI entrypoint in `src/{{SLUG}}/cli.py`.
+- Multi-tier unit test suite in `test/test_core.py`.
+- Universal agent configurations (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`).
+- Replicator bootstrap trace in `planning/replays/bootstrap_trace.json`.
+
+### Verification Evidence
+- `uv run pytest test/` -> 100% passing test suites.
+- `./scripts/verify_factory_compliance.sh .` -> Grade A COMPLIANT.

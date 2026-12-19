@@ -1,0 +1,26 @@
+"""Command-line interface for {{PROJECT_NAME}}."""
+
+import argparse
+import json
+import sys
+from .core import NodeEngine
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="{{PROJECT_DESC}}")
+    parser.add_argument("--health", action="store_true", help="Run node health check")
+    parser.add_argument("--json", action="store_true", help="Output telemetry as JSON")
+    args = parser.parse_args()
+
+    engine = NodeEngine()
+    health = engine.health_check()
+
+    if args.json:
+        print(json.dumps(health, indent=2))
+    else:
+        print(f"🚀 [{{PROJECT_NAME}}] Status: {health['status']} (Compliance: {health['compliance']})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

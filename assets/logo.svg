@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" height="100%" style="background:#07090e;border-radius:12px;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070a"/>
+      <stop offset="50%" stop-color="#0c1017"/>
+      <stop offset="100%" stop-color="#07090e"/>
+    </linearGradient>
+    <linearGradient id="cyanPurpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe"/>
+      <stop offset="50%" stop-color="#4facfe"/>
+      <stop offset="100%" stop-color="#7928ca"/>
+    </linearGradient>
+    <linearGradient id="magentaOrangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff007f"/>
+      <stop offset="50%" stop-color="#ff4b4b"/>
+      <stop offset="100%" stop-color="#ffb100"/>
+    </linearGradient>
+    <linearGradient id="latticeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f2fe"/>
+      <stop offset="100%" stop-color="#00e676"/>
+    </linearGradient>
+    <linearGradient id="metallicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#d1d5db"/>
+      <stop offset="70%" stop-color="#9ca3af"/>
+      <stop offset="100%" stop-color="#4b5563"/>
+    </linearGradient>
+
+    <!-- Glow Filters -->
+    <filter id="neonGlowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="neonGlowMagenta" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Grid Pattern -->
+    <pattern id="cyberGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#131b26" stroke-width="1"/>
+      <circle cx="40" cy="0" r="1.5" fill="#1e293b"/>
+    </pattern>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="1200" height="400" fill="url(#bgGrad)"/>
+  <rect width="1200" height="400" fill="url(#cyberGrid)" opacity="0.75"/>
+
+  <!-- Subtle Industrial Circuit Traces -->
+  <g opacity="0.35" stroke="#00f2fe" stroke-width="1.5" fill="none">
+    <path d="M 0 80 L 180 80 L 220 120 L 320 120" />
+    <path d="M 1200 320 L 1020 320 L 980 280 L 880 280" />
+    <path d="M 0 350 L 120 350 L 160 310 L 280 310" />
+    <path d="M 1200 60 L 1060 60 L 1020 100 L 900 100" />
+    <circle cx="320" cy="120" r="4" fill="#00f2fe"/>
+    <circle cx="880" cy="280" r="4" fill="#00f2fe"/>
+    <circle cx="280" cy="310" r="4" fill="#ff007f"/>
+    <circle cx="900" cy="100" r="4" fill="#ffb100"/>
+  </g>
+
+  <!-- Left Side: Hexagonal Dark Factory Core Shield / Emblem -->
+  <g transform="translate(180, 200)">
+    <!-- Outer Pulsing Glow -->
+    <polygon points="0,-130 112,-65 112,65 0,130 -112,65 -112,-65" fill="#090d16" stroke="url(#cyanPurpleGrad)" stroke-width="4" filter="url(#neonGlowCyan)"/>
+    <!-- Inner Cyber Hexagon -->
+    <polygon points="0,-110 95,-55 95,55 0,110 -95,55 -95,-55" fill="#0c121d" stroke="#1f2937" stroke-width="2"/>
+    
+    <!-- Factory Monolith / Chimneys Silhouette inside Hexagon -->
+    <path d="M -60 55 L -60 -10 L -45 -10 L -45 55 Z" fill="#111827" stroke="#374151" stroke-width="1.5"/>
+    <path d="M -35 55 L -35 -40 L -15 -40 L -15 55 Z" fill="#1f2937" stroke="#4b5563" stroke-width="1.5"/>
+    <path d="M -5 55 L -5 -65 L 20 -65 L 20 55 Z" fill="#111827" stroke="#374151" stroke-width="1.5"/>
+    <path d="M 30 55 L 30 -25 L 50 -25 L 50 55 Z" fill="#1f2937" stroke="#4b5563" stroke-width="1.5"/>
+
+    <!-- Robotic Assembler Arm Lines -->
+    <g stroke="url(#magentaOrangeGrad)" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M -80 -40 L -45 -70 L -15 -55 L 0 -10" filter="url(#neonGlowMagenta)"/>
+      <circle cx="-45" cy="-70" r="4" fill="#ff007f"/>
+      <circle cx="-15" cy="-55" r="3" fill="#ffb100"/>
+      <!-- Laser Point -->
+      <line x1="0" y1="-10" x2="10" y2="15" stroke="#ff007f" stroke-width="2" stroke-dasharray="2 3"/>
+      <circle cx="10" cy="15" r="3" fill="#00f2fe" filter="url(#neonGlowCyan)"/>
+    </g>
+
+    <!-- Lattice Node Network Core -->
+    <g stroke="url(#latticeGrad)" stroke-width="2" fill="#05070a">
+      <line x1="0" y1="20" x2="-40" y2="45"/>
+      <line x1="0" y1="20" x2="40" y2="45"/>
+      <line x1="-40" y1="45" x2="0" y2="70"/>
+      <line x1="40" y1="45" x2="0" y2="70"/>
+      <circle cx="0" cy="20" r="5" fill="#00e676"/>
+      <circle cx="-40" cy="45" r="4" fill="#00f2fe"/>
+      <circle cx="40" cy="45" r="4" fill="#00f2fe"/>
+      <circle cx="0" cy="70" r="5" fill="#7928ca"/>
+    </g>
+
+    <!-- Autonomous Status Indicator -->
+    <circle cx="0" cy="-90" r="4" fill="#00e676" filter="url(#neonGlowCyan)"/>
+  </g>
+
+  <!-- Right Side: Brand Typography & Directives -->
+  <g transform="translate(370, 0)">
+    <!-- Top Pill Badge -->
+    <g transform="translate(0, 85)">
+      <rect width="360" height="28" rx="14" fill="#0d1522" stroke="#1e293b" stroke-width="1.5"/>
+      <circle cx="16" cy="14" r="4" fill="#00e676" filter="url(#neonGlowCyan)"/>
+      <text x="30" y="19" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="12" font-weight="700" fill="#38bdf8" letter-spacing="2">LIGHTS-OUT AUTONOMOUS OS</text>
+      <rect x="290" y="6" width="60" height="16" rx="8" fill="#1e293b"/>
+      <text x="320" y="18" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="#a855f7">v1.4.0</text>
+    </g>
+
+    <!-- Main Title: DARK SOFTWARE FACTORY -->
+    <text x="0" y="170" font-family="'Montserrat', 'Inter', -apple-system, sans-serif" font-size="56" font-weight="900" fill="url(#metallicGrad)" letter-spacing="3">
+      DARK SOFTWARE
+    </text>
+    <text x="0" y="235" font-family="'Montserrat', 'Inter', -apple-system, sans-serif" font-size="56" font-weight="900" fill="url(#cyanPurpleGrad)" letter-spacing="4" filter="url(#neonGlowCyan)">
+      FACTORY
+    </text>
+
+    <!-- Subtitle Description -->
+    <text x="2" y="280" font-family="'Inter', -apple-system, sans-serif" font-size="18" font-weight="500" fill="#94a3b8" letter-spacing="1.5">
+      Deterministic Multi-Agent Swarms • 7-Stratum Capability Lattice • Zero-Defect Code
+    </text>
+
+    <!-- Bottom Metric / Pill Tags -->
+    <g transform="translate(0, 315)">
+      <!-- Tag 1: Coverage -->
+      <rect x="0" y="0" width="160" height="30" rx="6" fill="#0d1522" stroke="#10b981" stroke-width="1"/>
+      <text x="80" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#10b981">≥90% COVERAGE</text>
+
+      <!-- Tag 2: Security Grade A -->
+      <rect x="175" y="0" width="160" height="30" rx="6" fill="#0d1522" stroke="#00f2fe" stroke-width="1"/>
+      <text x="255" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#00f2fe">GRADE A SECURITY</text>
+
+      <!-- Tag 3: Tier 10 Poset -->
+      <rect x="350" y="0" width="180" height="30" rx="6" fill="#0d1522" stroke="#a855f7" stroke-width="1"/>
+      <text x="440" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#c084fc">TIER 10 POSET DAG</text>
+
+      <!-- Tag 4: Sub-30s Memory -->
+      <rect x="545" y="0" width="190" height="30" rx="6" fill="#0d1522" stroke="#f59e0b" stroke-width="1"/>
+      <text x="640" y="20" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" fill="#fbbf24">&lt;30s ASSIMILATION</text>
+    </g>
+  </g>
+
+  <!-- Border Frame Accent Lines -->
+  <rect x="1" y="1" width="1198" height="398" rx="11" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <line x1="30" y1="1" x2="200" y2="1" stroke="url(#cyanPurpleGrad)" stroke-width="3"/>
+  <line x1="1000" y1="399" x2="1170" y2="399" stroke="url(#magentaOrangeGrad)" stroke-width="3"/>
+</svg>

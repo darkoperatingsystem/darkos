@@ -1,0 +1,131 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix ro: <http://purl.obolibrary.org/obo/RO_> .
+
+<http://purl.obolibrary.org/obo/bfo.owl> a owl:Ontology ;
+    rdfs:label "Basic Formal Ontology (BFO 2020) - ISO/IEC 21838-2:2021" ;
+    rdfs:comment "Normative Top-Level Foundational Upper Ontology codified as international standard ISO/IEC 21838-2:2021." ;
+    owl:versionIRI <http://purl.obolibrary.org/obo/bfo/2020/bfo.owl> ;
+    owl:versionInfo "2020" .
+
+#################################################################
+#    BFO Root & Continuant Subsumption Hierarchy
+#################################################################
+
+bfo:0000001 a owl:Class ;
+    rdfs:label "Entity" ;
+    rdfs:comment "The universal root concept representing anything that exists in reality." .
+
+bfo:0000002 a owl:Class ;
+    rdfs:subClassOf bfo:0000001 ;
+    rdfs:label "Continuant" ;
+    rdfs:comment "An entity that persists, endures, or continues to exist through time while maintaining identity." ;
+    owl:disjointWith bfo:0000003 .
+
+bfo:0000004 a owl:Class ;
+    rdfs:subClassOf bfo:0000002 ;
+    rdfs:label "Independent Continuant" ;
+    rdfs:comment "A continuant that is a bearer of qualities, dispositions, or roles, and does not depend on any other entity for its existence." ;
+    owl:disjointWith bfo:0000020 .
+
+bfo:0000040 a owl:Class ;
+    rdfs:subClassOf bfo:0000004 ;
+    rdfs:label "Material Entity" ;
+    rdfs:comment "An independent continuant that has some portion of matter as its part." ;
+    owl:disjointWith bfo:0000141 .
+
+bfo:0000141 a owl:Class ;
+    rdfs:subClassOf bfo:0000004 ;
+    rdfs:label "Immaterial Entity" ;
+    rdfs:comment "An independent continuant that has no portion of matter (e.g. sites, boundaries, coordinate frames)." .
+
+bfo:0000029 a owl:Class ;
+    rdfs:subClassOf bfo:0000141 ;
+    rdfs:label "Site" ;
+    rdfs:comment "A 3D immaterial entity bounded by material entities (e.g. workspace directory, network socket)." .
+
+bfo:0000020 a owl:Class ;
+    rdfs:subClassOf bfo:0000002 ;
+    rdfs:label "Specifically Dependent Continuant" ;
+    rdfs:comment "A continuant that inheres in or depends on one specific independent continuant." ;
+    owl:disjointWith bfo:0000031 .
+
+bfo:0000031 a owl:Class ;
+    rdfs:subClassOf bfo:0000002 ;
+    rdfs:label "Generically Dependent Continuant" ;
+    rdfs:comment "A continuant that depends on some independent continuant, but can be concretized in multiple bearers (e.g. code algorithms, specifications)." .
+
+bfo:0000019 a owl:Class ;
+    rdfs:subClassOf bfo:0000020 ;
+    rdfs:label "Quality" ;
+    rdfs:comment "A specifically dependent continuant that is exhibited directly by its bearer (e.g. latency, security grade, code complexity)." .
+
+bfo:0000017 a owl:Class ;
+    rdfs:subClassOf bfo:0000020 ;
+    rdfs:label "Realizable Entity" ;
+    rdfs:comment "A specifically dependent continuant that is realized in processes of specific kinds." .
+
+bfo:0000016 a owl:Class ;
+    rdfs:subClassOf bfo:0000017 ;
+    rdfs:label "Disposition" ;
+    rdfs:comment "A realizable entity that ceases to exist only when its bearer ceases to exist, reflecting physical capabilities." .
+
+bfo:0000023 a owl:Class ;
+    rdfs:subClassOf bfo:0000017 ;
+    rdfs:label "Role" ;
+    rdfs:comment "A realizable entity that exists only because the bearer is in some special circumstance (e.g. Swarm Leader, Safety Officer)." .
+
+#################################################################
+#    BFO Occurrent Subsumption Hierarchy
+#################################################################
+
+bfo:0000003 a owl:Class ;
+    rdfs:subClassOf bfo:0000001 ;
+    rdfs:label "Occurrent" ;
+    rdfs:comment "An entity that unfolds or develops in time, or is the temporal boundary of such unfolding." .
+
+bfo:0000015 a owl:Class ;
+    rdfs:subClassOf bfo:0000003 ;
+    rdfs:label "Process" ;
+    rdfs:comment "An occurrent that exists in time by having temporal parts, during which some entity changes." .
+
+bfo:0000035 a owl:Class ;
+    rdfs:subClassOf bfo:0000003 ;
+    rdfs:label "Process Boundary" ;
+    rdfs:comment "An occurrent that is the instantaneous beginning, end, or snapshot of a process." .
+
+bfo:0000038 a owl:Class ;
+    rdfs:subClassOf bfo:0000003 ;
+    rdfs:label "Temporal Region" ;
+    rdfs:comment "An occurrent that is part of time itself." .
+
+#################################################################
+#    Normative Relational Properties (OBO RO / BFO Relations)
+#################################################################
+
+bfo:bfo_0000050 a owl:ObjectProperty ;
+    rdfs:label "part_of" ;
+    rdfs:comment "Transitive parthood relation between two entities." ;
+    owl:inverseOf bfo:bfo_0000051 .
+
+bfo:bfo_0000051 a owl:ObjectProperty ;
+    rdfs:label "has_part" ;
+    rdfs:comment "Transitive parthood relation inverse of part_of." ;
+    owl:inverseOf bfo:bfo_0000050 .
+
+bfo:bfo_0000054 a owl:ObjectProperty ;
+    rdfs:label "realized_in" ;
+    rdfs:domain bfo:0000017 ;
+    rdfs:range bfo:0000015 ;
+    rdfs:comment "Relation between a realizable entity and the process realizing it." ;
+    owl:inverseOf bfo:bfo_0000055 .
+
+bfo:bfo_0000055 a owl:ObjectProperty ;
+    rdfs:label "realizes" ;
+    rdfs:domain bfo:0000015 ;
+    rdfs:range bfo:0000017 ;
+    rdfs:comment "Relation between a process and the realizable entity it realizes." ;
+    owl:inverseOf bfo:bfo_0000054 .

@@ -1,0 +1,276 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix cco: <http://www.ontologyrepository.com/CommonCoreOntologies/> .
+@prefix dsfo: <https://darkos.org/ontology/dsfo#> .
+
+<https://darkos.org/ontology/dsfo> a owl:Ontology ;
+    owl:imports <http://purl.obolibrary.org/obo/bfo.owl> ,
+                <http://www.ontologyrepository.com/CommonCoreOntologies/MidLevelOntology> ;
+    rdfs:label "Dark Software Factory Domain Ontology (DSF-O) - Tier 3" ;
+    rdfs:comment "Canonical Tier 3 Domain Ontology modeling autonomous software engineering realities grounded strictly in BFO 2020 and CCO." ;
+    owl:versionInfo "2.1.0" .
+
+#################################################################
+#    Tier 3: Continuant Concepts (Artifacts & Information)
+#################################################################
+
+dsfo:CodeRepository a owl:Class ;
+    rdfs:subClassOf cco:Artifact ;
+    rdfs:label "Code Repository" ;
+    rdfs:comment "A version-controlled repository containing source files, specifications, and build configurations." .
+
+dsfo:SourceFile a owl:Class ;
+    rdfs:subClassOf cco:InformationBearingArtifact ;
+    rdfs:label "Source File" ;
+    rdfs:comment "A persistent material or virtual filesystem artifact bearing source code instructions." .
+
+dsfo:ASTSyntaxNode a owl:Class ;
+    rdfs:subClassOf cco:InformationContentEntity ;
+    rdfs:label "AST Syntax Node" ;
+    rdfs:comment "An abstract syntax tree element representing code declarations, expressions, or statements." .
+
+dsfo:DarkIRManifest a owl:Class ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity ;
+    rdfs:label "DarkIR Manifest" ;
+    rdfs:comment "A declarative specification prescribing wave topologies, swarm parameters, and formal SMT invariants." .
+
+dsfo:AutonomousAgent a owl:Class ;
+    rdfs:subClassOf cco:AutonomousSoftwareAgent ;
+    rdfs:label "Autonomous Agent" ;
+    rdfs:comment "An autonomous algorithmic worker executing engineering workflows in the factory." .
+
+dsfo:SwarmWorker a owl:Class ;
+    rdfs:subClassOf dsfo:AutonomousAgent ;
+    rdfs:label "Swarm Worker" ;
+    rdfs:comment "A specialized autonomous agent participating in speculative parallel candidate synthesis." .
+
+dsfo:ExecutionSandbox a owl:Class ;
+    rdfs:subClassOf cco:VirtualMachine ;
+    rdfs:label "Execution Sandbox" ;
+    rdfs:comment "An isolated virtualization container (CVM) or hardware appliance (KVM) enforcing boundary isolation." .
+
+#################################################################
+#    Tier 3: Pluggable Ontological Substrate Roles (bfo:0000023)
+#################################################################
+
+dsfo:SubstrateRole a owl:Class ;
+    rdfs:subClassOf bfo:0000023 ;
+    rdfs:label "Substrate Role" ;
+    rdfs:comment "A realizable BFO role borne by a CodeRepository that provides a pluggable, removable capability to the DarkOS control plane." .
+
+dsfo:ConstitutionalKernelRole a owl:Class ;
+    rdfs:subClassOf dsfo:SubstrateRole ;
+    rdfs:label "Constitutional Kernel Role" ;
+    rdfs:comment "Stratum 10 role providing constitutional standards, tenets, and canonical skill catalogs." .
+
+dsfo:FormalLogicVerifierRole a owl:Class ;
+    rdfs:subClassOf dsfo:SubstrateRole ;
+    rdfs:label "Formal Logic Verifier Role" ;
+    rdfs:comment "Stratum 20 role providing bounded invariant logic, SMT solving, or typechecking." .
+
+dsfo:OntologyTranslatorRole a owl:Class ;
+    rdfs:subClassOf dsfo:SubstrateRole ;
+    rdfs:label "Ontology Translator Role" ;
+    rdfs:comment "Stratum 20 role translating Common Logic (ISO/IEC 24707) or OWL ontologies into executable logic." .
+
+dsfo:SemanticContextProviderRole a owl:Class ;
+    rdfs:subClassOf dsfo:SubstrateRole ;
+    rdfs:label "Semantic Context Provider Role" ;
+    rdfs:comment "Stratum 30 role providing bounded semantic context slices, knowledge graphs, and document chunking." .
+
+dsfo:CryptographicPKIProviderRole a owl:Class ;
+    rdfs:subClassOf dsfo:SubstrateRole ;
+    rdfs:label "Cryptographic PKI Provider Role" ;
+    rdfs:comment "Stratum 40 role providing X.509 Certificate Authorities, mTLS credentials, and cryptographic identity." .
+
+dsfo:SecurityVerifierRole a owl:Class ;
+    rdfs:subClassOf dsfo:SubstrateRole ;
+    rdfs:label "Security Verifier Role" ;
+    rdfs:comment "Stratum 40 role providing SAST taint analysis or ontological SHACL firewall enforcement." .
+
+dsfo:CognitiveRouterRole a owl:Class ;
+    rdfs:subClassOf dsfo:SubstrateRole ;
+    rdfs:label "Cognitive Router Role" ;
+    rdfs:comment "Stratum 50 role arbitrating multi-agent task routing and zero-loss rate-limit handoffs." .
+
+dsfo:DistributedMeshBusRole a owl:Class ;
+    rdfs:subClassOf dsfo:SubstrateRole ;
+    rdfs:label "Distributed Mesh Bus Role" ;
+    rdfs:comment "Stratum 50 role providing multi-protocol pub/sub messaging and authenticated event envelopes." .
+
+dsfo:ExecutionSandboxProviderRole a owl:Class ;
+    rdfs:subClassOf dsfo:SubstrateRole ;
+    rdfs:label "Execution Sandbox Provider Role" ;
+    rdfs:comment "Stratum 60 role providing ephemeral container or VM sandbox execution." .
+
+#################################################################
+#    Tier 3: Occurrent Concepts (Processes & Boundaries)
+#################################################################
+
+dsfo:SoftwareCompilationProcess a owl:Class ;
+    rdfs:subClassOf cco:CompilationProcess ;
+    rdfs:label "Software Compilation Process" ;
+    rdfs:comment "An automated process compiling source code into intermediate bytecode or native binaries." .
+
+dsfo:TestSuiteExecution a owl:Class ;
+    rdfs:subClassOf cco:TestingProcess ;
+    rdfs:label "Test Suite Execution" ;
+    rdfs:comment "An automated verification process validating system invariants against specifications." .
+
+dsfo:WaveTaskExecution a owl:Class ;
+    rdfs:subClassOf cco:AutomatedProcess ;
+    rdfs:label "Wave Task Execution" ;
+    rdfs:comment "Execution of an engineering task partitioned within a Poset semi-lattice wave barrier." .
+
+dsfo:GitCommitEvent a owl:Class ;
+    rdfs:subClassOf bfo:0000035 ;
+    rdfs:label "Git Commit Event" ;
+    rdfs:comment "An instantaneous process boundary recording an atomic code mutation and its cryptographic provenance." .
+
+dsfo:ReleaseCutEvent a owl:Class ;
+    rdfs:subClassOf bfo:0000035 ;
+    rdfs:label "Release Cut Event" ;
+    rdfs:comment "An instantaneous process boundary certifying a production-grade milestone release." .
+
+#################################################################
+#    Tier 3: Qualities & Defect Entities
+#################################################################
+
+dsfo:SecurityVulnerability a owl:Class ;
+    rdfs:subClassOf cco:DefectQuality ;
+    rdfs:label "Security Vulnerability" ;
+    rdfs:comment "A defect quality exposing a software component to unauthorized manipulation or data exfiltration." .
+
+dsfo:ComplexityViolation a owl:Class ;
+    rdfs:subClassOf cco:CodeComplexityQuality ;
+    rdfs:label "Complexity Violation" ;
+    rdfs:comment "A structural defect quality exceeding the 250 LOC per-file budget or cognitive depth invariant." .
+
+dsfo:TestCoverageQuality a owl:Class ;
+    rdfs:subClassOf cco:ReliabilityQuality ;
+    rdfs:label "Test Coverage Quality" ;
+    rdfs:comment "A measurable reliability quality quantifying the proportion of source AST lines executed by tests." .
+
+#################################################################
+#    Tier 3: Bidirectional Relational Properties
+#################################################################
+
+dsfo:containsFile a owl:ObjectProperty ;
+    rdfs:label "containsFile" ;
+    rdfs:domain dsfo:CodeRepository ;
+    rdfs:range dsfo:SourceFile ;
+    rdfs:comment "Relates a repository to a contained source file artifact." ;
+    owl:inverseOf dsfo:fileInRepository .
+
+dsfo:fileInRepository a owl:ObjectProperty ;
+    rdfs:label "fileInRepository" ;
+    rdfs:domain dsfo:SourceFile ;
+    rdfs:range dsfo:CodeRepository ;
+    rdfs:comment "Relates a source file artifact to its parent repository." ;
+    owl:inverseOf dsfo:containsFile .
+
+dsfo:hasPartNode a owl:ObjectProperty ;
+    rdfs:label "hasPartNode" ;
+    rdfs:domain dsfo:SourceFile ;
+    rdfs:range dsfo:ASTSyntaxNode ;
+    rdfs:comment "Relates a source file to an AST node syntactically declared within it." ;
+    owl:inverseOf dsfo:nodePartOf .
+
+dsfo:nodePartOf a owl:ObjectProperty ;
+    rdfs:label "nodePartOf" ;
+    rdfs:domain dsfo:ASTSyntaxNode ;
+    rdfs:range dsfo:SourceFile ;
+    rdfs:comment "Relates an AST node to the source file bearing it." ;
+    owl:inverseOf dsfo:hasPartNode .
+
+dsfo:executesProcess a owl:ObjectProperty ;
+    rdfs:label "executesProcess" ;
+    rdfs:domain dsfo:AutonomousAgent ;
+    rdfs:range dsfo:WaveTaskExecution ;
+    rdfs:comment "Relates an autonomous agent to the wave task execution it conducts." ;
+    owl:inverseOf dsfo:executedBy .
+
+dsfo:executedBy a owl:ObjectProperty ;
+    rdfs:label "executedBy" ;
+    rdfs:domain dsfo:WaveTaskExecution ;
+    rdfs:range dsfo:AutonomousAgent ;
+    rdfs:comment "Relates a wave task execution to the agent conducting it." ;
+    owl:inverseOf dsfo:executesProcess .
+
+dsfo:hasDefect a owl:ObjectProperty ;
+    rdfs:label "hasDefect" ;
+    rdfs:domain dsfo:SourceFile ;
+    rdfs:range cco:DefectQuality ;
+    rdfs:comment "Relates a source file artifact to an inhering defect or vulnerability quality." ;
+    owl:inverseOf dsfo:defectOf .
+
+dsfo:defectOf a owl:ObjectProperty ;
+    rdfs:label "defectOf" ;
+    rdfs:domain cco:DefectQuality ;
+    rdfs:range dsfo:SourceFile ;
+    rdfs:comment "Relates a defect or vulnerability quality to its bearer source file." ;
+    owl:inverseOf dsfo:hasDefect .
+
+dsfo:hasAttribution a owl:ObjectProperty ;
+    rdfs:label "hasAttribution" ;
+    rdfs:domain dsfo:GitCommitEvent ;
+    rdfs:range cco:Agent ;
+    rdfs:comment "Relates a git commit boundary to the agent attributed with authoring it." ;
+    owl:inverseOf dsfo:attributedTo .
+
+dsfo:attributedTo a owl:ObjectProperty ;
+    rdfs:label "attributedTo" ;
+    rdfs:domain cco:Agent ;
+    rdfs:range dsfo:GitCommitEvent ;
+    rdfs:comment "Relates an authoring agent to their resulting git commit boundary event." ;
+    owl:inverseOf dsfo:hasAttribution .
+
+dsfo:bearsRole a owl:ObjectProperty ;
+    rdfs:label "bearsRole" ;
+    rdfs:domain dsfo:CodeRepository ;
+    rdfs:range dsfo:SubstrateRole ;
+    rdfs:comment "Relates a sovereign code repository to a pluggable functional role it bears." ;
+    owl:inverseOf dsfo:roleOf .
+
+dsfo:roleOf a owl:ObjectProperty ;
+    rdfs:label "roleOf" ;
+    rdfs:domain dsfo:SubstrateRole ;
+    rdfs:range dsfo:CodeRepository ;
+    rdfs:comment "Relates a pluggable substrate role to the repository bearing it." ;
+    owl:inverseOf dsfo:bearsRole .
+
+#################################################################
+#    Tier 3: Milestone 68 Meta-Meta Self-Evolution & Governance
+#################################################################
+
+dsfo:AdaptivePolicy a owl:Class ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity ;
+    rdfs:label "Adaptive Policy" ;
+    rdfs:comment "A bounded operational policy synthesized from empirical factory telemetry to govern execution parameters." .
+
+dsfo:EvolutionProposal a owl:Class ;
+    rdfs:subClassOf cco:DesignativeInformationContentEntity ;
+    rdfs:label "Evolution Proposal" ;
+    rdfs:comment "A structured reviewable additive proposal designating an ontology, standard, or skill registry evolution." .
+
+dsfo:ImmutableGateLock a owl:Class ;
+    rdfs:subClassOf cco:DirectiveInformationContentEntity ;
+    rdfs:label "Immutable Gate Lock" ;
+    rdfs:comment "A cryptographically sealed directive artifact locking verification gates against unauthorized self-modification." .
+
+dsfo:governedByPolicy a owl:ObjectProperty ;
+    rdfs:label "governedByPolicy" ;
+    rdfs:domain dsfo:WaveTaskExecution ;
+    rdfs:range dsfo:AdaptivePolicy ;
+    rdfs:comment "Relates a wave task execution to the adaptive policy governing its execution bounds." ;
+    owl:inverseOf dsfo:governsExecution .
+
+dsfo:governsExecution a owl:ObjectProperty ;
+    rdfs:label "governsExecution" ;
+    rdfs:domain dsfo:AdaptivePolicy ;
+    rdfs:range dsfo:WaveTaskExecution ;
+    rdfs:comment "Relates an adaptive policy to the wave task execution it governs." ;
+    owl:inverseOf dsfo:governedByPolicy .

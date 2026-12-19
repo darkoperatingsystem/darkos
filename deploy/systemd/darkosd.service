@@ -1,0 +1,26 @@
+[Unit]
+Description=Dark Software Factory Operating System Daemon (DarkOSD)
+Documentation=https://github.com/darkoperatingsystem/darkos
+After=network.target local-fs.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/usr/local/bin/darkosd start --foreground
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=15
+Restart=on-failure
+RestartSec=5s
+WatchdogSec=30
+
+# Sandboxing and security hardening
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/run/darkos /var/log/darkos %h/.darkos
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
