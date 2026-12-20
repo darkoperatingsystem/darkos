@@ -8,6 +8,7 @@ collection errors), and locks test file SHA-256 hashes against tampering.
 
 from dataclasses import dataclass, field
 import hashlib
+import re
 from pathlib import Path
 import shlex
 import subprocess
@@ -15,6 +16,9 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 
 from .synthesizer import is_protected_test_path
 from ..langs.registry import get_default_profile
+
+# docker/podman wording when `--pull=never` meets a missing image (exit 125).
+_MISSING_IMAGE_RE = re.compile(r"image not known|no such image|unable to find image|pull access denied|requested access to the resource is denied", re.I)
 
 
 def commit_locked_tests(repo_path: Union[Path, str], lock: "TestLockManifest") -> bool:
@@ -242,7 +246,11 @@ class SpecTestSynthesizer:
                     f"Red baseline failed: tests passed with exit_code=0 (expected >=1 failure) "
                     f"[{prof.id}]."
                 )
-            raise RuntimeError(f"Red baseline invalid (exit_code={exit_code}):\n{combined.strip()}")
+            hint = ""
+            if exit_code == 125 and _MISSING_IMAGE_RE.search(combined):
+                hint = ("\nThe sandbox image is not built. Run `darkos image build` "
+                        "(or `darkos image build --lang rust`) from the darkos checkout, then re-run.")
+            raise RuntimeError(f"Red baseline invalid (exit_code={exit_code}):\n{combined.strip()}{hint}")
 
         failed_count = red_result.failed_count
         if failed_count < 1:

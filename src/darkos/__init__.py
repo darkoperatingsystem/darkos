@@ -2,7 +2,7 @@
 
 from typing import Any
 
-__version__ = "3.0.1"
+__version__ = "3.0.2"
 __author__ = "Dark Software Factory Swarm"
 
 __all__ = ["__version__", "WorkspaceManager", "ECOSYSTEM_DOMAINS"]

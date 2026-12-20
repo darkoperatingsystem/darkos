@@ -21,6 +21,15 @@ HINT = "DarkLang verifier not found: build it with `cargo build --release` in sr
 
 
 @pytest.fixture(autouse=True)
+def _sandbox_image_present(monkeypatch: pytest.MonkeyPatch) -> None:
+    """These tests are not about the sandbox image; keep `--check` independent of whether this
+    host has docker/podman and a built darkos/cvm image (test_quickstart_first_run covers it)."""
+    from darkos.make import preflight
+    monkeypatch.setattr(preflight, "_image_check",
+                        lambda rt, image: preflight.Check("sandbox-image", True, f"{image} present (stub)"))
+
+
+@pytest.fixture(autouse=True)
 def _env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     root = tmp_path / "projects"
     monkeypatch.setenv("DARKOS_PROJECTS_DIR", str(root))

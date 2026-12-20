@@ -1,6 +1,6 @@
 # SBOM and dependency audit
 
-Scope: darkos 2.46.0 on branch `release/prep` (base commit `9976f88`). Lockfiles were not changed. License findings are in [LICENSES.md](LICENSES.md). The release-blocking items are in §5.
+Scope: darkos 3.0.2 (regenerated for the v3.0.2 release; earlier scans: 2.46.0 at `9976f88`). Lockfiles were not changed. License findings are in [LICENSES.md](LICENSES.md). The release-blocking items are in §5.
 
 Artifacts (all under `docs/release/sbom/`):
 
@@ -53,18 +53,18 @@ Fallback note: the remote Linux build host was unreachable during this run (both
 
 | Category | Count | Notes |
 |---|---|---|
-| Components, total | 109 | Python 65, Rust 14, Docker images 2, apt 7, external tools 21. |
-| Python locked (`uv.lock`) | 59 | 4 runtime, 1 optional-only (`pyoxigraph`, `fast`/`ontology` extras), 54 dev, test, or security tooling. |
-| Python, dev group (`[dependency-groups] dev`) | 27 | Includes packages that also belong to an extra. |
-| Python, `security` extra (`pip-audit`, `bandit`) | 36 | Includes overlaps with the dev group. |
+| Components, total | 102 | Python 58, Rust 14, Docker images 2, apt 7, external tools 21. |
+| Python locked (`uv.lock`) | 52 | 3 runtime; the rest optional (extras, dev, test or security tooling). The Python 3.10-only pins of the 2.46.0 scan are gone (`requires-python >= 3.12`). |
+| Python, dev group (`[dependency-groups] dev`) | 27 (2.46.0 scan) | Includes packages that also belong to an extra. |
+| Python, `security` extra (`pip-audit`, `bandit`) | 36 (2.46.0 scan) | Includes overlaps with the dev group. |
 | Python, unpinned in `docker/Dockerfile.*` | 6 | `black`, `flake8`, `mypy`, `pytest`, `pytest-asyncio`, `uv`. Not in the lock, so not in the audit. |
 | Rust, third-party crates (`src/darklang/Cargo.lock`) | 13 | All required (`Cargo.toml` has no dev-dependencies). Plus `darklang-core` (first-party). |
 | Docker base images | 2 | `python:3.11-slim` (Dockerfile.appliance, Dockerfile.cvm), `rust:1.83-bookworm` (Dockerfile.cvm-rust). Tag only, no digest. |
 | apt packages | 7 | `bash`, `build-essential`, `ca-certificates`, `coreutils`, `curl`, `git`, `xorriso`. Unversioned. |
 | External programs invoked at runtime | 21 | `git` required; 20 optional. Evidence per tool in the BOM (`darkos:evidence`). |
-| Dependency edges | 103 | Across 74 refs. |
+| Dependency edges | 87 | Across 67 refs. |
 
-License confidence (components with a license): 41 normalized from SPDX expressions, 12 SPDX ids from raw text, 18 from trove classifiers, 1 manual override (`colorama`, verified in wheel), and 1 first-party (`darklang-core`, Apache-2.0). No Python or Rust pin is missing license data.
+License confidence (components with a license): 38 normalized from SPDX expressions, 9 SPDX ids from raw text, 17 from trove classifiers, 1 manual override (`colorama`, verified in wheel), and 1 first-party (`darklang-core`, Apache-2.0). No Python or Rust pin is missing license data.
 
 The SBOM has no GitHub Actions. The release worktree contains none (only `.github/pull_request_template.md`). `.github/workflows/pages.yml` exists on the `main` checkout but not on `release/prep`; A7 owns it. Its pinned actions, for when it lands on this branch:
 

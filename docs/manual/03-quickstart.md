@@ -79,6 +79,11 @@ $ echo $?
 0
 ```
 
+A mock run *without* `--plan-only` goes on to synthesize tests and run the red baseline in the
+sandbox image, so build it first (`darkos image build`); with no image the run halts with
+`Red baseline invalid (exit_code=125)` and a hint to build it. darkos never pulls the image from a
+registry.
+
 (Output shape from a real mock run, abridged. A `--plan-only` run reports `Status: halted`
 but exits 0.) Delete the rehearsal project before the real run: `rm -rf ~/darkos-projects/wordfreq`.
 
@@ -95,7 +100,7 @@ the sandbox image, the DarkLang verifier and the budget. Fix any `[FAIL]` line. 
 |---|---|
 | `[FAIL] llm: no coding agent selected` | pass `--llm-cvm <agent>`, `--llm-cli claude\|agy`, or `--mock` |
 | `[FAIL] darklang: ... not found` | `darkos bootstrap --apply --build-darklang`, or add `--allow-mock-smt` |
-| `[FAIL] sandbox-image: ... not built` | `darkos bootstrap --apply --build-image` |
+| `[FAIL] sandbox-image: ... not built` | `darkos image build` (add `--lang rust` for Rust projects), or `darkos bootstrap --apply --build-image` |
 | `[FAIL] budget: no token/time/call budget` | only with all budgets set to 0; pass `--yes-unbounded` or a real limit |
 
 With `--llm-cli claude` (host CLI, tools off) the same preflight skips the `cvm` agent check.

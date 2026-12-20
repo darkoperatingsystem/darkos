@@ -161,11 +161,16 @@ def run_preflight(args: Any, project: Optional[Path] = None, need_intent: bool =
         if cvm:
             if (c := _agent_check(args)) is not None:
                 checks.append(c)
-    if not mock and (cvm or getattr(args, "executor", "auto") in ("docker", "cvm")):
-        rt = next((r for r in ("docker", "podman") if shutil.which(r)), None)
+    executor = (getattr(args, "executor", None) or "auto").lower()
+    rt = next((r for r in ("docker", "podman") if shutil.which(r)), None)
+    if not mock and (cvm or executor in ("docker", "cvm")):
         checks.append(Check("container", rt is not None, f"runtime {rt}" if rt else "no docker/podman on PATH"))
         if rt is not None:
             checks.append(_image_check(rt, _sandbox_image_for(args, profile)))
+    elif not mock and executor == "auto" and rt is not None:
+        # `auto` runs tests and the red baseline in the container whenever a runtime exists,
+        # so the image must be there too; without a runtime `auto` stops with its own error.
+        checks.append(_image_check(rt, _sandbox_image_for(args, profile)))
     if (d := _darklang_check(args)) is not None:
         checks.append(d)
     b = BudgetTracker.from_env(getattr(args, "max_tokens", None), getattr(args, "max_seconds", None),
