@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [v3.0.2] - 2026-12-19
+
+Fixes from running the public v3.0.1 release as a new user in a clean, contained VM.
+
+### Fixed
+
+- Sandbox containers run with `--pull=never`. A missing `darkos/cvm` image used to make Docker or Podman try to pull a same-named image from docker.io; it now fails at once, and the red-baseline error says to run `darkos image build`.
+- `darkos make --check` (and the preflight of every real run) checks the sandbox image under the default `--executor auto` when a container runtime is present, as it already did for `--executor docker|cvm` and `--llm-cvm`, instead of failing after the LLM spend.
+
+### Documentation
+
+- README quick start: a one-time setup step (`darkos image build`, `darkos bootstrap --apply --build-darklang`, or `--allow-mock-smt`) before `make --check`; a mock run without `--plan-only` needs the sandbox image.
+- `docs/manual/03-quickstart.md` and `docs/BOOTSTRAP.md`: same, and `--build-image --lang rust` builds only the Rust image.
+
 ## [v3.0.1] - 2026-12-19
 
 Fixes found by running the public v3.0.0 release as a new user in a clean, contained VM (Ubuntu 24.04, rootless Podman, no sibling repositories).

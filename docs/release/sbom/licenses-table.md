@@ -24,19 +24,14 @@
 | pypi | charset-normalizer | 3.5.2 | optional | MIT | raw-spdx-id | extra:security |
 | pypi | click | 8.5.1 | optional | BSD-3-Clause | normalized | group:dev |
 | pypi | colorama | 0.4.6 | optional | BSD-3-Clause | override | extra:dev,extra:security,extra:test,group:dev |
-| pypi | coverage | 7.16.2 | optional | Apache-2.0 | raw-spdx-id | group:dev |
 | pypi | coverage | 7.18.0 | optional | Apache-2.0 | raw-spdx-id | group:dev |
 | pypi | cryptography | 50.0.1 | required | Apache-2.0 OR BSD-3-Clause | normalized | runtime |
 | pypi | cyclonedx-python-lib | 11.12.0 | optional | Apache-2.0 | classifier | extra:security |
 | pypi | defusedxml | 0.7.1 | optional | PSF-2.0 | classifier | extra:security |
-| pypi | exceptiongroup | 1.3.1 | optional | MIT | classifier | extra:dev,extra:test,group:dev |
-| pypi | filelock | 4.1.0 | optional | MIT | normalized | extra:security |
 | pypi | filelock | 4.7.0 | optional | MIT | normalized | extra:security |
 | pypi | flake8 |  | optional | **UNKNOWN** | None | - |
-| pypi | grimp | 3.18 | optional | BSD-2-Clause | raw-spdx-id | group:dev |
 | pypi | grimp | 3.20 | optional | BSD-2-Clause | raw-spdx-id | group:dev |
 | pypi | idna | 3.20 | optional | BSD-3-Clause | normalized | extra:security |
-| pypi | import-linter | 2.15 | optional | BSD-2-Clause | raw-spdx-id | group:dev |
 | pypi | import-linter | 2.17 | optional | BSD-2-Clause | raw-spdx-id | group:dev |
 | pypi | iniconfig | 2.3.0 | optional | MIT | normalized | extra:dev,extra:test,group:dev |
 | pypi | librt | 0.17.0 | optional | MIT | normalized | group:dev |
@@ -54,7 +49,6 @@
 | pypi | pip-api | 0.0.35 | optional | Apache-2.0 | classifier | extra:security |
 | pypi | pip-audit | 2.10.1 | optional | Apache-2.0 | classifier | extra:security |
 | pypi | pip-requirements-parser | 32.0.1 | optional | MIT | raw-spdx-id | extra:security |
-| pypi | platformdirs | 4.12.4 | optional | MIT | normalized | extra:security |
 | pypi | platformdirs | 4.14.7 | optional | MIT | normalized | extra:security |
 | pypi | pluggy | 1.6.0 | optional | MIT | classifier | extra:dev,extra:test,group:dev |
 | pypi | py-serializable | 2.2.0 | optional | Apache-2.0 | classifier | extra:security |
@@ -73,9 +67,8 @@
 | pypi | ruff | 0.17.5 | optional | MIT | normalized | extra:dev,group:dev |
 | pypi | sortedcontainers | 2.4.0 | optional | Apache-2.0 | raw-spdx-id | extra:security |
 | pypi | stevedore | 5.10.0 | optional | Apache-2.0 | normalized | extra:security |
-| pypi | stevedore | 5.8.0 | optional | Apache-2.0 | normalized | extra:security |
-| pypi | tomli | 2.4.1 | optional | MIT | normalized | extra:dev,extra:security,extra:test,group:dev |
+| pypi | tomli | 2.4.1 | optional | MIT | normalized | extra:security |
 | pypi | tomli-w | 1.2.0 | optional | MIT | classifier | extra:security |
-| pypi | typing-extensions | 4.16.0 | required | PSF-2.0 | normalized | extra:dev,extra:security,extra:test,group:dev,runtime |
+| pypi | typing-extensions | 4.16.0 | optional | PSF-2.0 | normalized | extra:security,group:dev |
 | pypi | urllib3 | 2.8.0 | optional | MIT | normalized | extra:security |
 | pypi | uv |  | optional | **UNKNOWN** | None | - |

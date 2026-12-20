@@ -20,7 +20,7 @@ Exit status is 1 if any check is `fail`, otherwise 0. Warnings never fail the ru
 | `--agents claude,agy,cursor,codex` | Scope the agent checks |
 | `--build-darklang` | With `--apply`: `cargo build --release` of `src/darklang` (target dir is repo-relative; off by default) |
 | `--build-image` | With `--apply`: build the sandbox image (`darkos/cvm:latest`, or `darkos/cvm-rust:latest` with `--lang rust`) if it is not present |
-| `--lang LANG` | With `--build-image`: the language profile of the image (for example `rust`) |
+| `--lang LANG` | With `--build-image`: the language profile of the image (for example `rust`). Builds only that image; the Python profile, including the README demo, needs `darkos/cvm:latest`, so run `--build-image` once without `--lang` too |
 | `--update-registry` / `--no-update-registry` | With `--apply`: refresh the optional tool registry (default on; skipped when no registry script is configured) |
 | `--set-default-agent AGENT` | With `--apply`: record the agent `darkos make` uses by default |
 

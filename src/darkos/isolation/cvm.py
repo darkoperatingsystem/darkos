@@ -194,6 +194,9 @@ class CVMExecutor(BaseExecutor):
             self.container_runtime,
             "run",
             "--rm",
+            # Sandbox images are built locally (`darkos image build`); never fetch a same-named
+            # image from a registry, and fail fast with "image not known" when it is missing.
+            "--pull=never",
             "--name",
             container_name,
             "-v",

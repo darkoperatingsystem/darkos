@@ -1,15 +1,27 @@
 """Steering fixes: finish reason, heartbeat, watch rendering."""
 
 import argparse
+import threading
 import time
 
 from darkos.commands.steer_cmd import WatchCommand, render_event
 from darkos.steer import RunDir, SteeredClient
 
 
-class SlowClient:
+class UntilBeatsClient:
+    """Stays "in flight" until it has seen `n` heartbeats (bounded), so the test does not depend
+    on how many 0.1 s intervals fit into a fixed sleep on a loaded machine."""
+
+    def __init__(self, n=2, limit_s=10.0):
+        self.n, self.limit_s, self.seen, self.enough = n, limit_s, [], threading.Event()
+
+    def on_progress(self, elapsed):
+        self.seen.append(elapsed)
+        if len(self.seen) >= self.n:
+            self.enough.set()
+
     def complete(self, system_prompt, user_prompt, temperature=0.2, json_output=True, fallback=None):
-        time.sleep(0.35)
+        assert self.enough.wait(self.limit_s), f"saw {len(self.seen)} heartbeats in {self.limit_s}s"
         return {"files": []}
 
 
@@ -44,12 +56,12 @@ def test_render_event_progress_line():
 
 def test_heartbeat_emitted_while_call_in_flight(tmp_path):
     run = RunDir.create(tmp_path)
-    seen = []
-    c = SteeredClient(SlowClient(), run, heartbeat_s=0.1, on_progress=seen.append)
+    inner = UntilBeatsClient(n=2)
+    c = SteeredClient(inner, run, heartbeat_s=0.1, on_progress=inner.on_progress)
     c.complete("s", "u")
     beats = [e for e in run.events() if e["kind"] == "llm_call_progress"]
     assert len(beats) >= 2 and beats[0]["payload"]["elapsed_s"] >= 0 and "client" in beats[0]["payload"]
-    assert len(seen) == len(beats) or len(seen) >= 2
+    assert len(inner.seen) == len(beats)
     n = len(run.events())
     time.sleep(0.3)
     assert len(run.events()) == n  # thread stopped
