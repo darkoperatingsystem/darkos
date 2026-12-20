@@ -45,7 +45,7 @@ def test_cvm_image_builder_dockerfile_resolution():
     assert df.name in ("Dockerfile.cvm", "Dockerfile.appliance", "Dockerfile")
 
     appliance_df = CVMImageBuilder.generate_appliance_dockerfile()
-    assert "FROM python:3.11-slim" in appliance_df
+    assert "FROM docker.io/library/python:3.11-slim" in appliance_df
     assert "ENTRYPOINT [\"darkos\", \"birth\"]" in appliance_df
 
 

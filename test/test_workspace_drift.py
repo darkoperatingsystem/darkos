@@ -87,6 +87,8 @@ def test_drift_head_match_and_mismatch(tmp_path: Path):
     target_repo = target / "systems-programming" / "flowscope"
     target_repo.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["git", "clone", str(source / "flowscope"), str(target_repo)], check=True, stdout=subprocess.PIPE)
+    subprocess.run(["git", "config", "user.name", "Test"], cwd=str(target_repo), check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=str(target_repo), check=True)
 
     detector = WorkspaceDriftDetector()
     drift_map, _ = detector.detect_drift(target_root=target, source_root=source)

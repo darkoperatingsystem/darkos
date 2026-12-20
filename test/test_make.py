@@ -212,6 +212,14 @@ def test_default_budget_applied_and_check_does_not_create_project(_env: Path, ca
     assert "no coding agent" in capsys.readouterr().out
 
 
+def test_check_needs_no_spec(_env: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    # README quick start step 3: `darkos make --check --llm-cli claude` is a preflight with no spec
+    assert main(["make", "--check", "--llm-cli", "claude", "--allow-mock-smt"]) == 0
+    assert "Preflight" in capsys.readouterr().out and not _env.exists()
+    assert main(["make", "--llm-cli", "claude"]) == 2  # a real run still needs a spec
+    assert "empty spec" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("status,code,needle", [
     ("shipped", 0, "darkos approve --latest --repo"),
     ("halted", 1, "adjust planning/INTENT.md"),

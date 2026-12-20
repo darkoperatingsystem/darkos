@@ -4,4 +4,4 @@ The public roadmap is [`ROADMAP.md`](../ROADMAP.md) at the repository root. This
 
 ### Milestone 3.0: Public release
 
-Shipped as `v3.0.0`. See [`docs/CHANGELOG.md`](../docs/CHANGELOG.md).
+Shipped as `v3.0.0`; current release `v3.0.1`. See [`docs/CHANGELOG.md`](../docs/CHANGELOG.md).

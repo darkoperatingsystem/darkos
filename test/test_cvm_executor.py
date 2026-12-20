@@ -188,8 +188,8 @@ def test_cvm_argument_generation(tmp_path: Path):
     assert "-w" in args
     assert "/workspace" in args
 
-    # Non-root user mapping
-    assert "--user" in args
+    # Non-root user mapping: docker gets --user uid:gid, rootless podman keeps the caller's id
+    assert "--user" in args if args[0] == "docker" else "--userns=keep-id" in args
 
     # Resource caps
     assert "--memory" in args

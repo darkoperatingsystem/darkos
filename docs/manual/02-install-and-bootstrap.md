@@ -93,7 +93,7 @@ darkos bootstrap (check)
 [ok  ] agents-usable      ready: claude, agy, cursor, codex
 [warn] darklang           darklang binary not found (native tier only)
                           fix: darkos bootstrap --apply --build-darklang
-[ok  ] tool-registry      ~/.local/share/swe-skills/tool-registry.json (0.3 days old; darkos and cvm present)
+[ok  ] tool-registry      ~/.local/share/darkos/tool-registry.json (0.3 days old; darkos present)
 [ok  ] projects-dir       ~/darkos-projects
 [warn] ci-receipts        DARKOS_RECEIPT_DIR / DARKOS_RECEIPT_SIGNERS not configured (needed by `darkos approve` on darkos itself)
                           fix: see docs/CI_RECEIPTS.md (one-time administrator setup)
@@ -115,11 +115,11 @@ The exit status is 1 if any check is `fail`, otherwise 0. Warnings never fail th
 | `container-runtime` | neither `docker` nor `podman` answers `info` within the probe timeout | |
 | `sandbox-image` | never | `darkos/cvm:latest` is not built (generated tests run in it) |
 | `darkos-cli` | never | `darkos` is not on `PATH`, or `darkos make --help` fails (stale install) |
-| `cvm` | not found (env `CVM_BIN`, tool registry, `PATH`) or `--version` fails | |
+| `cvm` | never | not found (env `CVM_BIN`, tool registry, `PATH`) or `--version` fails; optional, only `--llm-cvm` needs it |
 | `agent:<name>` | never | CLI missing, or no subscription login |
 | `agents-usable` | no selected agent has both its CLI and a subscription login | |
 | `darklang` | never | verifier binary not found |
-| `tool-registry` | never | file missing, older than 7 days, or lacks `darkos`/`cvm` |
+| `tool-registry` | never | file missing while a registry script is configured, older than 7 days, or lacks `darkos` (skipped when no registry is configured) |
 | `projects-dir` | exists but is not writable | does not exist |
 | `ci-receipts` | never | `DARKOS_RECEIPT_DIR` / `DARKOS_RECEIPT_SIGNERS` not set |
 
@@ -156,10 +156,11 @@ a message and exits 2).
 > `darkos make` and `darkos build` do not read it yet: you still choose the agent on each run
 > with `--llm-cvm` or `--llm-cli` (or `--mock`).
 
-The registry step exists because darkos looks for `cvm` through a tool registry
-(`~/.local/share/swe-skills/tool-registry.json`, override with `DARKOS_TOOL_REGISTRY`; the
-script that refreshes it is found through `DARKOS_TOOL_REGISTRY_SCRIPT`). If you keep `cvm`
-on your `PATH` or in `CVM_BIN` you do not need the registry.
+The registry step is optional. darkos can look tools such as `cvm` up in a tool registry
+(`~/.local/share/darkos/tool-registry.json`, override with `DARKOS_TOOL_REGISTRY`; the
+script that refreshes it is `DARKOS_TOOL_REGISTRY_SCRIPT` or a `tool-registry` command on `PATH`). With no script
+configured the sync is skipped, and tools on your `PATH` or in `CVM_BIN` are used directly.
+`cvm` itself is only needed for `--llm-cvm`; `--llm-cli` runs do not use it.
 
 ## The cvm sandbox and the docker images
 

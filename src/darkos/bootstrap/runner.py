@@ -110,7 +110,7 @@ def run(mode: str = "check", agents: Sequence[str] = DEFAULT_AGENTS, projects: O
 
     if update_registry:
         res = registry_sync.sync()
-        report.actions.append(Action("registry-sync", "ok" if res.ok else "fail", res.detail))
+        report.actions.append(Action("registry-sync", "skipped" if res.skipped else ("ok" if res.ok else "fail"), res.detail))
     else:
         report.actions.append(Action("registry-sync", "skipped", "--no-update-registry"))
 

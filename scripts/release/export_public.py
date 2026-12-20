@@ -10,12 +10,16 @@ With --publish it commits the tree to the public repository:
   * if the public repository has no commits, the tree becomes its first and
     only commit (no upstream history is carried over);
   * otherwise the tree replaces the previous release as one new commit on top.
+With --base, a new --branch starts from the public --base branch, so the
+release lands through a pull request; tag the merge commit afterwards.
 It never force-pushes and never uses --mirror.
 
 Usage:
     scripts/release/export_public.py --out DIR [--ref REF]
     scripts/release/export_public.py --out DIR --publish URL --message "Release v3.0.0" \
         --author "Bill Sommers <bil@bilism.org>" [--branch main] [--tag v3.0.0]
+    scripts/release/export_public.py --out DIR --publish URL --message "Release v3.1.0" \
+        --author "Bill Sommers <bil@bilism.org>" --branch release/v3.1.0 --base main
 """
 from __future__ import annotations
 
@@ -158,17 +162,27 @@ def gate(out: Path) -> None:
     shutil.rmtree(out / ".git")
 
 
-def publish(out: Path, url: str, branch: str, message: str, author: str, tag: str | None) -> None:
+def remote_has_branch(url: str, branch: str) -> bool:
+    return subprocess.run(["git", "ls-remote", "--exit-code", "--heads", url, branch],
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+
+
+def publish(out: Path, url: str, branch: str, message: str, author: str, tag: str | None,
+            base: str | None = None) -> None:
     name, _, email = author.partition("<")
     env = {**os.environ,
            "GIT_AUTHOR_NAME": name.strip(), "GIT_AUTHOR_EMAIL": email.rstrip(">").strip(),
            "GIT_COMMITTER_NAME": name.strip(), "GIT_COMMITTER_EMAIL": email.rstrip(">").strip()}
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         work = Path(tmp) / "public"
-        has_history = subprocess.run(["git", "ls-remote", "--exit-code", "--heads", url, branch],
-                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
-        if has_history:
+        if remote_has_branch(url, branch):
             run("git", "clone", "-q", "--branch", branch, url, str(work))
+        elif base:
+            if not remote_has_branch(url, base):
+                sys.exit(f"export_public: base branch {base} not found in {url}")
+            run("git", "clone", "-q", "--branch", base, url, str(work))
+            run("git", "switch", "-q", "-c", branch, cwd=work)
+        if work.exists():
             for child in work.iterdir():
                 if child.name != ".git":
                     shutil.rmtree(child) if child.is_dir() and not child.is_symlink() else child.unlink()
@@ -184,10 +198,13 @@ def publish(out: Path, url: str, branch: str, message: str, author: str, tag: st
         run("git", "-c", "commit.gpgsign=false", "commit", "-q", "-m", message, cwd=work, env=env)
         if tag:
             run("git", "-c", "tag.gpgsign=false", "tag", "-a", tag, "-m", message, cwd=work, env=env)
-        run("git", "push", "-q", "origin", branch, cwd=work)
+        run("git", "push", "-q", "-u", "origin", branch, cwd=work)
         if tag:
             run("git", "push", "-q", "origin", f"refs/tags/{tag}", cwd=work)
         print(f"export_public: published {branch}{' and ' + tag if tag else ''} to {url}")
+        if base and base != branch:
+            print(f"export_public: open a pull request from {branch} into {base}, merge it, "
+                  f"then tag the merge commit")
 
 
 def main() -> int:
@@ -196,20 +213,26 @@ def main() -> int:
     ap.add_argument("--out", type=Path, required=True, help="empty directory for the exported tree")
     ap.add_argument("--no-gate", action="store_true", help="skip the sensitive-content and link checks")
     ap.add_argument("--publish", metavar="URL", help="public repository to commit and push to")
-    ap.add_argument("--branch", default="main")
+    ap.add_argument("--branch", default="main", help="public branch to commit to (default main)")
+    ap.add_argument("--base", help="existing public branch to start --branch from when --branch is new; "
+                                   "use with a release branch to land the export through a pull request")
     ap.add_argument("--message", help="commit message for --publish")
     ap.add_argument("--author", help='"Name <email>" for the public commit (required with --publish)')
     ap.add_argument("--tag", help="annotated tag to create and push with --publish")
     args = ap.parse_args()
     if args.publish and not (args.message and args.author):
         ap.error("--publish needs --message and --author")
+    if args.base and not args.publish:
+        ap.error("--base needs --publish")
+    if args.base and args.base != args.branch and args.tag:
+        ap.error("--tag cannot be used with --base: tag the merge commit after the pull request merges")
     dropped = export_tree(args.ref, args.out, load_patterns(EXCLUDE_FILE))
     print(f"export_public: exported {args.ref} to {args.out}; dropped {len(dropped)} paths: {', '.join(dropped)}")
     if not args.no_gate:
         gate(args.out)
         print("export_public: sensitive-content scan and link check passed")
     if args.publish:
-        publish(args.out, args.publish, args.branch, args.message, args.author, args.tag)
+        publish(args.out, args.publish, args.branch, args.message, args.author, args.tag, args.base)
     return 0
 
 

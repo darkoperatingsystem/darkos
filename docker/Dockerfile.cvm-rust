@@ -8,7 +8,7 @@
 # crates at run time require checked-in vendor/ + .cargo/config.toml AND
 # explicit --allow-network (or a future --allow-crates). No default crates.io.
 
-FROM rust:1.83-bookworm
+FROM docker.io/library/rust:1.83-bookworm
 
 ENV DEBIAN_FRONTEND=noninteractive \
     CARGO_HOME=/usr/local/cargo \

@@ -1,7 +1,7 @@
 # Operational State: DarkOS
 
 **Last Updated:** 2026-12-19  
-**Active Milestone:** v3.0.0 public release  
+**Active Milestone:** v3.0.1 patch release  
 **Active Phase:** Plan B exit (real-client multi-module dogfood)  
 **Current Status:** [released]  
 **Active Plan:** `../ROADMAP.md`
