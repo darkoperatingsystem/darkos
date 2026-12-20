@@ -1,7 +1,10 @@
-"""Keep the local tool registry (swe-skills ``scripts/tool-registry.py``) in step with darkos.
+"""Keep an optional local tool registry in step with darkos.
 
-darkos lives outside the default ``~/src`` scan root, so it is passed as an extra
-``--root``. After the update the ``darkos`` and ``cvm`` entries are verified.
+The registry is maintained by an external ``tool-registry.py`` script, found via
+``DARKOS_TOOL_REGISTRY_SCRIPT`` (or a legacy default location). Without the script the sync is
+skipped: darkos then finds tools on PATH or via their ``*_BIN`` variables. darkos lives outside
+the default ``~/src`` scan root, so it is passed as an extra ``--root``; after the update the
+``darkos`` entry is verified (``cvm`` is optional and only reported).
 """
 
 from __future__ import annotations
@@ -17,7 +20,7 @@ from typing import List, Optional, Sequence
 from .. import toolreg
 
 ENV_SCRIPT = "DARKOS_TOOL_REGISTRY_SCRIPT"
-REQUIRED = ("darkos", "cvm")
+REQUIRED = ("darkos",)
 
 
 @dataclass
@@ -26,6 +29,7 @@ class SyncResult:
     detail: str
     script: Optional[Path] = None
     missing: List[str] = field(default_factory=list)
+    skipped: bool = False
 
 
 def find_script() -> Optional[Path]:
@@ -33,7 +37,7 @@ def find_script() -> Optional[Path]:
     if env:
         p = Path(env).expanduser()
         return p if p.is_file() else None
-    p = Path.home() / "src" / "swe-skills-2" / "scripts" / "tool-registry.py"
+    p = Path.home() / "src" / "swe-skills-2" / "scripts" / "tool-registry.py"  # legacy default location
     return p if p.is_file() else None
 
 
@@ -54,7 +58,7 @@ def verify(registry: Optional[Path] = None) -> List[str]:
 def sync(roots: Optional[Sequence[Path]] = None, timeout: float = 120.0) -> SyncResult:
     script = find_script()
     if script is None:
-        return SyncResult(False, f"tool-registry.py not found (set {ENV_SCRIPT} or check out swe-skills-2 under ~/src)")
+        return SyncResult(True, f"no tool-registry script (optional; set {ENV_SCRIPT} to use one)", skipped=True)
     use_roots = list(roots) if roots is not None else default_roots()
     cmd = [sys.executable, str(script), "--json", "update"]
     for r in use_roots:
@@ -77,4 +81,4 @@ def sync(roots: Optional[Sequence[Path]] = None, timeout: float = 120.0) -> Sync
     missing = verify(target)
     if missing:
         return SyncResult(False, f"registry updated{count} but missing/unavailable: {', '.join(missing)}", script, missing)
-    return SyncResult(True, f"registry updated{count}; darkos and cvm present", script)
+    return SyncResult(True, f"registry updated{count}; darkos present", script)

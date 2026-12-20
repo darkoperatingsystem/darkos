@@ -42,6 +42,9 @@ class Console:
                 fh.write(line + "\n")
 
 
+EMPTY_SPEC = "empty spec: pass the prose as an argument or with --from FILE|-"
+
+
 def read_prose(args: Any) -> Tuple[Optional[str], str]:
     """Prose from the positional arg or --from FILE|-. Returns (prose, error)."""
     src, pos = getattr(args, "from_file", None), getattr(args, "prose", None)
@@ -55,7 +58,7 @@ def read_prose(args: Any) -> Tuple[Optional[str], str]:
     else:
         text = pos or ""
     if not text.strip():
-        return None, "empty spec: pass the prose as an argument or with --from FILE|-"
+        return None, EMPTY_SPEC
     if len(text) > MAX_PROSE_CHARS:
         return None, f"spec too large ({len(text)} chars, max {MAX_PROSE_CHARS})"
     return text, ""
@@ -228,7 +231,8 @@ def _validate_lang(args: Any) -> Optional[Tuple[Any, str]]:
 def run_make(args: Any) -> int:
     out = Console()
     prose, err = read_prose(args)
-    if prose is None:
+    # `make --check` is a preflight that creates nothing, so it needs no spec (docs/MAKE.md).
+    if prose is None and not (getattr(args, "check", False) and err == EMPTY_SPEC):
         out(f"error: {err}")
         return EXIT_USAGE
     profile, lang_id = _resolve_lang(args, project=None)  # exit 2 on unknown/unavailable lang
@@ -239,6 +243,9 @@ def run_make(args: Any) -> int:
     if getattr(args, "check", False) or not preflight_ok(checks):
         out("Preflight:\n" + render_checks(checks))
         return 0 if preflight_ok(checks) else EXIT_FAILED
+    if prose is None:  # only `--check` gets this far without a spec, and it returned above
+        out(f"error: {err}")
+        return EXIT_USAGE
     pr: ProjectResult = resolve_project(prose, into=getattr(args, "into", None), name=getattr(args, "name", "") or "",
                                         resume=bool(getattr(args, "resume", False)), lang=lang_id)
     if not pr.ok:

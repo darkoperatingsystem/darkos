@@ -133,7 +133,7 @@ class CVMImageBuilder:
     def generate_appliance_dockerfile(cls) -> str:
         """Generates the hermetic appliance Dockerfile text."""
         return """# DarkOS Autonomous Appliance Image (Standard 41)
-FROM python:3.11-slim
+FROM docker.io/library/python:3.11-slim
 
 ENV DEBIAN_FRONTEND=noninteractive \\
     PYTHONDONTWRITEBYTECODE=1 \\

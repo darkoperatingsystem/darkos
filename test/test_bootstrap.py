@@ -116,9 +116,11 @@ def test_cvm_found_via_registry_and_version(box: Dict[str, Path]) -> None:
     st = checks.check_cvm()
     assert st.status == "ok" and "1.2.0" in st.detail
     _exe(box["cvm_dir"] / "cvm", "exit 3")
-    assert checks.check_cvm().status == "fail"
+    assert checks.check_cvm().status == "warn"
     (box["cvm_dir"] / "cvm").unlink()
-    assert checks.check_cvm().status == "fail"
+    st = checks.check_cvm()
+    # cvm is optional (only --llm-cvm needs it) and the hint names no private checkout path
+    assert st.status == "warn" and "optional" in st.detail and "~/src" not in st.fix_hint
 
 
 def test_cvm_env_override(box: Dict[str, Path], monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
@@ -202,7 +204,14 @@ def test_registry_freshness(box: Dict[str, Path]) -> None:
     box["registry"].write_text(json.dumps({"tools": [{"name": "cvm", "path": "/x"}]}), encoding="utf-8")
     assert "darkos" in checks.check_registry().detail
     box["registry"].unlink()
-    assert checks.check_registry().status == "warn"
+    assert checks.check_registry().status == "skipped"  # no registry script: the registry is optional
+
+
+def test_registry_missing_with_script_is_fixable(box: Dict[str, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv(registry_sync.ENV_SCRIPT, str(_exe(tmp_path / "tool-registry.py", "exit 0")))
+    box["registry"].unlink()
+    st = checks.check_registry()
+    assert st.status == "warn" and st.fixable
 
 
 def test_projects_dir(box: Dict[str, Path], monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
@@ -280,11 +289,12 @@ def test_registry_sync_reports_missing_entries(box: Dict[str, Path], tmp_path: P
     script = _fake_script(tmp_path, 'import json, os\njson.dump({"tools": [{"name": "cvm", "path": "/nonexistent", "available": False}]}, open(os.environ["SWE_SKILLS_TOOL_REGISTRY_PATH"], "w"))\nprint("{}")\n')
     monkeypatch.setenv(registry_sync.ENV_SCRIPT, str(script))
     res = registry_sync.sync()
-    assert not res.ok and set(res.missing) == {"darkos", "cvm"}
+    assert not res.ok and set(res.missing) == {"darkos"}  # cvm is optional
 
 
 def test_registry_sync_script_failure_and_absent(box: Dict[str, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    assert not registry_sync.sync().ok  # no script under fake HOME
+    absent = registry_sync.sync()  # no script under fake HOME: skipped, not a failure
+    assert absent.ok and absent.skipped and "swe-skills" not in absent.detail
     script = _fake_script(tmp_path, "import sys\nsys.stderr.write('boom\\n')\nsys.exit(4)\n")
     monkeypatch.setenv(registry_sync.ENV_SCRIPT, str(script))
     res = registry_sync.sync()

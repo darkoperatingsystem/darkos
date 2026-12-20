@@ -19,7 +19,9 @@ Exit status is 1 if any check is `fail`, otherwise 0. Warnings never fail the ru
 | `--projects-dir DIR` | Projects directory (default `$DARKOS_PROJECTS_DIR`, else `~/darkos-projects`) |
 | `--agents claude,agy,cursor,codex` | Scope the agent checks |
 | `--build-darklang` | With `--apply`: `cargo build --release` of `src/darklang` (target dir is repo-relative; off by default) |
-| `--update-registry` / `--no-update-registry` | With `--apply`: refresh the tool registry (default on) |
+| `--build-image` | With `--apply`: build the sandbox image (`darkos/cvm:latest`, or `darkos/cvm-rust:latest` with `--lang rust`) if it is not present |
+| `--lang LANG` | With `--build-image`: the language profile of the image (for example `rust`) |
+| `--update-registry` / `--no-update-registry` | With `--apply`: refresh the optional tool registry (default on; skipped when no registry script is configured) |
 | `--set-default-agent AGENT` | With `--apply`: record the agent `darkos make` uses by default |
 
 ## Checks
@@ -30,11 +32,11 @@ Exit status is 1 if any check is `fail`, otherwise 0. Warnings never fail the ru
 | `git` | no `git` | no `user.name`/`user.email` |
 | `gh` | never | missing or not authenticated |
 | `container-runtime` | neither docker nor podman answers `info` within 10 s | |
-| `cvm` | not found (env `CVM_BIN`, tool registry, PATH) or `--version` fails | |
+| `cvm` | never | not found (env `CVM_BIN`, tool registry, PATH) or `--version` fails; optional, only `--llm-cvm` needs it |
 | `agent:<name>` | never | CLI missing, or no subscription login |
 | `agents-usable` | no selected agent has both CLI and subscription login | |
 | `darklang` | never | binary not found (needed by the native tier) |
-| `tool-registry` | never | file missing, older than 7 days, or lacks `darkos`/`cvm` |
+| `tool-registry` | never | file missing while a registry script is configured, older than 7 days, or lacks `darkos` (skipped when no registry is configured) |
 | `projects-dir` | exists but is not writable | does not exist |
 | `ci-receipts` | never | `DARKOS_RECEIPT_DIR` / `DARKOS_RECEIPT_SIGNERS` not set (see [CI_RECEIPTS.md](CI_RECEIPTS.md)) |
 
@@ -52,4 +54,6 @@ Never: install system packages, log in to anything, touch credentials, create us
 
 ## Registry sync
 
-darkos lives outside the default `~/src` scan root, so `--apply` runs `tool-registry.py update --root ~/src --root ~/darkos` and then verifies that `darkos` and `cvm` are present and available. The script is found via `DARKOS_TOOL_REGISTRY_SCRIPT`, else `~/src/swe-skills-2/scripts/tool-registry.py`. The registry file is `~/.local/share/swe-skills/tool-registry.json` (override `DARKOS_TOOL_REGISTRY`; the same path is passed to the script).
+The tool registry is optional. Without it, darkos finds tools on `PATH` or through their `*_BIN` variables (`CVM_BIN`, `DARKLANG_BIN`), and `--apply` reports the registry sync as skipped.
+
+If you keep a registry, point `DARKOS_TOOL_REGISTRY_SCRIPT` at your `tool-registry.py`. `--apply` then runs `tool-registry.py update --root ~/src --root ~/darkos` (darkos lives outside the default `~/src` scan root) and verifies that `darkos` is present; `cvm` is reported but not required. The registry file is `~/.local/share/swe-skills/tool-registry.json` (override `DARKOS_TOOL_REGISTRY`; the same path is passed to the script).

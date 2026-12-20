@@ -4,6 +4,7 @@ Tests user-space ext4 population, qcow2 conversion, Cloud-Init generation, and t
 """
 
 from pathlib import Path
+import shutil
 import tempfile
 import pytest
 
@@ -14,6 +15,12 @@ from darkos.control.kvm import (
     DiskBuildResult,
 )
 from darkos.control.image import ToolchainMissingError
+
+# Building real disk images needs the host toolchain; `darkos doctor` lists it as optional.
+needs_disk_tools = pytest.mark.skipif(
+    not (shutil.which("qemu-img") and shutil.which("mkfs.ext4")),
+    reason="qemu-img and mkfs.ext4 (qemu-utils, e2fsprogs) not installed",
+)
 
 
 def test_cloud_init_generator_schemas() -> None:
@@ -81,6 +88,7 @@ def test_cvm_disk_image_builder_ext4() -> None:
         assert "mke2fs" in cmd[0]
 
 
+@needs_disk_tools
 def test_cvm_disk_image_builder_qcow2() -> None:
     with tempfile.TemporaryDirectory() as td:
         rootfs = Path(td) / "rootfs"
@@ -101,6 +109,7 @@ def test_cvm_disk_image_builder_qcow2() -> None:
         assert qcow2_size < (5 * 1024 * 1024)  # Less than 5MB
 
 
+@needs_disk_tools
 def test_cvm_disk_image_builder_full_pipeline() -> None:
     with tempfile.TemporaryDirectory() as td:
         rootfs = Path(td) / "rootfs"
@@ -174,6 +183,7 @@ def test_darkos_kvm_cli_probe(capsys: pytest.CaptureFixture) -> None:
     assert "status" in captured.out
 
 
+@needs_disk_tools
 def test_darkos_kvm_cli_build(capsys: pytest.CaptureFixture) -> None:
     import argparse
     from darkos.commands.kvm import KvmCommand

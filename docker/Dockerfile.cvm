@@ -2,7 +2,7 @@
 # Base: python:3.11-slim
 # Purpose: Isolated, hermetic execution sandbox for Dark Factory verification & test suites
 
-FROM python:3.11-slim
+FROM docker.io/library/python:3.11-slim
 
 # Non-interactive and unbuffered environment configuration
 ENV DEBIAN_FRONTEND=noninteractive \

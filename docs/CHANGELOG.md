@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [v3.0.1] - 2026-12-19
+
+Fixes found by running the public v3.0.0 release as a new user in a clean, contained VM (Ubuntu 24.04, rootless Podman, no sibling repositories).
+
+### Fixed
+
+- `darkos bootstrap`: `cvm` is optional. A missing or broken `cvm` is a warning, not a failure, and the hint no longer points at a private checkout path; only `--llm-cvm` (or `DARKOS_LLM_PROVIDER=cvm`) needs it.
+- `darkos bootstrap`: the tool registry is optional. With no registry script configured, `--apply` reports the registry sync as skipped instead of failing, and the `tool-registry` check is skipped; the registry now requires only a `darkos` entry. Messages no longer name a sibling repository.
+- Sandbox images name their base images in full (`docker.io/library/...`), so `darkos image build` and `bootstrap --apply --build-image` work on Podman hosts without unqualified-search registries.
+- `darkos make --check` runs the preflight without a spec, as the README quick start and `docs/MAKE.md` show; it used to stop with "empty spec".
+- Tests that depended on the host now pass or skip on a clean machine: the container-argument test accepts Podman's `--userns=keep-id`, disk-image tests skip without `qemu-img`/`mkfs.ext4`, and the workspace-drift test sets a git identity in its cloned repo.
+
+### Documentation
+
+- `docs/BOOTSTRAP.md` documents `--build-image` and `--lang`, and describes the registry and `cvm` as optional.
+
 ## [v3.0.0] - 2026-12-19
 
 First public release, licensed under Apache-2.0 (`LICENSE`). It covers everything since `v2.46.0` (dated in source, never tagged; Milestone 66 is listed there): Milestones 68-70, the A+ quality program, Uplift Phases 0.1-0.5, `darkos make` / `build` / `bootstrap`, run budgets, the language-profile seam with the Rust profile, and dependency-aware plans with amendment and steering (B1-B3.4). The `v2.46.0` heading in earlier drafts of this file was never tagged; its content is folded in here.

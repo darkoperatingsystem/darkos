@@ -138,15 +138,19 @@ def check_cli() -> Step:
     return Step("darkos-cli", OK, f"{exe} runs `make`")
 
 
+CVM_OPTIONAL = "optional: only `--llm-cvm` (or DARKOS_LLM_PROVIDER=cvm) runs agents through cvm"
+
+
 def check_cvm() -> Step:
+    """cvm is an optional backend; `darkos make --llm-cli ...` and the container executor do not need it."""
     exe = toolreg.resolve_executable("cvm", "CVM_BIN", relative="cvm")
     if exe is None:
-        return Step("cvm", FAIL, "cvm not found (env CVM_BIN, tool registry, PATH)",
-                    "check out cvm under ~/src/ai/projects/cvm, then `darkos bootstrap --apply` to refresh the registry",
-                    fixable=False)
+        return Step("cvm", WARN, f"cvm not found ({CVM_OPTIONAL})",
+                    "only if you use --llm-cvm: put cvm on PATH or set CVM_BIN", fixable=False)
     rc, out = _probe([str(exe), "--version"])
     if rc != 0:
-        return Step("cvm", FAIL, f"{exe}: `--version` failed ({_first_line(out) or 'no output'})", "repair the cvm checkout")
+        return Step("cvm", WARN, f"{exe}: `--version` failed ({_first_line(out) or 'no output'}; {CVM_OPTIONAL})",
+                    "repair the cvm install or unset CVM_BIN")
     return Step("cvm", OK, f"{exe}: {_first_line(out)}")
 
 
@@ -204,17 +208,23 @@ def check_darklang() -> Step:
 
 
 def check_registry() -> Step:
+    """The tool registry is optional: without one, tools are found on PATH or via their *_BIN variables."""
+    from . import registry_sync
+
     path = toolreg.registry_path()
     if not path.is_file():
+        if registry_sync.find_script() is None:
+            return Step("tool-registry", SKIPPED,
+                        "no tool registry (optional; tools are found on PATH or via CVM_BIN/DARKLANG_BIN)")
         return Step("tool-registry", WARN, f"{path} missing", "darkos bootstrap --apply", fixable=True)
     age_days = (time.time() - path.stat().st_mtime) / 86400.0
     names = {str(t.get("name", "")).lower() for t in toolreg.load_registry(path)}
-    missing = [n for n in ("darkos", "cvm") if n not in names]
+    missing = [n for n in registry_sync.REQUIRED if n not in names]
     if missing:
         return Step("tool-registry", WARN, f"{path} lacks entries: {', '.join(missing)}", "darkos bootstrap --apply", fixable=True)
     if age_days > REGISTRY_STALE_DAYS:
         return Step("tool-registry", WARN, f"{path} is {age_days:.0f} days old", "darkos bootstrap --apply", fixable=True)
-    return Step("tool-registry", OK, f"{path} ({age_days:.1f} days old; darkos and cvm present)")
+    return Step("tool-registry", OK, f"{path} ({age_days:.1f} days old; darkos present)")
 
 
 def projects_dir(override: Optional[Path] = None) -> Path:
