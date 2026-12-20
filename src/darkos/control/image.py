@@ -18,6 +18,37 @@ from .init import RepositoryScaffolder
 from .paths import find_factory_root
 
 
+# Upper bound for the one-off start after a build (the slow part is a one-time image copy).
+WARM_TIMEOUT_S = 900.0
+
+
+def warm_image(tag: str, runtime: str, timeout_s: float = WARM_TIMEOUT_S) -> str:
+    """Start a freshly built image once, with the sandbox's own run flags.
+
+    Rootless Podman makes an id-mapped copy of an image the first time it runs it with
+    `--userns=keep-id` (81 s on a 6-vCPU VM, then about 1 s). Without this step that copy
+    happened inside the first red-baseline run and hit its timeout. Never fails the build:
+    returns a one-line note for the build output.
+    """
+    import tempfile
+    import time
+
+    from ..isolation.cvm import CVMExecutor
+
+    t0 = time.monotonic()
+    try:
+        with tempfile.TemporaryDirectory(prefix="darkos-warm-") as d:
+            r = CVMExecutor(image=tag, container_runtime=Path(runtime).name).run_command(
+                "true", cwd=d, timeout_seconds=timeout_s)
+    except Exception as exc:  # noqa: BLE001 - a warm-up problem must not fail a good build
+        return f"warning: could not start {tag} once after the build ({exc}); the first sandbox run may be slow"
+    secs = time.monotonic() - t0
+    if r.get("exit_code") != 0:
+        tail = (str(r.get("stderr") or "").strip().splitlines() or ["no output"])[-1]
+        return f"warning: first start of {tag} exited {r.get('exit_code')} after {secs:.0f}s: {tail}"
+    return f"warmed {tag}: first container start took {secs:.0f}s"
+
+
 @dataclass
 class ImageBuildResult:
     """Telemetry report from container image build execution."""
@@ -206,12 +237,15 @@ CMD ["--workspace", "/workspace", "--auto-update"]
                         error=push_res.stderr or "Failed to push image to registry",
                     )
 
+            output = res.stdout
+            if res.returncode == 0:
+                output = (output.rstrip("\n") + "\n" if output.strip() else "") + warm_image(tag, runtime_cmd)
             return ImageBuildResult(
                 tag=tag,
                 dockerfile=dockerfile_path,
                 success=res.returncode == 0,
                 command=cmd,
-                output=res.stdout,
+                output=output,
                 error=res.stderr if res.returncode != 0 else None,
             )
         except Exception as e:

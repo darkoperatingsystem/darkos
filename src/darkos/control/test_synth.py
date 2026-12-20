@@ -17,6 +17,9 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from .synthesizer import is_protected_test_path
 from ..langs.registry import get_default_profile
 
+# Default limit for one red-baseline run (host or container) when no test timeout is configured.
+RED_BASELINE_TIMEOUT_S = 60.0
+
 # docker/podman wording when `--pull=never` meets a missing image (exit 125).
 _MISSING_IMAGE_RE = re.compile(r"image not known|no such image|unable to find image|pull access denied|requested access to the resource is denied", re.I)
 
@@ -193,8 +196,9 @@ class SpecTestSynthesizer:
 
         rel_args = [p.as_posix() for p in rel_paths]
         red_command = prof.red_baseline_cmd(rel_args)
-        timeout = 60 if timeout_seconds is None else timeout_seconds
-        kw = {"timeout_seconds": timeout} if timeout_seconds is not None else {}
+        timeout = RED_BASELINE_TIMEOUT_S if timeout_seconds is None else timeout_seconds
+        # Always pass it on: an executor's own default (CVMExecutor: 30 s) is shorter than this.
+        kw = {"timeout_seconds": timeout}
 
         def _run(cmd: str) -> tuple[int, str, str]:
             if executor is not None:

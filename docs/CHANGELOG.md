@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [v3.0.3] - 2026-12-20
+
+Fixes from running the public v3.0.2 release in a clean, contained VM.
+
+### Fixed
+
+- The first sandbox run after `darkos image build` no longer times out on rootless Podman. Podman makes an id-mapped copy of an image the first time it runs it with `--userns=keep-id` (81 s measured, then about 1 s); that copy happened inside the first red-baseline run. `darkos image build` (and `bootstrap --apply --build-image`) now starts the new image once with the sandbox's own run flags and reports how long it took; a problem there is a warning, not a build failure.
+- The red baseline always passes its timeout (60 s unless a test timeout is configured) to the executor. Before, the container executor's own 30 s default applied when none was configured.
+
 ## [v3.0.2] - 2026-12-19
 
 Fixes from running the public v3.0.1 release as a new user in a clean, contained VM.
