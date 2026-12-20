@@ -100,7 +100,8 @@ def test_image_builder_and_lifecycle_modes(tmp_path: Path) -> None:
     assert dry_img.mode == "stub"
     assert dry_img.to_dict()["mode"] == "stub"
 
-    with patch("darkos.control.image.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout="ok", stderr="")):
+    with patch("darkos.control.image.subprocess.run", return_value=SimpleNamespace(returncode=0, stdout="ok", stderr="")), \
+            patch("darkos.control.image.warm_image", return_value="warmed (stub)"):
         live_img = CVMImageBuilder.build_image(tag="darkos/test:live", dry_run=False)
     assert live_img.mode == "live"
     assert live_img.to_dict()["mode"] == "live"

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:31156f3e-8824-5d4f-b3cc-d2b621d3095a",
+  "serialNumber": "urn:uuid:cbdad080-2892-50c9-b177-6f06561b3b60",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-20T03:37:39Z",
+    "timestamp": "2026-12-20T04:22:00Z",
     "tools": {
       "components": [
         {
@@ -17,10 +17,10 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:pypi/darkos@3.0.2",
+      "bom-ref": "pkg:pypi/darkos@3.0.3",
       "name": "darkos",
-      "version": "3.0.2",
-      "purl": "pkg:pypi/darkos@3.0.2",
+      "version": "3.0.3",
+      "purl": "pkg:pypi/darkos@3.0.3",
       "description": "Dark Software Factory Operating System (DarkOS) Unified Orchestrator",
       "properties": [
         {
@@ -36,7 +36,7 @@
     "properties": [
       {
         "name": "darkos:git-commit",
-        "value": "6d7f1686de99db1ac40977e4bd7d77cb365bc4a7"
+        "value": "0252a1fb6585219ef3afa8c807219735ed68d1b6"
       },
       {
         "name": "darkos:lock-digest-sha256",
@@ -3813,7 +3813,7 @@
       ]
     },
     {
-      "ref": "pkg:pypi/darkos@3.0.2",
+      "ref": "pkg:pypi/darkos@3.0.3",
       "dependsOn": [
         "pkg:pypi/bandit@1.9.4",
         "pkg:pypi/cryptography@50.0.1",

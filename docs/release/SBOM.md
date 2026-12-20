@@ -1,6 +1,6 @@
 # SBOM and dependency audit
 
-Scope: darkos 3.0.2 (regenerated for the v3.0.2 release; earlier scans: 2.46.0 at `9976f88`). Lockfiles were not changed. License findings are in [LICENSES.md](LICENSES.md). The release-blocking items are in §5.
+Scope: darkos 3.0.3 (regenerated for the v3.0.3 release; earlier scans: 2.46.0 at `9976f88`). Lockfiles were not changed. License findings are in [LICENSES.md](LICENSES.md). The release-blocking items are in §5.
 
 Artifacts (all under `docs/release/sbom/`):
 

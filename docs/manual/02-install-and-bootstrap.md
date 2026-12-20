@@ -184,6 +184,10 @@ darkos image build --dry-run        # show what would be built
 # or: darkos bootstrap --apply --build-image [--lang rust]
 ```
 
+After a successful build, `darkos image build` starts the image once with the sandbox's run
+flags, so a one-time cost (rootless Podman copies the image for `--userns=keep-id`, which can take
+a minute or more) is paid here rather than inside the first run's test timeout.
+
 `darkos image build` needs the repository's `docker/` directory (it uses
 `docker/Dockerfile.cvm` and `docker/Dockerfile.cvm-rust`), so run it from a checkout.
 
