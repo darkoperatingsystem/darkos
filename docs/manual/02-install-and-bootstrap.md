@@ -93,7 +93,7 @@ darkos bootstrap (check)
 [ok  ] agents-usable      ready: claude, agy, cursor, codex
 [warn] darklang           darklang binary not found (native tier only)
                           fix: darkos bootstrap --apply --build-darklang
-[ok  ] tool-registry      ~/.local/share/swe-skills/tool-registry.json (0.3 days old; darkos present)
+[ok  ] tool-registry      ~/.local/share/darkos/tool-registry.json (0.3 days old; darkos present)
 [ok  ] projects-dir       ~/darkos-projects
 [warn] ci-receipts        DARKOS_RECEIPT_DIR / DARKOS_RECEIPT_SIGNERS not configured (needed by `darkos approve` on darkos itself)
                           fix: see docs/CI_RECEIPTS.md (one-time administrator setup)
@@ -157,8 +157,8 @@ a message and exits 2).
 > with `--llm-cvm` or `--llm-cli` (or `--mock`).
 
 The registry step is optional. darkos can look tools such as `cvm` up in a tool registry
-(`~/.local/share/swe-skills/tool-registry.json`, override with `DARKOS_TOOL_REGISTRY`; the
-script that refreshes it is found through `DARKOS_TOOL_REGISTRY_SCRIPT`). With no script
+(`~/.local/share/darkos/tool-registry.json`, override with `DARKOS_TOOL_REGISTRY`; the
+script that refreshes it is `DARKOS_TOOL_REGISTRY_SCRIPT` or a `tool-registry` command on `PATH`). With no script
 configured the sync is skipped, and tools on your `PATH` or in `CVM_BIN` are used directly.
 `cvm` itself is only needed for `--llm-cvm`; `--llm-cli` runs do not use it.
 

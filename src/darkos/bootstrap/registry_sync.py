@@ -1,8 +1,10 @@
 """Keep an optional local tool registry in step with darkos.
 
-The registry is maintained by an external ``tool-registry.py`` script, found via
-``DARKOS_TOOL_REGISTRY_SCRIPT`` (or a legacy default location). Without the script the sync is
-skipped: darkos then finds tools on PATH or via their ``*_BIN`` variables. darkos lives outside
+The registry is maintained by an external script, found via ``DARKOS_TOOL_REGISTRY_SCRIPT``
+or as a ``tool-registry`` executable on PATH. It is called as ``SCRIPT --json update --root DIR...``
+and told which file to write through the environment: ``TOOL_REGISTRY_PATH`` always, plus any
+names listed (comma-separated) in ``DARKOS_TOOL_REGISTRY_ENV_NAMES`` for scripts that read
+another variable. Without a script the sync is skipped: darkos then finds tools on PATH or via their ``*_BIN`` variables. darkos lives outside
 the default ``~/src`` scan root, so it is passed as an extra ``--root``; after the update the
 ``darkos`` entry is verified (``cvm`` is optional and only reported).
 """
@@ -11,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -20,6 +23,9 @@ from typing import List, Optional, Sequence
 from .. import toolreg
 
 ENV_SCRIPT = "DARKOS_TOOL_REGISTRY_SCRIPT"
+ENV_TARGET_NAMES = "DARKOS_TOOL_REGISTRY_ENV_NAMES"
+TARGET_ENV = "TOOL_REGISTRY_PATH"
+SCRIPT_ON_PATH = "tool-registry"
 REQUIRED = ("darkos",)
 
 
@@ -37,8 +43,14 @@ def find_script() -> Optional[Path]:
     if env:
         p = Path(env).expanduser()
         return p if p.is_file() else None
-    p = Path.home() / "src" / "swe-skills-2" / "scripts" / "tool-registry.py"  # legacy default location
-    return p if p.is_file() else None
+    found = shutil.which(SCRIPT_ON_PATH)
+    return Path(found) if found else None
+
+
+def target_env_names() -> List[str]:
+    """Environment variables that tell the script which registry file to write."""
+    extra = [n.strip() for n in os.environ.get(ENV_TARGET_NAMES, "").split(",") if n.strip()]
+    return [TARGET_ENV] + [n for n in extra if n != TARGET_ENV]
 
 
 def default_roots() -> List[Path]:
@@ -65,7 +77,8 @@ def sync(roots: Optional[Sequence[Path]] = None, timeout: float = 120.0) -> Sync
         cmd += ["--root", str(r)]
     env = dict(os.environ)
     target = toolreg.registry_path()
-    env["SWE_SKILLS_TOOL_REGISTRY_PATH"] = str(target)  # script and darkos must agree on the file
+    for name in target_env_names():  # script and darkos must agree on the file
+        env[name] = str(target)
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env)
     except (OSError, subprocess.TimeoutExpired) as exc:

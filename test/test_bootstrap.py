@@ -268,7 +268,7 @@ OK_SCRIPT = '''
 import json, os, sys
 args = sys.argv[1:]
 roots = [args[i + 1] for i, a in enumerate(args) if a == "--root"]
-target = os.environ["SWE_SKILLS_TOOL_REGISTRY_PATH"]
+target = os.environ["TOOL_REGISTRY_PATH"]
 json.dump({"tools": [{"name": "darkos", "path": roots[-1], "available": True},
                      {"name": "cvm", "path": os.environ.get("FAKE_CVM_DIR", roots[0]), "available": True}], "roots": roots}, open(target, "w"))
 print(json.dumps({"tool_count": 2}))
@@ -286,7 +286,7 @@ def test_registry_sync_runs_script_with_both_roots(box: Dict[str, Path], tmp_pat
 
 
 def test_registry_sync_reports_missing_entries(box: Dict[str, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    script = _fake_script(tmp_path, 'import json, os\njson.dump({"tools": [{"name": "cvm", "path": "/nonexistent", "available": False}]}, open(os.environ["SWE_SKILLS_TOOL_REGISTRY_PATH"], "w"))\nprint("{}")\n')
+    script = _fake_script(tmp_path, 'import json, os\njson.dump({"tools": [{"name": "cvm", "path": "/nonexistent", "available": False}]}, open(os.environ["TOOL_REGISTRY_PATH"], "w"))\nprint("{}")\n')
     monkeypatch.setenv(registry_sync.ENV_SCRIPT, str(script))
     res = registry_sync.sync()
     assert not res.ok and set(res.missing) == {"darkos"}  # cvm is optional
@@ -302,10 +302,18 @@ def test_registry_sync_script_failure_and_absent(box: Dict[str, Path], tmp_path:
 
 
 def test_registry_script_default_location(box: Dict[str, Path]) -> None:
-    s = box["home"] / "src" / "swe-skills-2" / "scripts" / "tool-registry.py"
-    s.parent.mkdir(parents=True)
-    s.write_text("")
+    assert registry_sync.find_script() is None  # no sibling-repo default location
+    s = _exe(box["bin"] / "tool-registry", "exit 0")  # a generic `tool-registry` on PATH is used
     assert registry_sync.find_script() == s
+
+
+def test_registry_default_path_and_extra_env_names(box: Dict[str, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from darkos import toolreg
+    monkeypatch.delenv(toolreg.ENV_REGISTRY, raising=False)
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "xdg"))
+    assert toolreg.registry_path() == tmp_path / "xdg" / "darkos" / "tool-registry.json"
+    monkeypatch.setenv(registry_sync.ENV_TARGET_NAMES, "LEGACY_REGISTRY_PATH, TOOL_REGISTRY_PATH")
+    assert registry_sync.target_env_names() == ["TOOL_REGISTRY_PATH", "LEGACY_REGISTRY_PATH"]
 
 
 # ---------------------------------------------------------------- runner / command

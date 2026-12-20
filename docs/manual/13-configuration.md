@@ -95,7 +95,7 @@ error for the commands that read it; it is not silently ignored.
 | Sibling-repository fleet root | `~/ecosystem` | `DARKOS_ECOSYSTEM_ROOT` |
 | Keystore (identities, signing secrets) | `~/.darkos/identities` | `DARKOS_KEYSTORE_DIR` (takes precedence) |
 | Bootstrap state (`bootstrap.json`: default agent, last results) | `$XDG_CONFIG_HOME/darkos`, else `~/.config/darkos` | `DARKOS_CONFIG_DIR` (the directory that holds `bootstrap.json`) |
-| Tool registry (where `cvm` and other tools are found) | `$XDG_DATA_HOME/swe-skills/tool-registry.json`, else `~/.local/share/swe-skills/tool-registry.json` | `DARKOS_TOOL_REGISTRY` (the file) |
+| Tool registry (where `cvm` and other tools are found) | `$XDG_DATA_HOME/darkos/tool-registry.json`, else `~/.local/share/darkos/tool-registry.json` | `DARKOS_TOOL_REGISTRY` (the file) |
 
 An empty variable counts as unset.
 

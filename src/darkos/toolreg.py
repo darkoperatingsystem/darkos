@@ -1,8 +1,10 @@
-"""Lookup in the local tool registry (swe-skills-2 ``scripts/tool-registry.py``).
+"""Lookup in an optional local tool registry.
 
-The registry is a JSON file (default ``~/.local/share/swe-skills/tool-registry.json``,
-override with ``DARKOS_TOOL_REGISTRY``). darkos reads it to find tools such as ``cvm``
-instead of hard-coding paths, and ``darkos bootstrap`` keeps it fresh.
+The registry is a JSON file (``{"tools": [{"name", "path", "available", ...}]}``) at
+``$XDG_DATA_HOME/darkos/tool-registry.json`` (else ``~/.local/share/darkos/...``); set
+``DARKOS_TOOL_REGISTRY`` to use any other file, for example one shared with other tools.
+darkos reads it to find tools such as ``cvm`` instead of hard-coding paths; any external
+script that writes this format can maintain it (see ``bootstrap/registry_sync.py``).
 """
 
 from __future__ import annotations
@@ -31,7 +33,7 @@ def registry_path() -> Path:
     if env:
         return Path(env).expanduser()
     base = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share")
-    return base / "swe-skills" / "tool-registry.json"
+    return base / "darkos" / "tool-registry.json"
 
 
 def load_registry(path: Optional[Path] = None) -> List[Dict[str, Any]]:
