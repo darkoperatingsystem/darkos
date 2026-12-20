@@ -25,7 +25,7 @@
 | pypi | click | 8.5.1 | optional | BSD-3-Clause | normalized | group:dev |
 | pypi | colorama | 0.4.6 | optional | BSD-3-Clause | override | extra:dev,extra:security,extra:test,group:dev |
 | pypi | coverage | 7.18.0 | optional | Apache-2.0 | raw-spdx-id | group:dev |
-| pypi | cryptography | 50.0.1 | required | Apache-2.0 OR BSD-3-Clause | normalized | runtime |
+| pypi | cryptography | 51.0.1 | required | Apache-2.0 OR BSD-3-Clause | normalized | runtime |
 | pypi | cyclonedx-python-lib | 11.12.0 | optional | Apache-2.0 | classifier | extra:security |
 | pypi | defusedxml | 0.7.1 | optional | PSF-2.0 | classifier | extra:security |
 | pypi | filelock | 4.7.0 | optional | MIT | normalized | extra:security |
@@ -40,7 +40,7 @@
 | pypi | mdurl | 0.1.2 | optional | MIT | classifier | extra:security,group:dev |
 | pypi | msgpack | 1.2.4 | optional | Apache-2.0 | normalized | extra:security |
 | pypi | mypy |  | optional | **UNKNOWN** | None | - |
-| pypi | mypy | 2.4.1 | optional | MIT | normalized | group:dev |
+| pypi | mypy | 2.5.0 | optional | MIT | normalized | group:dev |
 | pypi | mypy-extensions | 1.2.0 | optional | MIT | normalized | group:dev |
 | pypi | packageurl-python | 0.17.6 | optional | MIT | classifier | extra:security |
 | pypi | packaging | 26.3 | optional | Apache-2.0 OR BSD-2-Clause | normalized | extra:dev,extra:security,extra:test,group:dev |
@@ -54,17 +54,17 @@
 | pypi | py-serializable | 2.2.0 | optional | Apache-2.0 | classifier | extra:security |
 | pypi | pycparser | 3.0 | required | BSD-3-Clause | normalized | runtime |
 | pypi | pygments | 2.21.0 | optional | BSD-2-Clause | normalized | extra:dev,extra:security,extra:test,group:dev |
-| pypi | pyoxigraph | 0.5.11 | optional | Apache-2.0 ; MIT | classifier | extra:fast,extra:ontology |
+| pypi | pyoxigraph | 0.5.14 | optional | Apache-2.0 ; MIT | classifier | extra:fast,extra:ontology |
 | pypi | pyparsing | 3.3.3 | optional | MIT | normalized | extra:security |
 | pypi | pytest |  | optional | **UNKNOWN** | None | - |
-| pypi | pytest | 9.1.1 | optional | MIT | normalized | extra:dev,extra:test,group:dev |
+| pypi | pytest | 9.2.0 | optional | MIT | normalized | extra:dev,extra:test,group:dev |
 | pypi | pytest-asyncio |  | optional | **UNKNOWN** | None | - |
 | pypi | pytest-cov | 7.1.0 | optional | MIT | normalized | group:dev |
 | pypi | pytest-timeout | 2.4.0 | optional | MIT | classifier | group:dev |
 | pypi | pyyaml | 6.0.3 | optional | MIT | classifier | extra:security |
 | pypi | requests | 2.34.2 | optional | Apache-2.0 | classifier | extra:security |
 | pypi | rich | 15.0.0 | optional | MIT | classifier | extra:security,group:dev |
-| pypi | ruff | 0.17.5 | optional | MIT | normalized | extra:dev,group:dev |
+| pypi | ruff | 0.17.7 | optional | MIT | normalized | extra:dev,group:dev |
 | pypi | sortedcontainers | 2.4.0 | optional | Apache-2.0 | raw-spdx-id | extra:security |
 | pypi | stevedore | 5.10.0 | optional | Apache-2.0 | normalized | extra:security |
 | pypi | tomli | 2.4.1 | optional | MIT | normalized | extra:security |
