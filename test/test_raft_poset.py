@@ -153,6 +153,33 @@ def test_leader_failover_lock_preservation(tmp_path):
     assert active_lock["lease_token"] == token
     assert active_lock["holder_id"] == "worker-main"
 
-    # Linearizable read from new leader
+    # Linearizable read from new leader. The lease is checked against wall-clock
+    # time and defaults to a random 150-300 ms election timeout, which a loaded
+    # host (coverage, CI VM) can use up between the election and the read. Pin a
+    # generous lease so this test checks lock preservation, not scheduler speed;
+    # lease expiry itself is covered by test_linearizable_read_rejects_expired_lease.
+    nodes["n2"].election_timeout = 60.0
     state = client.linearizable_read(sms["n2"])
     assert "wave-critical" in state["locks"]
+
+
+def test_linearizable_read_rejects_expired_lease(tmp_path):
+    nodes, sms = _setup_3node_cluster(tmp_path)
+    client = RaftClient(nodes)
+
+    req = nodes["n1"].start_election()
+    nodes["n1"].handle_vote_reply(nodes["n2"].handle_request_vote(req))
+    assert nodes["n1"].role == RaftRole.LEADER
+
+    # Fresh lease: read succeeds.
+    nodes["n1"].election_timeout = 60.0
+    client.linearizable_read(sms["n1"])
+
+    # Lease older than the election timeout: read is refused.
+    nodes["n1"].last_heartbeat = time.time() - 120.0
+    with pytest.raises(TimeoutError, match="Leader lease expired"):
+        client.linearizable_read(sms["n1"])
+
+    # Without the quorum check the read is served regardless of the lease.
+    state = client.linearizable_read(sms["n1"], check_quorum=False)
+    assert "locks" in state

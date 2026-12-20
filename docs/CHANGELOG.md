@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [v3.0.4] - 2026-12-20
+
+Dependency updates and a test fix.
+
+### Changed
+
+- Dependencies: `cryptography` 50.0.1 → 51.0.1, `pyoxigraph` 0.5.11 → 0.5.14, `pytest` 9.1.1 → 9.2.0, `mypy` 2.4.1 → 2.5.0, `ruff` 0.17.5 → 0.17.7.
+- The Rust sandbox image (`docker/Dockerfile.cvm-rust`) builds from `rust:1.99-bookworm` (was 1.83).
+- The Pages workflow uses `actions/checkout` v7.0.1, `actions/configure-pages` v6.0.0 and `actions/deploy-pages` v5.0.1.
+
+### Fixed
+
+- `test_leader_failover_lock_preservation` no longer fails on slow hosts. It checked the new leader's lease against wall-clock time with the default random 150–300 ms election timeout, which a loaded VM running with coverage could use up before the read. The test now pins a long lease, and a new test, `test_linearizable_read_rejects_expired_lease`, covers lease expiry on purpose (that path had no test).
+
 ## [v3.0.3] - 2026-12-20
 
 Fixes from running the public v3.0.2 release in a clean, contained VM.

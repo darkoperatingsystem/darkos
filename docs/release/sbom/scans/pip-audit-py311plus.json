@@ -57,7 +57,7 @@
     },
     {
       "name": "cryptography",
-      "version": "50.0.1",
+      "version": "51.0.1",
       "vulns": []
     },
     {
@@ -131,13 +131,13 @@
       "vulns": []
     },
     {
-      "name": "mypy-extensions",
-      "version": "1.2.0",
+      "name": "mypy",
+      "version": "2.5.0",
       "vulns": []
     },
     {
-      "name": "mypy",
-      "version": "2.4.1",
+      "name": "mypy-extensions",
+      "version": "1.2.0",
       "vulns": []
     },
     {
@@ -148,6 +148,11 @@
     {
       "name": "pathspec",
       "version": "1.1.1",
+      "vulns": []
+    },
+    {
+      "name": "pip",
+      "version": "26.3",
       "vulns": []
     },
     {
@@ -163,11 +168,6 @@
     {
       "name": "pip-requirements-parser",
       "version": "32.0.1",
-      "vulns": []
-    },
-    {
-      "name": "pip",
-      "version": "26.3",
       "vulns": []
     },
     {
@@ -192,12 +192,17 @@
     },
     {
       "name": "pyoxigraph",
-      "version": "0.5.11",
+      "version": "0.5.14",
       "vulns": []
     },
     {
       "name": "pyparsing",
       "version": "3.3.3",
+      "vulns": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
       "vulns": []
     },
     {
@@ -208,11 +213,6 @@
     {
       "name": "pytest-timeout",
       "version": "2.4.0",
-      "vulns": []
-    },
-    {
-      "name": "pytest",
-      "version": "9.1.1",
       "vulns": []
     },
     {
@@ -237,7 +237,7 @@
     },
     {
       "name": "ruff",
-      "version": "0.17.5",
+      "version": "0.17.7",
       "vulns": []
     },
     {
@@ -246,13 +246,13 @@
       "vulns": []
     },
     {
-      "name": "tomli-w",
-      "version": "1.2.0",
+      "name": "tomli",
+      "version": "2.4.1",
       "vulns": []
     },
     {
-      "name": "tomli",
-      "version": "2.4.1",
+      "name": "tomli-w",
+      "version": "1.2.0",
       "vulns": []
     },
     {

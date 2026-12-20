@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:cbdad080-2892-50c9-b177-6f06561b3b60",
+  "serialNumber": "urn:uuid:839b47e6-c51b-5157-ba87-7d205837654c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-20T04:22:00Z",
+    "timestamp": "2026-12-20T23:01:59Z",
     "tools": {
       "components": [
         {
@@ -17,10 +17,10 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:pypi/darkos@3.0.3",
+      "bom-ref": "pkg:pypi/darkos@3.0.4",
       "name": "darkos",
-      "version": "3.0.3",
-      "purl": "pkg:pypi/darkos@3.0.3",
+      "version": "3.0.4",
+      "purl": "pkg:pypi/darkos@3.0.4",
       "description": "Dark Software Factory Operating System (DarkOS) Unified Orchestrator",
       "properties": [
         {
@@ -36,11 +36,11 @@
     "properties": [
       {
         "name": "darkos:git-commit",
-        "value": "0252a1fb6585219ef3afa8c807219735ed68d1b6"
+        "value": "894c54d159d5dab66a3397a1d035b97ce2e885a5"
       },
       {
         "name": "darkos:lock-digest-sha256",
-        "value": "6524a931f2aab7d63e756efd46b2ec7f49be53a3f8a3eb6de95276a020e6668d"
+        "value": "ed9c76a15bb04188df7e13ce4230f56440ab63dff3274c28eeb8dca3e2a55391"
       },
       {
         "name": "darkos:scope",
@@ -749,10 +749,10 @@
     },
     {
       "type": "container",
-      "bom-ref": "pkg:docker/docker.io/library/rust@1.83-bookworm?docker/Dockerfile.cvm-rust",
+      "bom-ref": "pkg:docker/docker.io/library/rust@1.99-bookworm?docker/Dockerfile.cvm-rust",
       "name": "docker.io/library/rust",
-      "version": "1.83-bookworm",
-      "purl": "pkg:docker/library/docker.io/library/rust@1.83-bookworm",
+      "version": "1.99-bookworm",
+      "purl": "pkg:docker/library/docker.io/library/rust@1.99-bookworm",
       "scope": "required",
       "properties": [
         {
@@ -1242,10 +1242,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/cryptography@50.0.1",
+      "bom-ref": "pkg:pypi/cryptography@51.0.1",
       "name": "cryptography",
-      "version": "50.0.1",
-      "purl": "pkg:pypi/cryptography@50.0.1",
+      "version": "51.0.1",
+      "purl": "pkg:pypi/cryptography@51.0.1",
       "scope": "required",
       "properties": [
         {
@@ -1273,13 +1273,13 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5dd9bda1c12b4162f6ff568eeb5e0ff956c28d14406e875cfe8a63a2d414ff20"
+          "content": "1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483"
         }
       ],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://files.pythonhosted.org/packages/bb/ad/5d6702db60b1e40b41ef513b6967ff5848f307d50f8449baf1634f5908f1/cryptography-50.0.1.tar.gz"
+          "url": "https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz"
         }
       ]
     },
@@ -1916,10 +1916,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/mypy@2.4.1",
+      "bom-ref": "pkg:pypi/mypy@2.5.0",
       "name": "mypy",
-      "version": "2.4.1",
-      "purl": "pkg:pypi/mypy@2.4.1",
+      "version": "2.5.0",
+      "purl": "pkg:pypi/mypy@2.5.0",
       "scope": "optional",
       "properties": [
         {
@@ -1947,13 +1947,13 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "63b590965691e540a335fa74dadf31a7069142f6b72e234689bbd244edf55623"
+          "content": "98b7f06ae06aa27862e051eb6ac72292f23f6dc2db0a38086febec62d4256ad6"
         }
       ],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://files.pythonhosted.org/packages/4a/3c/78ecece71ee4b5445389a4ccd11627cfb9c69e4de554d11060171f376305/mypy-2.4.1.tar.gz"
+          "url": "https://files.pythonhosted.org/packages/ff/85/13e41bf81822685e87e4093e08a810504e22e15c6f9a4c3fe24cd95b264b/mypy-2.5.0.tar.gz"
         }
       ]
     },
@@ -2489,10 +2489,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/pyoxigraph@0.5.11",
+      "bom-ref": "pkg:pypi/pyoxigraph@0.5.14",
       "name": "pyoxigraph",
-      "version": "0.5.11",
-      "purl": "pkg:pypi/pyoxigraph@0.5.11",
+      "version": "0.5.14",
+      "purl": "pkg:pypi/pyoxigraph@0.5.14",
       "scope": "optional",
       "properties": [
         {
@@ -2527,13 +2527,13 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2b7d9bf02e7ed89cb0cbcf6c376aef361f1c3c9de49a7a8fb3ac231544bb6ba8"
+          "content": "2c7e9ae1c8112965897791af10f2d1e8492498d1c0f954307e109824e26240de"
         }
       ],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://files.pythonhosted.org/packages/52/bb/df1eebcf8cfe6783a63b871f53bddeb461cac663505b18028ad44f0ccabf/pyoxigraph-0.5.11.tar.gz"
+          "url": "https://files.pythonhosted.org/packages/eb/69/c04316d79d9da8fcd1825e3847411a2939fcb529895edee6e4417ade6707/pyoxigraph-0.5.14.tar.gz"
         }
       ]
     },
@@ -2728,10 +2728,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/pytest@9.1.1",
+      "bom-ref": "pkg:pypi/pytest@9.2.0",
       "name": "pytest",
-      "version": "9.1.1",
-      "purl": "pkg:pypi/pytest@9.1.1",
+      "version": "9.2.0",
+      "purl": "pkg:pypi/pytest@9.2.0",
       "scope": "optional",
       "properties": [
         {
@@ -2759,13 +2759,13 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1088fbde8f2b49d95a549a195707afa7a76a3ce9bcadc26b6d71f0ffda5fe313"
+          "content": "97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b"
         }
       ],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://files.pythonhosted.org/packages/e4/47/b9efed96c114afcfa3c9d3fe98a76a1d14c74a9e266d397cf6eb64be5e01/pytest-9.1.1.tar.gz"
+          "url": "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz"
         }
       ]
     },
@@ -2906,10 +2906,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:pypi/ruff@0.17.5",
+      "bom-ref": "pkg:pypi/ruff@0.17.7",
       "name": "ruff",
-      "version": "0.17.5",
-      "purl": "pkg:pypi/ruff@0.17.5",
+      "version": "0.17.7",
+      "purl": "pkg:pypi/ruff@0.17.7",
       "scope": "optional",
       "properties": [
         {
@@ -2937,13 +2937,13 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "625e57d80cd43352d12ea81690f3eac46cddc8c0f35026d137fb0f157f94592e"
+          "content": "74362b58b8ddc34a6f7072b338e2d03022c4469debaad8a9b8079fe8ee73cc8c"
         }
       ],
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://files.pythonhosted.org/packages/86/cc/7b71512eb8b49926efb887cc66c74dd993642943c29eba51a877f6b85692/ruff-0.17.5.tar.gz"
+          "url": "https://files.pythonhosted.org/packages/5d/6e/144432ea761177edcc09d4e31d9ef7492ef83ca0fdafe0be5869b32080f8/ruff-0.17.7.tar.gz"
         }
       ]
     },
@@ -3797,7 +3797,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/cryptography@50.0.1",
+      "ref": "pkg:pypi/cryptography@51.0.1",
       "dependsOn": [
         "pkg:pypi/cffi@2.1.1"
       ]
@@ -3813,18 +3813,18 @@
       ]
     },
     {
-      "ref": "pkg:pypi/darkos@3.0.3",
+      "ref": "pkg:pypi/darkos@3.0.4",
       "dependsOn": [
         "pkg:pypi/bandit@1.9.4",
-        "pkg:pypi/cryptography@50.0.1",
+        "pkg:pypi/cryptography@51.0.1",
         "pkg:pypi/import-linter@2.17",
-        "pkg:pypi/mypy@2.4.1",
+        "pkg:pypi/mypy@2.5.0",
         "pkg:pypi/pip-audit@2.10.1",
-        "pkg:pypi/pyoxigraph@0.5.11",
+        "pkg:pypi/pyoxigraph@0.5.14",
         "pkg:pypi/pytest-cov@7.1.0",
         "pkg:pypi/pytest-timeout@2.4.0",
-        "pkg:pypi/pytest@9.1.1",
-        "pkg:pypi/ruff@0.17.5"
+        "pkg:pypi/pytest@9.2.0",
+        "pkg:pypi/ruff@0.17.7"
       ]
     },
     {
@@ -3886,7 +3886,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/mypy@2.4.1",
+      "ref": "pkg:pypi/mypy@2.5.0",
       "dependsOn": [
         "pkg:pypi/ast-serialize@0.13.1",
         "pkg:pypi/librt@0.17.0",
@@ -3962,7 +3962,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:pypi/pyoxigraph@0.5.11",
+      "ref": "pkg:pypi/pyoxigraph@0.5.14",
       "dependsOn": []
     },
     {
@@ -3974,17 +3974,17 @@
       "dependsOn": [
         "pkg:pypi/coverage@7.18.0",
         "pkg:pypi/pluggy@1.6.0",
-        "pkg:pypi/pytest@9.1.1"
+        "pkg:pypi/pytest@9.2.0"
       ]
     },
     {
       "ref": "pkg:pypi/pytest-timeout@2.4.0",
       "dependsOn": [
-        "pkg:pypi/pytest@9.1.1"
+        "pkg:pypi/pytest@9.2.0"
       ]
     },
     {
-      "ref": "pkg:pypi/pytest@9.1.1",
+      "ref": "pkg:pypi/pytest@9.2.0",
       "dependsOn": [
         "pkg:pypi/colorama@0.4.6",
         "pkg:pypi/iniconfig@2.3.0",
@@ -4014,7 +4014,7 @@
       ]
     },
     {
-      "ref": "pkg:pypi/ruff@0.17.5",
+      "ref": "pkg:pypi/ruff@0.17.7",
       "dependsOn": []
     },
     {
